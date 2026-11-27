@@ -1,0 +1,602 @@
+[
+  {
+    "question": "What is Tokenization in NLP and what are its common approaches?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "Tokenization is the process of breaking raw text into smaller units called tokens (words, subwords, or characters); common approaches include whitespace/punctuation splitting, rule-based word tokenization, and subword algorithms like Byte-Pair Encoding (BPE) and WordPiece.",
+    "expected_concepts": [
+      "breaking text into tokens",
+      "word vs subword tokenization",
+      "Byte-Pair Encoding (BPE)",
+      "WordPiece and SentencePiece"
+    ]
+  },
+  {
+    "question": "What is Stemming vs. Lemmatization in NLP?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "Stemming is a crude heuristic process that chops off word suffixes to produce root stems (which may not be valid words, e.g., 'studies' -> 'studi'), whereas Lemmatization uses vocabulary and morphological analysis (POS tagging) to return the proper dictionary base form or lemma (e.g., 'studies' -> 'study').",
+    "expected_concepts": [
+      "heuristic suffix chopping in stemming",
+      "dictionary base form in lemmatization",
+      "POS tagging dependency",
+      "linguistic accuracy"
+    ]
+  },
+  {
+    "question": "What is TF-IDF (Term Frequency-Inverse Document Frequency)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "TF-IDF is a statistical measure used to evaluate the importance of a word in a document relative to a corpus; Term Frequency (TF) measures local word frequency, while Inverse Document Frequency (IDF) penalizes words that appear frequently across all documents.",
+    "expected_concepts": [
+      "term frequency local weight",
+      "inverse document frequency global penalty",
+      "numerical feature extraction",
+      "information retrieval"
+    ]
+  },
+  {
+    "question": "What are Word Embeddings and how do they differ from One-Hot Encoding?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "One-Hot Encoding represents words as sparse, orthogonal vectors with no semantic relationship and high dimensionality; Word Embeddings (like Word2Vec, GloVe) represent words as dense, low-dimensional continuous vectors where semantically similar words are close in vector space.",
+    "expected_concepts": [
+      "sparse orthogonal vectors in one-hot",
+      "dense continuous vectors in embeddings",
+      "semantic similarity and vector distance",
+      "dimensionality reduction"
+    ]
+  },
+  {
+    "question": "How does the Word2Vec (Skip-gram vs. CBOW) model work?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Word2Vec is a neural network model for learning word embeddings with two architectures: Continuous Bag of Words (CBOW) predicts a target word given its surrounding context words, while Skip-gram predicts surrounding context words given a target word.",
+    "expected_concepts": [
+      "CBOW (context to target word)",
+      "Skip-gram (target word to context)",
+      "distributional hypothesis",
+      "negative sampling and hierarchical softmax"
+    ]
+  },
+  {
+    "question": "What is GloVe (Global Vectors for Word Representation)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "GloVe is an unsupervised learning model that combines the advantages of global matrix factorization (like LSA) and local context window methods (like Word2Vec) by training on word-word co-occurrence probability ratios across the entire corpus.",
+    "expected_concepts": [
+      "global co-occurrence matrix",
+      "log-bilinear model",
+      "combines matrix factorization and local windows",
+      "captures linear semantic relationships"
+    ]
+  },
+  {
+    "question": "Why do Recurrent Neural Networks (RNNs) struggle with long sequences, and how do LSTMs solve it?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "RNNs suffer from vanishing and exploding gradients over long sequences due to repeated weight multiplications; Long Short-Term Memory (LSTM) networks solve this by introducing a Cell State (conveying information linearly) and three gating mechanisms (forget, input, output) to regulate gradient flow.",
+    "expected_concepts": [
+      "vanishing gradient over long sequences",
+      "LSTM cell state conveyor belt",
+      "forget, input, and output gates",
+      "long-term dependency retention"
+    ]
+  },
+  {
+    "question": "What is the Encoder-Decoder (Seq2Seq) Architecture with Attention?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Seq2Seq encodes an input sequence into a fixed context vector using an encoder RNN and decodes it into an output sequence; the Attention Mechanism improves this by allowing the decoder to dynamically focus on different parts of the encoder hidden states for every output step, bypassing the information bottleneck.",
+    "expected_concepts": [
+      "encoder and decoder RNNs",
+      "fixed-size context bottleneck",
+      "attention mechanism computes alignment weights",
+      "focuses on relevant input tokens"
+    ]
+  },
+  {
+    "question": "What is the Self-Attention mechanism in Transformers?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Self-attention computes a representation of a sequence by relating different positions of a single sequence to compute attention weights using Query (Q), Key (K), and Value (V) matrices, allowing the model to capture contextual relationships regardless of distance.",
+    "expected_concepts": [
+      "Query, Key, and Value vectors",
+      "scaled dot-product attention",
+      "captures long-range dependencies",
+      "parallelizable computation"
+    ]
+  },
+  {
+    "question": "What is Multi-Head Attention and why is it used?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Multi-Head Attention runs the attention mechanism multiple times in parallel with different learned linear projections (heads), allowing the model to jointly attend to information from different representation subspaces at different positions simultaneously.",
+    "expected_concepts": [
+      "multiple attention heads",
+      "different representation subspaces",
+      "concatenated and projected output",
+      "richer contextual feature extraction"
+    ]
+  },
+  {
+    "question": "Why does the Transformer architecture require Positional Encoding?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Unlike RNNs that process text sequentially, Transformers process entire token sequences in parallel with permutation-invariant self-attention; Positional Encodings (sinusoidal or learned) are added to input embeddings to inject information about the relative or absolute position of tokens in the sequence.",
+    "expected_concepts": [
+      "permutation invariance of attention",
+      "injects word order information",
+      "sinusoidal or learned positional embeddings",
+      "added to input token embeddings"
+    ]
+  },
+  {
+    "question": "What is the difference between Encoder-only, Decoder-only, and Encoder-Decoder Transformer models?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Encoder-only models (like BERT) use bidirectional attention for understanding tasks (classification, NER); Decoder-only models (like GPT) use causal masked attention for autoregressive generation; Encoder-Decoder models (like T5, BART) use both for sequence-to-sequence tasks like translation and summarization.",
+    "expected_concepts": [
+      "BERT (encoder-only, bidirectional)",
+      "GPT (decoder-only, causal masking)",
+      "T5/BART (full encoder-decoder)",
+      "task suitability (understanding vs generation)"
+    ]
+  },
+  {
+    "question": "How does BERT (Bidirectional Encoder Representations from Transformers) pre-train its models?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "BERT is pre-trained on unlabeled text using two self-supervised tasks: Masked Language Modeling (MLM), where 15% of tokens are masked and predicted bidirectionally, and Next Sentence Prediction (NSP), predicting whether two sentences appear consecutively.",
+    "expected_concepts": [
+      "Masked Language Modeling (MLM)",
+      "Next Sentence Prediction (NSP)",
+      "bidirectional context",
+      "masked token prediction"
+    ]
+  },
+  {
+    "question": "How do Autoregressive Language Models (like GPT) generate text?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Autoregressive models generate text sequentially one token at a time by predicting the probability distribution of the next token given all previous context tokens, utilizing a causal mask so a token cannot attend to future tokens.",
+    "expected_concepts": [
+      "causal masking / triangular attention mask",
+      "next-token prediction",
+      "autoregressive generation loop",
+      "left-to-right context"
+    ]
+  },
+  {
+    "question": "What is Beam Search vs. Greedy Decoding in text generation?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Greedy decoding picks the single highest-probability token at each step (fast but can lead to repetitive or suboptimal output), while Beam Search retains the top-K candidate sequences (beam width) at each step to explore a broader search tree and find a higher cumulative probability sequence.",
+    "expected_concepts": [
+      "greedy picks top-1 token",
+      "beam search maintains top-K candidate paths",
+      "beam width parameter",
+      "balancing output quality and computational cost"
+    ]
+  },
+  {
+    "question": "What are Temperature, Top-K, and Top-P (Nucleus) Sampling in language model generation?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Temperature scales logits before softmax to control randomness (higher = more creative); Top-K restricts sampling to the K most likely next tokens; Top-P (Nucleus) sampling dynamically selects the smallest set of tokens whose cumulative probability exceeds threshold P.",
+    "expected_concepts": [
+      "softmax temperature scaling",
+      "Top-K filtering",
+      "Top-P / Nucleus dynamic probability mass",
+      "controlling diversity and hallucination"
+    ]
+  },
+  {
+    "question": "What is Fine-Tuning, Parameter-Efficient Fine-Tuning (PEFT), and LoRA?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Full fine-tuning updates all model parameters; PEFT methods update only a small subset of parameters to save memory; LoRA (Low-Rank Adaptation) freezes original model weights and injects trainable rank decomposition matrices into Transformer attention layers, drastically reducing trainable parameters.",
+    "expected_concepts": [
+      "parameter-efficient fine-tuning (PEFT)",
+      "LoRA rank decomposition matrices",
+      "frozen base weights",
+      "reduced GPU memory footprint"
+    ]
+  },
+  {
+    "question": "What is Prompt Engineering, Few-Shot Prompting, and Chain-of-Thought (CoT) Prompting?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "Prompt engineering guides LLM output via text instructions; few-shot prompting provides a few input-output examples in the prompt; Chain-of-Thought (CoT) prompting prompts the model to generate intermediate reasoning steps before arriving at the final answer, significantly improving complex logic performance.",
+    "expected_concepts": [
+      "zero-shot and few-shot examples",
+      "Chain-of-Thought reasoning steps",
+      "improves multi-step arithmetic and logic",
+      "in-context learning"
+    ]
+  },
+  {
+    "question": "What is Retrieval-Augmented Generation (RAG)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "RAG is a technique that enhances LLM responses by first querying an external vector database for relevant documents matching a user query, and then feeding those retrieved context snippets into the LLM prompt to ground the generated response and reduce hallucinations.",
+    "expected_concepts": [
+      "external vector database retrieval",
+      "grounds LLM with factual context",
+      "reduces hallucinations",
+      "retriever-generator pipeline"
+    ]
+  },
+  {
+    "question": "What is Reinforcement Learning from Human Feedback (RLHF) and DPO?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "RLHF aligns LLMs with human preferences by training a reward model on human comparisons and optimizing the LLM policy using PPO (Proximal Policy Optimization); Direct Preference Optimization (DPO) simplifies this by optimizing the policy directly on preference pairs without training a separate reward model.",
+    "expected_concepts": [
+      "human preference alignment",
+      "Reward Model and PPO",
+      "Direct Preference Optimization (DPO)",
+      "helpful, honest, and harmless behavior"
+    ]
+  },
+  {
+    "question": "What is Named Entity Recognition (NER) and how is it evaluated?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "NER is an information extraction task that locates and classifies named entities in text into predefined categories (such as persons, organizations, locations, dates); it is evaluated using Precision, Recall, and F1-Score at the entity span level.",
+    "expected_concepts": [
+      "information extraction",
+      "entity span classification",
+      "PER, LOC, ORG tags",
+      "span-level F1 evaluation"
+    ]
+  },
+  {
+    "question": "What is Part-of-Speech (POS) Tagging?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "POS tagging is the process of marking each word in a text corpus with its corresponding grammatical part of speech (noun, verb, adjective, adverb, pronoun) based on its definition and context.",
+    "expected_concepts": [
+      "grammatical category tagging",
+      "context-dependent word class",
+      "Hidden Markov Models and CRFs",
+      "syntactic analysis"
+    ]
+  },
+  {
+    "question": "What is Syntactic Parsing (Constituency vs. Dependency Parsing)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Syntactic parsing analyzes sentence grammatical structure; Constituency parsing breaks sentences into nested phrase sub-trees (Context-Free Grammars), while Dependency parsing establishes directed head-dependent relations between individual words.",
+    "expected_concepts": [
+      "constituent phrase trees",
+      "dependency head-dependent arcs",
+      "grammatical structure analysis",
+      "transition-based parsing"
+    ]
+  },
+  {
+    "question": "What is Sentiment Analysis and Opinion Mining?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "Sentiment analysis uses NLP and machine learning to determine whether a block of text expresses positive, negative, or neutral sentiment, opinion, or emotional polarity.",
+    "expected_concepts": [
+      "polarity classification",
+      "positive, negative, neutral",
+      "customer feedback and review mining",
+      "aspect-based sentiment analysis"
+    ]
+  },
+  {
+    "question": "What is Text Summarization (Extractive vs. Abstractive)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Extractive summarization selects and concatenates the most important unaltered sentences or phrases directly from the source text, whereas Abstractive summarization generates novel summary sentences using language models that capture the core meaning and rephrase it.",
+    "expected_concepts": [
+      "extractive sentence selection",
+      "abstractive generation with rephrasing",
+      "Encoder-Decoder models for summarization",
+      "ROUGE evaluation metric"
+    ]
+  },
+  {
+    "question": "How does Machine Translation work and what is the BLEU score?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Machine translation translates text from a source language to a target language using Neural Machine Translation (NMT) encoder-decoder models; BLEU (Bilingual Evaluation Understudy) measures translation quality by comparing n-gram overlap between generated translations and human reference translations.",
+    "expected_concepts": [
+      "Neural Machine Translation (NMT)",
+      "sequence-to-sequence cross-lingual mapping",
+      "BLEU score n-gram precision metric",
+      "corpus-level evaluation"
+    ]
+  },
+  {
+    "question": "What is Topic Modeling (LDA - Latent Dirichlet Allocation)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Latent Dirichlet Allocation (LDA) is an unsupervised generative probabilistic model used to discover abstract topics within a corpus of documents, representing each document as a mixture of topics and each topic as a mixture of words.",
+    "expected_concepts": [
+      "unsupervised topic discovery",
+      "document-topic and topic-word distributions",
+      "Dirichlet prior",
+      "bag-of-words assumption"
+    ]
+  },
+  {
+    "question": "What is Word Sense Disambiguation (WSD)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Word Sense Disambiguation is the computational task of identifying which sense of a polysemous word (a word with multiple meanings, like 'bank' as a financial institution or river bank) is intended in a specific context.",
+    "expected_concepts": [
+      "polysemous words in context",
+      "Lesk algorithm",
+      "supervised sense classification",
+      "lexical semantics"
+    ]
+  },
+  {
+    "question": "What is Coreference Resolution?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Coreference resolution is the task of finding all expressions (nouns, pronouns, names) in a text that refer to the same real-world entity (e.g., linking 'Barack Obama', 'he', and 'the former president' to the same entity cluster).",
+    "expected_concepts": [
+      "identifying referring expressions",
+      "pronoun resolution",
+      "entity cluster formation",
+      "discourse analysis"
+    ]
+  },
+  {
+    "question": "What is Text Classification and what algorithms are used?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "Text classification assigns predefined categories or labels to text documents (e.g., spam detection, topic labeling); it is solved using traditional models (Naive Bayes, SVM with TF-IDF) and modern Transformer models (BERT, fine-tuned LLMs).",
+    "expected_concepts": [
+      "assigning labels to text",
+      "spam detection and sentiment classification",
+      "Naive Bayes and SVM baselines",
+      "Transformer fine-tuning"
+    ]
+  },
+  {
+    "question": "What is Intent Recognition and Slot Filling in Conversational AI?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "In task-oriented dialog systems, Intent Recognition classifies what the user wants to achieve (e.g., 'BookFlight'), while Slot Filling extracts key parameters required to fulfill that intent (e.g., destination='Paris', date='Tomorrow').",
+    "expected_concepts": [
+      "task-oriented dialogue systems",
+      "intent classification",
+      "slot / entity extraction",
+      "natural language understanding (NLU)"
+    ]
+  },
+  {
+    "question": "What is Perplexity in Language Modeling?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Perplexity is a standard intrinsic evaluation metric for language models that measures how well a probability model predicts a sample; mathematically, it is exponentiated cross-entropy loss, where lower perplexity indicates the model is less 'surprised' by text.",
+    "expected_concepts": [
+      "intrinsic evaluation metric",
+      "exponentiated cross-entropy loss",
+      "predictive uncertainty",
+      "lower perplexity is better"
+    ]
+  },
+  {
+    "question": "What is Semantic Textual Similarity (STS) and how are Sentence Embeddings generated?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Semantic Textual Similarity measures how close in meaning two texts are; sentence embeddings are generated either by averaging token embeddings (with attention pooling) or using specialized architectures like Sentence-BERT (SBERT) trained with Siamese network structures.",
+    "expected_concepts": [
+      "semantic similarity scoring",
+      "Sentence-BERT (SBERT) Siamese networks",
+      "cosine similarity in vector space",
+      "dense sentence representation"
+    ]
+  },
+  {
+    "question": "What is Zero-Shot and Few-Shot Learning in Modern LLMs?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "Zero-shot learning refers to an LLM performing a task it was not explicitly trained on using only natural language instructions, while few-shot learning provides a few exemplars within the prompt to guide the model's output.",
+    "expected_concepts": [
+      "performing tasks without task-specific training",
+      "zero-shot instruction following",
+      "few-shot in-context learning",
+      "generalization capability"
+    ]
+  },
+  {
+    "question": "What is Parameter-Efficient Fine-Tuning using Prefix Tuning and Prompt Tuning?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Prefix Tuning prepends trainable continuous vector prefixes to every Transformer layer's keys and values, while Prompt Tuning adds trainable virtual tokens exclusively to the input embedding layer, freezing the entire underlying model.",
+    "expected_concepts": [
+      "trainable continuous virtual tokens",
+      "prefix tuning at attention layers",
+      "prompt tuning at input embedding layer",
+      "frozen base model parameters"
+    ]
+  },
+  {
+    "question": "What is Quantization-Aware Training (QAT) vs Post-Training Quantization (PTQ) in LLMs?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Post-Training Quantization converts a trained model's weights to lower precision (e.g., INT8/INT4) after training with minor calibration; Quantization-Aware Training simulates quantization effects during the training/fine-tuning phase, yielding higher accuracy at low bit-widths.",
+    "expected_concepts": [
+      "converting FP16 to INT8/INT4",
+      "Post-Training Quantization (PTQ)",
+      "Quantization-Aware Training (QAT)",
+      "minimizing accuracy degradation"
+    ]
+  },
+  {
+    "question": "What is Knowledge Distillation for Large Language Models?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Knowledge distillation trains a smaller student LLM to reproduce the output probability distribution (soft targets) generated by a giant teacher LLM, allowing compressed models to retain much of the larger model's reasoning capability.",
+    "expected_concepts": [
+      "teacher-student model compression",
+      "matching soft probability distributions",
+      "faster inference and lower memory",
+      "retaining reasoning capabilities"
+    ]
+  },
+  {
+    "question": "What is Mixture of Experts (MoE) in Transformers?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Mixture of Experts replaces standard feed-forward layers with a collection of expert sub-networks and a trainable gating network that dynamically routes each token to the top-K most relevant experts, scaling parameter capacity while keeping compute cost low.",
+    "expected_concepts": [
+      "sparse mixture of experts",
+      "gating network / router",
+      "conditional computation per token",
+      "massive parameter capacity with low FLOPs"
+    ]
+  },
+  {
+    "question": "What are Evaluation Benchmarks for LLMs (like MMLU, GSM8K, HumanEval)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Standardized benchmarks evaluate LLM capabilities across domains: MMLU tests multi-task academic knowledge across humanities and STEM; GSM8K tests multi-step mathematical reasoning; HumanEval tests code generation and programming competence.",
+    "expected_concepts": [
+      "MMLU multi-task knowledge benchmark",
+      "GSM8K grade-school math reasoning",
+      "HumanEval Python code generation",
+      "comprehensive model capability testing"
+    ]
+  },
+  {
+    "question": "What is AI Alignment and why are Red Teaming and RLHF critical?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "AI alignment ensures LLMs act in accordance with human intent, ethics, and safety; Red Teaming involves adversarial testing by human experts to discover failure modes, jailbreaks, and toxic outputs, which are then mitigated using RLHF and guardrail classifiers.",
+    "expected_concepts": [
+      "model safety and human intent alignment",
+      "adversarial Red Teaming",
+      "preventing jailbreaks and toxic generation",
+      "guardrails and moderation classifiers"
+    ]
+  },
+  {
+    "question": "What is the Bag-of-Words (BoW) model in text representation?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "The Bag-of-Words model represents text as an unordered multiset of word counts, disregarding grammar and word order while capturing frequency information as feature vectors for classification.",
+    "expected_concepts": [
+      "word frequency count vectors",
+      "disregards grammar and word order",
+      "sparse document representation",
+      "simple baseline for text classification"
+    ]
+  },
+  {
+    "question": "What is N-gram Language Modeling?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "An n-gram language model predicts the probability of the next word based on the previous n-1 words using the Markov assumption, where the probability of a word depends solely on the preceding n-1 context words.",
+    "expected_concepts": [
+      "sequence of n words",
+      "Markov assumption",
+      "unigrams, bigrams, trigrams",
+      "smoothing techniques (Laplace/Kneser-Ney)"
+    ]
+  },
+  {
+    "question": "What is Smoothing in N-gram Language Models?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Smoothing techniques (such as Laplace/Add-One, Good-Turing, or Kneser-Ney smoothing) reallocate probability mass from frequent n-grams to assign non-zero probabilities to unseen n-grams, preventing zero-probability errors during text generation.",
+    "expected_concepts": [
+      "handles zero-probability unseen n-grams",
+      "Laplace / Add-One smoothing",
+      "Kneser-Ney interpolation",
+      "probability mass redistribution"
+    ]
+  },
+  {
+    "question": "What is Text Normalization in NLP preprocessing?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "Text normalization is the foundational preprocessing pipeline that transforms raw text into a canonical standard form, typically including lowercasing, punctuation removal, handling unicode/accents, and expanding contractions.",
+    "expected_concepts": [
+      "canonical standard text format",
+      "lowercasing and punctuation removal",
+      "contraction expansion",
+      "preprocessing pipeline"
+    ]
+  },
+  {
+    "question": "What is TF-IDF Cosine Similarity used for in Document Retrieval?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "TF-IDF vectors are compared using Cosine Similarity—measuring the cosine of the angle between two document vectors in high-dimensional space—to determine semantic document similarity and retrieve relevant passages for search queries.",
+    "expected_concepts": [
+      "cosine similarity angle between vectors",
+      "vector space model",
+      "document retrieval and matching",
+      "sparse vector dot product"
+    ]
+  },
+  {
+    "question": "What is Cross-Lingual Transfer Learning in Multilingual Transformers (like mBERT, XLM-R)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Hard",
+    "reference_answer": "Multilingual models are trained on text across dozens of languages simultaneously using shared subword vocabularies, aligning semantic representations in a shared latent space so models fine-tuned in one language can zero-shot transfer to low-resource languages.",
+    "expected_concepts": [
+      "multilingual training corpus",
+      "shared latent embedding space",
+      "zero-shot cross-lingual transfer",
+      "mBERT and XLM-RoBERTa"
+    ]
+  },
+  {
+    "question": "What is Token-Level Classification vs. Sequence-Level Classification?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Easy",
+    "reference_answer": "Sequence-level classification assigns a single label to an entire text (e.g., sentiment analysis), whereas token-level classification assigns a label to every individual token in the sequence (e.g., Named Entity Recognition or POS tagging).",
+    "expected_concepts": [
+      "whole document vs individual token labeling",
+      "NER and POS tagging at token level",
+      "sentiment analysis at sequence level",
+      "model head configuration"
+    ]
+  },
+  {
+    "question": "What is Parameter Sharing in Recurrent Neural Networks and Transformers?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Parameter sharing applies the exact same set of weights across different time steps (in RNNs) or different sequence positions (in attention heads/layers in Transformers), allowing models to process variable-length inputs efficiently with fewer parameters.",
+    "expected_concepts": [
+      "reusing same weights across sequence steps",
+      "handles variable-length inputs",
+      "reduces total parameter count",
+      "translational invariance"
+    ]
+  },
+  {
+    "question": "What is Masked Language Modeling (MLM) vs Causal Language Modeling (CLM)?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Masked Language Modeling (used in BERT) randomly masks tokens in the middle of a sentence and trains the model to predict them using bidirectional context; Causal Language Modeling (used in GPT) trains the model to predict the next token given only preceding context.",
+    "expected_concepts": [
+      "bidirectional context in MLM",
+      "autoregressive causal prediction in CLM",
+      "BERT vs GPT training objectives",
+      "masking strategies"
+    ]
+  },
+  {
+    "question": "What are hallucinations in Large Language Models and how are they mitigated?",
+    "topic": "Natural Language Processing (NLP)",
+    "difficulty": "Medium",
+    "reference_answer": "Hallucinations occur when LLMs generate fluent but factually incorrect or fabricated information; they are mitigated using Retrieval-Augmented Generation (RAG), Constitutional AI, RLHF preference tuning, constrained decoding, and citation grounding.",
+    "expected_concepts": [
+      "factually incorrect generated output",
+      "mitigated via RAG and external grounding",
+      "RLHF and alignment tuning",
+      "citation verification"
+    ]
+  }
+]

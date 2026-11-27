@@ -1,0 +1,27 @@
+{
+  "topic": "Machine Learning & AI",
+  "difficulty": "Easy",
+  "input_mode": "speech",
+  "total_questions": 1,
+  "session_start": "2026-10-27T21:17:43.581564",
+  "session_end": "2026-10-27T21:17:43.581564",
+  "records": [
+    {
+      "question_num": 1,
+      "question": "How does the K-Nearest Neighbors (KNN) algorithm work, and what are its pros and cons?",
+      "topic": "Machine Learning & AI",
+      "difficulty": "Easy",
+      "user_answer": "What else is there here?",
+      "reference_answer": "KNN is a non-parametric, lazy learning algorithm that classifies a data point based on the majority vote of its K closest neighbors using distance metrics like Euclidean distance; it requires no training phase but has high O(N) inference cost and suffers from the curse of dimensionality.",
+      "expected_concepts": [
+        "lazy learner / instance-based",
+        "Euclidean or Manhattan distance",
+        "high inference latency",
+        "curse of dimensionality",
+        "requires feature scaling"
+      ],
+      "timestamp": "2026-10-27T21:17:43.581564",
+      "input_mode": "speech"
+    }
+  ]
+}

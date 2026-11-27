@@ -1,0 +1,26 @@
+{
+  "topic": "Databases",
+  "difficulty": "Easy",
+  "input_mode": "speech",
+  "total_questions": 1,
+  "session_start": "2026-10-27T21:20:17.364842",
+  "session_end": "2026-10-27T21:20:17.364842",
+  "records": [
+    {
+      "question_num": 1,
+      "question": "What is the difference between a Star Schema and a Snowflake Schema in Data Warehousing?",
+      "topic": "Databases",
+      "difficulty": "Easy",
+      "user_answer": "star",
+      "reference_answer": "A Star Schema consists of a central Fact Table connected directly to denormalized Dimension Tables (faster queries with fewer joins), whereas a Snowflake Schema normalizes the dimension tables into multiple sub-dimension tables (saving storage but requiring more joins).",
+      "expected_concepts": [
+        "central fact table and dimension tables",
+        "denormalized dimensions in star schema",
+        "normalized dimensions in snowflake schema",
+        "query speed vs storage efficiency"
+      ],
+      "timestamp": "2026-10-27T21:20:17.364842",
+      "input_mode": "speech"
+    }
+  ]
+}

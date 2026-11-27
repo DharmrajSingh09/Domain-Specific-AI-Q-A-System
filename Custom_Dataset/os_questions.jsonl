@@ -1,0 +1,601 @@
+[
+  {
+    "question": "What is a Race Condition in an Operating System?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A race condition occurs when two or more concurrent processes or threads access and manipulate shared data simultaneously, and the final outcome depends on the exact interleaving order of their execution.",
+    "expected_concepts": [
+      "concurrent access to shared data",
+      "execution order dependency",
+      "data inconsistency",
+      "requires synchronization"
+    ]
+  },
+  {
+    "question": "What is a Critical Section and what are the three requirements to solve the Critical Section Problem?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A critical section is a code segment where shared resources are accessed; any valid solution must satisfy Mutual Exclusion (only one process inside at a time), Progress (no indefinite postponement of entry selection), and Bounded Waiting (a limit on how many times others can enter before a waiting process gets in).",
+    "expected_concepts": [
+      "mutual exclusion",
+      "progress",
+      "bounded waiting",
+      "shared resource protection"
+    ]
+  },
+  {
+    "question": "What is a Semaphore and how do its wait() and signal() operations work?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A semaphore is an integer synchronization variable accessed only through two atomic operations: wait() (or P), which decrements the value and blocks if the value cannot proceed, and signal() (or V), which increments the value and wakes up a waiting process.",
+    "expected_concepts": [
+      "atomic integer variable",
+      "wait (P) decrements",
+      "signal (V) increments",
+      "process synchronization"
+    ]
+  },
+  {
+    "question": "What is the difference between a Binary Semaphore and a Counting Semaphore?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A binary semaphore can only take values 0 and 1 and is used to enforce mutual exclusion, whereas a counting semaphore can take any non-negative integer value and is used to control access to a resource with multiple identical instances.",
+    "expected_concepts": [
+      "0 or 1 in binary semaphore",
+      "unrestricted non-negative domain in counting semaphore",
+      "mutual exclusion vs multiple resource instances"
+    ]
+  },
+  {
+    "question": "What is the difference between a Mutex and a Binary Semaphore?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "A Mutex is a locking mechanism with strict ownership where only the thread that acquired the lock can release it, whereas a Binary Semaphore is a signaling mechanism with no ownership, allowing one process to wait() and a completely different process to call signal().",
+    "expected_concepts": [
+      "strict thread ownership in mutex",
+      "no ownership in semaphore",
+      "locking vs signaling mechanism",
+      "priority inheritance support in mutex"
+    ]
+  },
+  {
+    "question": "What is Busy Waiting (Spinlock) in Semaphore implementation and how is it avoided?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "Busy waiting occurs when a process continuously loops in user/kernel code checking a lock condition, wasting CPU cycles; it is avoided by blocking the process (moving it to a waiting queue associated with the semaphore) and invoking the CPU scheduler.",
+    "expected_concepts": [
+      "continuous loop checking lock",
+      "wastes CPU cycles",
+      "spinlock useful on multiprocessors for short waits",
+      "block() and wakeup() queue"
+    ]
+  },
+  {
+    "question": "How is the Producer-Consumer (Bounded Buffer) Problem solved using Semaphores?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "It is solved using three semaphores: 'mutex' (initialized to 1) for mutual exclusion on buffer access, 'empty' (initialized to N) to count empty slots for the producer, and 'full' (initialized to 0) to count filled slots for the consumer.",
+    "expected_concepts": [
+      "mutex semaphore = 1",
+      "empty semaphore = N",
+      "full semaphore = 0",
+      "prevents buffer overflow and underflow"
+    ]
+  },
+  {
+    "question": "How does the Readers-Writers Problem work and how is it synchronized?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "The Readers-Writers problem allows multiple concurrent readers to read shared data simultaneously, but requires a writer to have exclusive access; the first-readers-writers solution uses a read_count variable, a mutex for updating read_count, and a rw_mutex for writer exclusion.",
+    "expected_concepts": [
+      "concurrent readers allowed",
+      "exclusive access for writers",
+      "read_count tracking",
+      "writer starvation vs reader starvation"
+    ]
+  },
+  {
+    "question": "What is the Dining Philosophers Problem and how do you prevent Deadlock in it?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "Five philosophers sit around a table needing two adjacent chopsticks to eat; if all pick up their left chopstick simultaneously, deadlock occurs. It is prevented by allowing at most 4 philosophers at the table, picking up both chopsticks atomically, or using an asymmetric order (odd picks left first, even picks right first).",
+    "expected_concepts": [
+      "circular wait on chopsticks",
+      "asymmetric odd/even pickup",
+      "at most N-1 philosophers",
+      "atomic pickup of both chopsticks"
+    ]
+  },
+  {
+    "question": "What is Peterson's Solution for the Critical Section Problem?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "Peterson's Solution is a classic software-based synchronization algorithm for two processes that uses two shared variables— a boolean array 'flag[2]' (indicating intent to enter) and an integer 'turn' (breaking ties)—to guarantee mutual exclusion, progress, and bounded waiting.",
+    "expected_concepts": [
+      "two-process software solution",
+      "flag[2] array and turn variable",
+      "satisfies mutual exclusion, progress, bounded waiting",
+      "may fail on modern architectures due to instruction reordering without memory barriers"
+    ]
+  },
+  {
+    "question": "What are Hardware Synchronization Primitives like Test-and-Set and Compare-and-Swap (CAS)?",
+    "topic": "Operating Systems",
+    "difficulty": "Hard",
+    "reference_answer": "Test-and-Set and Compare-and-Swap (CAS) are special atomic hardware instructions executed in a single uninterruptible memory cycle to test and modify a word's value, serving as the building blocks for spinlocks, mutexes, and lock-free data structures.",
+    "expected_concepts": [
+      "atomic hardware instructions",
+      "Test-and-Set",
+      "Compare-and-Swap (CAS)",
+      "lock-free synchronization"
+    ]
+  },
+  {
+    "question": "What is Priority Inversion and how is it solved?",
+    "topic": "Operating Systems",
+    "difficulty": "Hard",
+    "reference_answer": "Priority inversion occurs when a high-priority process is blocked waiting for a lock held by a low-priority process, which is itself preempted by a medium-priority process; it is solved using the Priority Inheritance Protocol (temporarily boosting the low-priority process's priority).",
+    "expected_concepts": [
+      "high-priority blocked by low-priority",
+      "medium-priority preempts low-priority",
+      "Priority Inheritance Protocol",
+      "Priority Ceiling Protocol"
+    ]
+  },
+  {
+    "question": "What is a Monitor in process synchronization?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "A Monitor is a high-level synchronization construct (abstract data type) that encapsulates shared variables and procedures such that only one process can be active inside the monitor at a time, using Condition Variables (wait and signal) for thread coordination.",
+    "expected_concepts": [
+      "high-level synchronization construct",
+      "implicit mutual exclusion",
+      "condition variables (x.wait and x.signal)",
+      "less error-prone than semaphores"
+    ]
+  },
+  {
+    "question": "What are the four necessary conditions for a Deadlock to occur (Coffman Conditions)?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A deadlock can occur only if four conditions hold simultaneously: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.",
+    "expected_concepts": [
+      "mutual exclusion",
+      "hold and wait",
+      "no preemption",
+      "circular wait"
+    ]
+  },
+  {
+    "question": "What is a Resource Allocation Graph (RAG) and when does a cycle indicate a Deadlock?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "A Resource Allocation Graph is a directed bipartite graph with process vertices, resource vertices, request edges (P -> R), and assignment edges (R -> P); if each resource type has only a single instance, a cycle is both necessary and sufficient for deadlock, whereas with multiple instances, a cycle is necessary but not sufficient.",
+    "expected_concepts": [
+      "request edges and assignment edges",
+      "single instance cycle = deadlock",
+      "multiple instances cycle = possible deadlock",
+      "process and resource nodes"
+    ]
+  },
+  {
+    "question": "What is a Wait-For Graph and how is it used for Deadlock Detection?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "A Wait-For Graph is a simplified directed graph derived from a single-instance Resource Allocation Graph by removing resource nodes and collapsing edges so P_i -> P_j means process P_i is waiting for a resource held by P_j; a cycle in a Wait-For Graph directly indicates a deadlock.",
+    "expected_concepts": [
+      "derived from Resource Allocation Graph",
+      "contains only process nodes",
+      "edge P_i -> P_j means P_i waits for P_j",
+      "cycle detection in O(V^2) or O(V+E) confirms deadlock"
+    ]
+  },
+  {
+    "question": "How does the Banker's Algorithm work for Deadlock Avoidance?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "The Banker's Algorithm avoids deadlock for multi-instance resources by requiring processes to declare their maximum resource needs upfront and running a Safety Algorithm before granting any request to ensure the system remains in a Safe State (where a safe execution sequence exists).",
+    "expected_concepts": [
+      "deadlock avoidance",
+      "Allocation, Max, Available, and Need matrices",
+      "Need = Max - Allocation",
+      "safe state and safe sequence"
+    ]
+  },
+  {
+    "question": "What is the difference between Deadlock Prevention, Deadlock Avoidance, and Deadlock Detection?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "Prevention structurally invalidates at least one of the four Coffman conditions; Avoidance dynamically checks resource requests (e.g., Banker's Algorithm) to stay in a safe state; Detection allows deadlocks to occur and periodically runs cycle/safety checks to recover via process termination or resource preemption.",
+    "expected_concepts": [
+      "breaks Coffman conditions in prevention",
+      "safe state check in avoidance",
+      "wait-for graph in detection",
+      "recovery via rollback or process abort"
+    ]
+  },
+  {
+    "question": "What is the difference between Preemptive and Non-Preemptive CPU Scheduling?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "In non-preemptive scheduling, once a process is allocated the CPU, it keeps it until it terminates or voluntarily enters a waiting state (I/O); in preemptive scheduling, the OS can forcibly interrupt a running process (via timer interrupt or higher-priority arrival) and switch the CPU to another process.",
+    "expected_concepts": [
+      "voluntary release vs forced interruption",
+      "timer interrupts",
+      "better responsiveness in preemptive",
+      "context switch overhead"
+    ]
+  },
+  {
+    "question": "Define Arrival Time, Burst Time, Completion Time, Turnaround Time, Waiting Time, and Response Time in CPU Scheduling.",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "Arrival Time is when a process enters the ready queue; Burst Time is CPU time needed; Completion Time is when execution finishes; Turnaround Time = Completion Time - Arrival Time; Waiting Time = Turnaround Time - Burst Time; Response Time = First CPU allocation time - Arrival Time.",
+    "expected_concepts": [
+      "Turnaround Time = Completion - Arrival",
+      "Waiting Time = Turnaround - Burst",
+      "Response Time = First CPU run - Arrival",
+      "scheduling evaluation metrics"
+    ]
+  },
+  {
+    "question": "What is First-Come, First-Served (FCFS) Scheduling and what is the Convoy Effect?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "FCFS is a non-preemptive scheduling algorithm that executes processes in the order of their arrival; it suffers from the Convoy Effect, where one CPU-bound process with a long burst time blocks many short I/O-bound processes behind it, drastically increasing average waiting time.",
+    "expected_concepts": [
+      "non-preemptive FIFO queue",
+      "Convoy Effect",
+      "high average waiting time",
+      "long CPU-bound blocks short I/O-bound"
+    ]
+  },
+  {
+    "question": "How do Shortest Job First (SJF) and Shortest Remaining Time First (SRTF) work?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "SJF selects the process with the smallest next CPU burst and is provably optimal for minimizing average waiting time; SRTF is its preemptive version, which preempts the running process if a new process arrives with a burst time shorter than the current process's remaining time.",
+    "expected_concepts": [
+      "minimizes average waiting time",
+      "SRTF is preemptive SJF",
+      "starvation of long processes",
+      "burst time predicted via exponential averaging"
+    ]
+  },
+  {
+    "question": "How does Round Robin (RR) Scheduling work and how does Time Quantum size affect performance?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "Round Robin is a preemptive algorithm designed for time-sharing systems where each process gets a fixed time slice (Time Quantum) in a circular FIFO queue; if the time quantum is too large, RR degenerates into FCFS, and if it is too small, excessive context switches degrade throughput.",
+    "expected_concepts": [
+      "preemptive FCFS with time quantum",
+      "good response time and no starvation",
+      "large quantum degenerates to FCFS",
+      "small quantum causes high context switch overhead"
+    ]
+  },
+  {
+    "question": "What is Priority Scheduling, what is Starvation, and how does Aging solve it?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "Priority Scheduling allocates the CPU to the process with the highest priority; its major drawback is Starvation (indefinite blocking of low-priority processes), which is solved by Aging—gradually increasing the priority of processes that wait in the ready queue for a long time.",
+    "expected_concepts": [
+      "CPU allocated by priority number",
+      "starvation / indefinite blocking",
+      "aging gradually increases priority",
+      "can be preemptive or non-preemptive"
+    ]
+  },
+  {
+    "question": "What is the difference between Multilevel Queue (MLQ) and Multilevel Feedback Queue (MLFQ) Scheduling?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "In MLQ, processes are permanently assigned to specific queues (e.g., foreground interactive vs. background batch) with no movement between queues; in MLFQ, processes dynamically move between queues based on their CPU burst behavior, favoring interactive I/O-bound jobs and preventing starvation.",
+    "expected_concepts": [
+      "fixed queue assignment in MLQ",
+      "dynamic inter-queue movement in MLFQ",
+      "demotes CPU-intensive jobs to lower queues",
+      "promotes starving jobs via aging"
+    ]
+  },
+  {
+    "question": "What is Context Switching and what happens during a Context Switch?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A context switch is the mechanism of saving the state (CPU registers, Program Counter, stack pointer, page table base) of the currently running process into its Process Control Block (PCB) and loading the saved PCB state of the next scheduled process; it is pure overhead as no useful user work is done during the switch.",
+    "expected_concepts": [
+      "Process Control Block (PCB)",
+      "saves registers and Program Counter",
+      "loads next process state",
+      "TLB/cache flush overhead"
+    ]
+  },
+  {
+    "question": "What is the difference between Long-Term, Medium-Term, and Short-Term Schedulers?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "The Long-Term (Job) Scheduler selects processes from disk to load into memory and controls the degree of multiprogramming; the Short-Term (CPU) Scheduler frequently selects a ready process to execute on the CPU; the Medium-Term Scheduler handles swapping processes in and out of RAM.",
+    "expected_concepts": [
+      "Long-Term controls degree of multiprogramming",
+      "Short-Term dispatches to CPU",
+      "Medium-Term performs swapping",
+      "execution frequency differences"
+    ]
+  },
+  {
+    "question": "What is the difference between Logical (Virtual) Address and Physical Address?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A logical (or virtual) address is generated by the CPU from the perspective of a running process's virtual address space, whereas a physical address is the actual hardware location in main memory (RAM); the Memory Management Unit (MMU) translates logical addresses to physical addresses at runtime.",
+    "expected_concepts": [
+      "generated by CPU vs actual RAM location",
+      "Memory Management Unit (MMU)",
+      "runtime address translation",
+      "process isolation"
+    ]
+  },
+  {
+    "question": "What is the difference between Internal Fragmentation and External Fragmentation?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "Internal fragmentation occurs when memory is allocated in fixed-size blocks (like pages) and a process uses less than the allocated block, wasting space inside the block; External fragmentation occurs when enough total free memory exists to satisfy a request, but it is scattered in non-contiguous holes.",
+    "expected_concepts": [
+      "wasted space inside allocated block (Paging)",
+      "non-contiguous free holes outside blocks (Segmentation/Contiguous)",
+      "compaction or paging solves external fragmentation"
+    ]
+  },
+  {
+    "question": "Compare First Fit, Best Fit, and Worst Fit contiguous memory allocation algorithms.",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "First Fit allocates the first free hole that is large enough (fastest); Best Fit allocates the smallest hole that is large enough (leaves tiny unusable leftover holes); Worst Fit allocates the largest available hole (leaves larger leftover holes but performs poorly in practice).",
+    "expected_concepts": [
+      "First Fit allocates first sufficient hole",
+      "Best Fit allocates smallest sufficient hole",
+      "Worst Fit allocates largest hole",
+      "external fragmentation"
+    ]
+  },
+  {
+    "question": "What is Paging in Memory Management and how does Address Translation work?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "Paging is a memory management scheme that eliminates external fragmentation by dividing physical memory into fixed-size blocks called Frames and logical memory into blocks of the same size called Pages; a logical address is split into a Page Number (p), used to index the Page Table to find the Frame Number (f), and a Page Offset (d) that remains unchanged.",
+    "expected_concepts": [
+      "fixed-size Pages and Frames",
+      "eliminates external fragmentation",
+      "Page Number (p) and Offset (d)",
+      "Page Table maps page to frame"
+    ]
+  },
+  {
+    "question": "What is a Translation Lookaside Buffer (TLB) and how do you calculate Effective Memory Access Time (EMAT)?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "A TLB is a fast, associative hardware cache inside the MMU that stores recent virtual-to-physical page translations; for single-level paging with TLB hit ratio alpha, TLB access time t, and memory access time m, EMAT = alpha * (t + m) + (1 - alpha) * (t + 2m).",
+    "expected_concepts": [
+      "hardware associative cache for page table entries",
+      "TLB hit requires 1 memory access",
+      "TLB miss requires 2 memory accesses (single-level)",
+      "EMAT formula = alpha(t + m) + (1 - alpha)(t + 2m)"
+    ]
+  },
+  {
+    "question": "Why is Multi-Level (Hierarchical) Paging used?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "In 32-bit or 64-bit systems, a single-level page table for each process would require megabytes or gigabytes of contiguous physical memory; Multi-Level Paging pages the page table itself into a hierarchy (e.g., 4-level page tables in x86-64), allocating inner page tables only for virtual memory regions actually in use.",
+    "expected_concepts": [
+      "avoids large contiguous page table in RAM",
+      "pages the page table",
+      "allocates tables only for used address regions",
+      "increases memory accesses on TLB miss"
+    ]
+  },
+  {
+    "question": "What is an Inverted Page Table and what are its pros and cons?",
+    "topic": "Operating Systems",
+    "difficulty": "Hard",
+    "reference_answer": "An Inverted Page Table has a single global table for the entire system with exactly one entry per physical frame (storing the PID and virtual page number), drastically reducing page table memory overhead, but requiring a hash table to avoid slow linear searches during address translation and making shared memory harder to implement.",
+    "expected_concepts": [
+      "one entry per physical frame globally",
+      "indexed by frame number (stores PID + VPN)",
+      "saves massive RAM on 64-bit systems",
+      "requires hash table for fast lookup"
+    ]
+  },
+  {
+    "question": "What is Segmentation and how does it differ from Paging?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "Segmentation divides a program's memory into variable-sized logical units that match the programmer's view (code, data, stack, heap) using a Segment Table (base and limit), whereas Paging divides memory into fixed-size physical pages invisible to the programmer; Segmentation suffers from external fragmentation while Paging suffers from internal fragmentation.",
+    "expected_concepts": [
+      "variable-sized logical segments vs fixed-size pages",
+      "Segment Table with Base and Limit registers",
+      "programmer-visible vs hardware-transparent",
+      "external vs internal fragmentation"
+    ]
+  },
+  {
+    "question": "What is Virtual Memory and Demand Paging?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "Virtual Memory abstracts physical RAM into a large, uniform logical address space backed by disk storage, allowing programs larger than physical memory to run; Demand Paging implements this by loading pages into RAM lazily—only when they are actually referenced during execution.",
+    "expected_concepts": [
+      "executes programs larger than physical RAM",
+      "lazy loading of pages on demand",
+      "valid-invalid bit in page table",
+      "higher degree of multiprogramming"
+    ]
+  },
+  {
+    "question": "What is a Page Fault and what are the exact steps the OS takes to handle it?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "A page fault occurs when a process accesses a valid virtual page whose page table entry has its valid-invalid bit set to 'invalid' (not in RAM); the MMU traps to the OS kernel, which checks validity, finds a free frame (or evicts a victim page), schedules a disk read into the frame, updates the page table bit to valid, and restarts the interrupted instruction.",
+    "expected_concepts": [
+      "valid-invalid bit is invalid",
+      "MMU hardware trap to OS kernel",
+      "disk I/O to read page into free frame",
+      "update page table and restart instruction"
+    ]
+  },
+  {
+    "question": "How do FIFO, Optimal (OPT), and LRU Page Replacement Algorithms work?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "FIFO evicts the oldest page brought into memory; Optimal (Belady's algorithm) evicts the page that will not be used for the longest period in the future (lowest possible page fault rate, used as a theoretical benchmark); LRU evicts the page that has not been used for the longest time in the past.",
+    "expected_concepts": [
+      "FIFO evicts oldest arrival",
+      "Optimal looks into future (theoretical benchmark)",
+      "LRU uses temporal locality of past references",
+      "minimizing page faults"
+    ]
+  },
+  {
+    "question": "What is Belady's Anomaly and why don't LRU and Optimal suffer from it?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "Belady's Anomaly is the phenomenon where increasing the number of allocated physical page frames results in an increase in the number of page faults (occurring in FIFO); LRU and Optimal never suffer from Belady's Anomaly because they belong to the class of Stack Algorithms, where the set of pages in k frames is always a subset of pages in k+1 frames.",
+    "expected_concepts": [
+      "more frames cause more page faults",
+      "occurs in FIFO replacement",
+      "stack algorithms (LRU and OPT) are immune",
+      "inclusion property (subset of k+1 frames)"
+    ]
+  },
+  {
+    "question": "How does the Second-Chance (Clock) Page Replacement Algorithm approximate LRU?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "True hardware LRU is too expensive to update on every memory reference, so the Clock algorithm arranges pages in a circular list with a hardware Reference Bit (set to 1 on access); when looking for a victim, if the pointer sees a bit of 1, it clears it to 0 and moves on (giving a second chance), evicting the first page it encounters with a Reference Bit of 0.",
+    "expected_concepts": [
+      "approximates LRU with low hardware overhead",
+      "reference bit (0 or 1)",
+      "circular clock hand sweep",
+      "enhanced clock uses reference and dirty (modify) bits"
+    ]
+  },
+  {
+    "question": "What is Thrashing in an Operating System and how does the Working Set Model prevent it?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "Thrashing occurs when processes do not have enough frames to hold their active pages, causing constant page faults and swapping where CPU utilization plummets; the Working Set Model prevents thrashing by tracking the set of pages actively referenced within a moving time window (Delta) and only running processes whose working sets fit in RAM.",
+    "expected_concepts": [
+      "spending more time paging than executing",
+      "CPU utilization drops sharply",
+      "Working Set Model (locality of reference)",
+      "Page Fault Frequency (PFF) control"
+    ]
+  },
+  {
+    "question": "What is Copy-on-Write (CoW) in the context of the fork() system call?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "Instead of duplicating all parent pages when fork() creates a child process, Copy-on-Write allows parent and child to share the same physical frames marked as read-only; if either process attempts to modify a page, a protection fault triggers and the OS copies only that specific page.",
+    "expected_concepts": [
+      "parent and child share physical frames initially",
+      "pages marked read-only",
+      "page copied only on write attempt",
+      "fast process creation and minimal memory waste"
+    ]
+  },
+  {
+    "question": "What is the role of the Dirty Bit (Modify Bit) in a Page Table Entry?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "The hardware sets the Dirty Bit to 1 whenever a byte on that page is written to; when the page replacement algorithm evicts the page, if the dirty bit is 0, the OS avoids an expensive disk write because the copy on disk is already identical to the copy in RAM.",
+    "expected_concepts": [
+      "set by hardware on memory write",
+      "indicates page was modified in RAM",
+      "avoids disk write-back on eviction if bit is 0",
+      "reduces page fault service time"
+    ]
+  },
+  {
+    "question": "What is the Buddy System for Kernel Memory Allocation?",
+    "topic": "Operating Systems",
+    "difficulty": "Hard",
+    "reference_answer": "The Buddy System allocates contiguous physical memory in power-of-2 sized blocks by recursively splitting a larger block into two equal 'buddies' until the smallest sufficient power-of-2 size is reached, and rapidly coalesces adjacent free buddies using bitwise XOR on addresses when freed.",
+    "expected_concepts": [
+      "power-of-2 block splitting",
+      "fast coalescing of free buddies",
+      "internal fragmentation drawback",
+      "Slab Allocator used on top to eliminate internal fragmentation"
+    ]
+  },
+  {
+    "question": "What is the difference between a Process and a Thread, and what resources do threads share?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A process is an independent program in execution with its own isolated virtual address space, whereas threads are lightweight units of CPU execution within a process that share the code section, data section, heap, and open files, while maintaining their own separate stack, registers, and Program Counter.",
+    "expected_concepts": [
+      "shared code, data, heap, and open files",
+      "private stack, registers, and Program Counter per thread",
+      "lightweight context switching (no TLB flush)",
+      "process isolation vs shared memory"
+    ]
+  },
+  {
+    "question": "What is the difference between User-Level Threads and Kernel-Level Threads?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "User-level threads are managed by a user-space library without kernel awareness (fast switching without mode switches, but if one thread makes a blocking system call, the entire process blocks); Kernel-level threads are managed and scheduled directly by the OS kernel across multiple CPU cores.",
+    "expected_concepts": [
+      "user-space library vs OS kernel scheduling",
+      "no kernel mode switch in user threads",
+      "blocking system call blocks all user threads in Many-to-One",
+      "true multiprocessor parallelism in kernel threads"
+    ]
+  },
+  {
+    "question": "What are the main Inter-Process Communication (IPC) mechanisms in an OS?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "Processes communicate via Shared Memory (fastest after setup as it avoids kernel copying, but requires user synchronization like semaphores) or Message Passing (Pipes, Named FIFOs, Message Queues, Sockets, which are synchronized by the kernel).",
+    "expected_concepts": [
+      "Shared Memory (mmap / shmget)",
+      "Message Passing (Pipes, Queues, Sockets)",
+      "zero-copy speed in shared memory",
+      "synchronization required"
+    ]
+  },
+  {
+    "question": "What happens when a System Call is executed (User Mode to Kernel Mode transition)?",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "When a user program invokes a system call, it executes a software interrupt (trap instruction) that switches the CPU hardware mode bit from User Mode (1) to Kernel Mode (0), saves user registers, looks up the handler in the System Call Table via the syscall number, executes the privileged kernel code, and returns to User Mode.",
+    "expected_concepts": [
+      "dual-mode operation (User Mode vs Kernel Mode)",
+      "software trap / interrupt instruction",
+      "system call number and dispatch table",
+      "privileged hardware protection"
+    ]
+  },
+  {
+    "question": "Compare Disk Scheduling Algorithms: FCFS, SSTF, SCAN (Elevator), and C-SCAN.",
+    "topic": "Operating Systems",
+    "difficulty": "Medium",
+    "reference_answer": "FCFS serves disk requests in arrival order (high seek time); SSTF (Shortest Seek Time First) serves the request closest to the current head position (can cause starvation); SCAN moves the head from one end of the disk to the other and reverses direction like an elevator; C-SCAN moves in one direction only and jumps back to the start to provide uniform waiting times.",
+    "expected_concepts": [
+      "minimizing disk head seek time",
+      "SSTF starvation of distant cylinders",
+      "SCAN (Elevator algorithm)",
+      "C-SCAN uniform wait time",
+      "LOOK and C-LOOK optimizations"
+    ]
+  },
+  {
+    "question": "What is the difference between a Zombie Process and an Orphan Process in Unix/Linux?",
+    "topic": "Operating Systems",
+    "difficulty": "Easy",
+    "reference_answer": "A Zombie process is a child process that has finished execution (via exit()), but whose entry remains in the process table because its parent has not yet read its exit status via wait(); an Orphan process is a still-running child process whose parent has terminated, causing it to be adopted and reaped by the init/systemd process (PID 1).",
+    "expected_concepts": [
+      "zombie terminated but waiting for parent wait()",
+      "zombie holds PID and process table entry",
+      "orphan parent died while child is still running",
+      "orphan adopted by init/systemd (PID 1)"
+    ]
+  }
+]

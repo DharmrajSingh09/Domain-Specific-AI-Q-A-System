@@ -1,0 +1,602 @@
+[
+  {
+    "question": "What are the five SOLID principles of Object-Oriented Design?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "SOLID stands for Single Responsibility Principle (SRP), Open/Closed Principle (OCP), Liskov Substitution Principle (LSP), Interface Segregation Principle (ISP), and Dependency Inversion Principle (DIP), which guide maintainable and scalable software design.",
+    "expected_concepts": [
+      "Single Responsibility Principle",
+      "Open/Closed Principle",
+      "Liskov Substitution Principle",
+      "Interface Segregation Principle",
+      "Dependency Inversion Principle"
+    ]
+  },
+  {
+    "question": "Explain the Single Responsibility Principle (SRP).",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Single Responsibility Principle states that a class or module should have only one reason to change, meaning it should encapsulate only one cohesive responsibility or actor.",
+    "expected_concepts": [
+      "one reason to change",
+      "high cohesion",
+      "separation of concerns",
+      "easier maintenance and testing"
+    ]
+  },
+  {
+    "question": "Explain the Open/Closed Principle (OCP).",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Open/Closed Principle states that software entities (classes, modules, functions) should be open for extension (new behavior can be added) but closed for modification (existing tested source code remains untouched), typically achieved through polymorphism and interfaces.",
+    "expected_concepts": [
+      "open for extension",
+      "closed for modification",
+      "abstraction and polymorphism",
+      "prevents regression bugs"
+    ]
+  },
+  {
+    "question": "Explain the Liskov Substitution Principle (LSP) with a classic violation example.",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "LSP states that objects of a superclass must be replaceable with objects of a subclass without breaking the application's behavior or invariants; a classic violation is Square inheriting from Rectangle, where setting width independently mutates height and breaks Rectangle's area postcondition.",
+    "expected_concepts": [
+      "behavioral subtyping",
+      "subclass replaceable for superclass",
+      "Square-Rectangle violation",
+      "preserves preconditions and postconditions"
+    ]
+  },
+  {
+    "question": "Explain the Interface Segregation Principle (ISP).",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Interface Segregation Principle states that clients should not be forced to depend upon fat interfaces containing methods they do not use; instead, large interfaces should be split into smaller, role-specific interfaces.",
+    "expected_concepts": [
+      "no fat interfaces",
+      "role-specific small interfaces",
+      "avoids dummy/unimplemented methods",
+      "decouples clients"
+    ]
+  },
+  {
+    "question": "Explain the Dependency Inversion Principle (DIP) and how it relates to Dependency Injection (DI).",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "DIP states that high-level modules should not depend on low-level modules, and both should depend on abstractions (interfaces); Dependency Injection is the concrete technique of supplying those external dependencies from the outside (via constructor, setter, or IoC container) rather than instantiating them internally.",
+    "expected_concepts": [
+      "depend on abstractions not concretions",
+      "high-level decoupled from low-level",
+      "Inversion of Control (IoC)",
+      "Constructor Dependency Injection"
+    ]
+  },
+  {
+    "question": "What are the three main categories of Gang of Four (GoF) Design Patterns?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The three GoF categories are Creational Patterns (object instantiation mechanisms), Structural Patterns (how classes and objects are composed into larger structures), and Behavioral Patterns (communication and responsibility assignment between objects).",
+    "expected_concepts": [
+      "Creational patterns",
+      "Structural patterns",
+      "Behavioral patterns",
+      "Gang of Four (GoF)"
+    ]
+  },
+  {
+    "question": "What is the Singleton Design Pattern and how do you make it thread-safe?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Singleton pattern restricts a class to a single instance and provides a global access point using a private constructor; it is made thread-safe using eager initialization, a static inner holder class (Bill Pugh), enum singleton, or Double-Checked Locking with a volatile instance variable.",
+    "expected_concepts": [
+      "single instance and private constructor",
+      "global access point",
+      "Double-Checked Locking with volatile",
+      "difficult to unit test (global state drawback)"
+    ]
+  },
+  {
+    "question": "What is the difference between the Factory Method Pattern and the Abstract Factory Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "Factory Method uses inheritance to let subclasses decide which single product class to instantiate by overriding a factory method, whereas Abstract Factory uses composition to provide an interface for creating families of related or dependent objects without specifying their concrete classes.",
+    "expected_concepts": [
+      "single product vs family of related products",
+      "inheritance (method override) vs object composition",
+      "decouples client from concrete instantiation"
+    ]
+  },
+  {
+    "question": "What is the Builder Design Pattern and when should you use it?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Builder pattern separates the construction of a complex object from its representation, allowing step-by-step creation via a fluent interface; it is ideal for objects with many optional parameters or immutable objects, avoiding the Telescoping Constructor anti-pattern.",
+    "expected_concepts": [
+      "step-by-step complex object construction",
+      "solves telescoping constructor anti-pattern",
+      "fluent method chaining",
+      "immutable object creation"
+    ]
+  },
+  {
+    "question": "What is the Prototype Design Pattern and what is Shallow Copy vs. Deep Copy?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Prototype pattern creates new objects by cloning an existing instance when direct instantiation is costly; a Shallow Copy copies primitive fields and shares references to nested objects, whereas a Deep Copy recursively duplicates all referenced nested objects.",
+    "expected_concepts": [
+      "cloning existing instance",
+      "avoids expensive initialization",
+      "shallow copy shares nested references",
+      "deep copy duplicates full object graph"
+    ]
+  },
+  {
+    "question": "What is the Adapter Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Adapter pattern acts as a structural wrapper that converts the interface of an existing (often legacy or third-party) class into another interface that the client expects, allowing incompatible interfaces to work together.",
+    "expected_concepts": [
+      "wraps incompatible interface",
+      "translates client calls to adaptee",
+      "object adapter (composition) vs class adapter (inheritance)",
+      "third-party library integration"
+    ]
+  },
+  {
+    "question": "What is the Decorator Design Pattern and how does it differ from Inheritance?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Decorator pattern dynamically attaches additional responsibilities to an object at runtime by wrapping it in decorator objects that implement the same interface; unlike static inheritance, it allows flexible combinations of behaviors without causing a subclass explosion.",
+    "expected_concepts": [
+      "dynamic runtime behavior attachment",
+      "implements same interface and wraps component",
+      "avoids subclass explosion",
+      "Java I/O streams example"
+    ]
+  },
+  {
+    "question": "What is the Facade Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Facade pattern provides a simplified, unified high-level interface to a complex subsystem of classes, reducing coupling between clients and the internal complexity of the subsystem.",
+    "expected_concepts": [
+      "simplified unified interface",
+      "hides complex subsystem internals",
+      "reduces client coupling",
+      "does not prevent direct subsystem access if needed"
+    ]
+  },
+  {
+    "question": "What is the Proxy Design Pattern and what are its common variants?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Proxy pattern provides a surrogate or placeholder object that implements the same interface as the real service to control access to it; common variants include Virtual Proxy (lazy initialization), Protection Proxy (access control), Caching Proxy, and Remote Proxy.",
+    "expected_concepts": [
+      "surrogate controlling access to real object",
+      "Virtual Proxy (lazy loading)",
+      "Protection Proxy (security/permissions)",
+      "Caching and Remote Proxy"
+    ]
+  },
+  {
+    "question": "How do Adapter, Decorator, Facade, and Proxy patterns differ from each other?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Hard",
+    "reference_answer": "Adapter changes an existing interface to match what a client expects; Decorator keeps the same interface while adding new responsibilities; Facade defines a new, simpler interface over a whole subsystem; Proxy keeps the exact same interface while controlling access or lifecycle of the underlying object.",
+    "expected_concepts": [
+      "Adapter converts interface",
+      "Decorator enhances behavior on same interface",
+      "Facade simplifies complex subsystem",
+      "Proxy controls access on same interface"
+    ]
+  },
+  {
+    "question": "What is the Composite Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Composite pattern composes objects into tree structures to represent part-whole hierarchies (like file systems with files and directories or UI DOM elements), allowing clients to treat individual leaf objects and composite containers uniformly through a common interface.",
+    "expected_concepts": [
+      "part-whole tree hierarchy",
+      "Component, Leaf, and Composite",
+      "uniform treatment of leaves and containers",
+      "file system / UI component hierarchy"
+    ]
+  },
+  {
+    "question": "What is the Flyweight Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Hard",
+    "reference_answer": "The Flyweight pattern minimizes memory usage when creating millions of similar objects by separating immutable shared state (Intrinsic State, stored inside cached flyweight objects) from context-dependent unique state (Extrinsic State, passed in by the client).",
+    "expected_concepts": [
+      "memory optimization through object sharing",
+      "intrinsic state (shared, immutable)",
+      "extrinsic state (context-specific, external)",
+      "flyweight factory cache"
+    ]
+  },
+  {
+    "question": "What is the Bridge Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Hard",
+    "reference_answer": "The Bridge pattern decouples an abstraction from its implementation using composition so that the two hierarchies can vary independently, turning a Cartesian product (M x N subclasses) into two orthogonal hierarchies (M + N classes).",
+    "expected_concepts": [
+      "decouples abstraction from implementation",
+      "independent orthogonal variation",
+      "reduces M*N classes to M+N",
+      "composition over inheritance"
+    ]
+  },
+  {
+    "question": "What is the Observer Design Pattern (Publish-Subscribe)?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Observer pattern defines a one-to-many dependency between objects so that when one object ( the Subject) changes state, all its registered dependents (Observers) are notified and updated automatically.",
+    "expected_concepts": [
+      "one-to-many dependency",
+      "Subject and Observers",
+      "subscribe/unsubscribe and notify()",
+      "event-driven systems and UI listeners"
+    ]
+  },
+  {
+    "question": "What is the Strategy Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Strategy pattern defines a family of algorithms, encapsulates each one behind a common interface, and makes them interchangeable at runtime within a Context object, eliminating long conditional if-else or switch statements.",
+    "expected_concepts": [
+      "encapsulates interchangeable algorithms",
+      "runtime algorithm switching via composition",
+      "eliminates complex if-else/switch blocks",
+      "satisfies Open/Closed Principle"
+    ]
+  },
+  {
+    "question": "What is the difference between the Strategy Pattern and the State Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "While both share an identical UML structure using composition, Strategy encapsulates independent algorithms usually chosen once or swapped by the client, whereas State encapsulates state-specific behaviors where the Context or State objects automatically transition between states based on internal lifecycle rules.",
+    "expected_concepts": [
+      "identical UML structure",
+      "client-selected algorithm in Strategy",
+      "automatic state transitions in State",
+      "finite state machine modeling"
+    ]
+  },
+  {
+    "question": "What is the Command Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Command pattern encapsulates a request as a standalone object containing all information about the action and its receiver, allowing you to parameterize methods with requests, queue or log operations, and support Undo/Redo functionality.",
+    "expected_concepts": [
+      "encapsulates request as an object",
+      "Invoker, Command, and Receiver",
+      "supports Undo and Redo stacks",
+      "task queuing and transactional logging"
+    ]
+  },
+  {
+    "question": "What is the Template Method Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Template Method pattern defines the skeleton of an algorithm in a base class method, deferring specific customizable steps to subclasses via abstract or hook methods while keeping the overall algorithm sequence invariant.",
+    "expected_concepts": [
+      "algorithm skeleton in base class",
+      "subclasses override specific steps",
+      "invariant execution order (final template method)",
+      "Hollywood Principle (Don't call us, we'll call you)"
+    ]
+  },
+  {
+    "question": "What is the Chain of Responsibility Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Chain of Responsibility pattern passes a request along a linked chain of handlers where each handler decides either to process the request, pass it to the next handler in the chain, or short-circuit the pipeline (commonly used in HTTP middleware, logging, and authentication filters).",
+    "expected_concepts": [
+      "linked pipeline of handlers",
+      "decouples sender from receiver",
+      "HTTP middleware and servlet filters",
+      "short-circuiting or forwarding requests"
+    ]
+  },
+  {
+    "question": "What is the Iterator Design Pattern?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Iterator pattern provides a standard way to access elements of an aggregate collection sequentially (via hasNext() and next()) without exposing its underlying internal representation (array, tree, graph, or hash table).",
+    "expected_concepts": [
+      "sequential traversal",
+      "hides underlying data structure",
+      "hasNext() and next() interface",
+      "supports multiple concurrent traversals"
+    ]
+  },
+  {
+    "question": "What is the Mediator Design Pattern and how does it reduce coupling?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Mediator pattern reduces chaotic many-to-many dependencies between communicating components by forcing them to collaborate only through a central Mediator object (like an air traffic control tower), converting a mesh topology into a star topology.",
+    "expected_concepts": [
+      "centralizes component communication",
+      "converts many-to-many mesh into star topology",
+      "reduces direct coupling between colleagues",
+      "UI dialog controllers and chat rooms"
+    ]
+  },
+  {
+    "question": "What is the Visitor Design Pattern and what is Double Dispatch?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Hard",
+    "reference_answer": "The Visitor pattern separates algorithms from the object structure they operate on (such as an Abstract Syntax Tree in compilers), allowing new operations to be added without modifying element classes by using Double Dispatch (element.accept(visitor) calling visitor.visit(this)).",
+    "expected_concepts": [
+      "adds new operations without changing element classes",
+      "Double Dispatch (accept and visit)",
+      "Abstract Syntax Tree (AST) traversal",
+      "hard to add new element subclasses"
+    ]
+  },
+  {
+    "question": "Why is 'Favor Composition over Inheritance' a core software design principle?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "Inheritance is a static compile-time ('is-a') relationship that exposes parent internals and breaks encapsulation (the Fragile Base Class Problem), whereas Composition ('has-a') injects behavior via interfaces, offering loose coupling, easy mocking in unit tests, and runtime flexibility.",
+    "expected_concepts": [
+      "has-a vs is-a relationship",
+      "avoids Fragile Base Class Problem",
+      "preserves encapsulation",
+      "runtime behavior swapping and easier testing"
+    ]
+  },
+  {
+    "question": "What are Cohesion and Coupling in Software Engineering?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "Cohesion measures how strongly related and focused the responsibilities inside a single module are, while Coupling measures the degree of interdependence between different modules; good software architecture always strives for High Cohesion and Low Coupling.",
+    "expected_concepts": [
+      "High Cohesion and Low Coupling",
+      "intra-module relatedness vs inter-module dependency",
+      "improves modularity and maintainability",
+      "reduces ripple effects of changes"
+    ]
+  },
+  {
+    "question": "Explain the DRY, KISS, and YAGNI principles.",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "DRY (Don't Repeat Yourself) states every piece of domain knowledge should have a single authoritative representation; KISS (Keep It Simple, Stupid) avoids unnecessary complexity; YAGNI (You Aren't Gonna Need It) warns against building speculative features before they are actually required.",
+    "expected_concepts": [
+      "Don't Repeat Yourself (DRY)",
+      "Keep It Simple, Stupid (KISS)",
+      "You Aren't Gonna Need It (YAGNI)",
+      "prevents over-engineering and code duplication"
+    ]
+  },
+  {
+    "question": "What is the Law of Demeter (Principle of Least Knowledge)?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Law of Demeter states that an object should only call methods on itself, its own fields, method parameters, or objects it directly instantiates, avoiding 'train wreck' method chaining (e.g., a.getB().getC().doSomething()) that tightly couples callers to internal object graphs.",
+    "expected_concepts": [
+      "talk only to immediate friends",
+      "avoids train-wreck method chaining",
+      "reduces structural coupling",
+      "Tell, Don't Ask principle"
+    ]
+  },
+  {
+    "question": "Compare MVC (Model-View-Controller), MVP (Model-View-Presenter), and MVVM (Model-View-ViewModel).",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "In MVC, the Controller handles input and updates the Model while the View observes the Model; in MVP, a passive View delegates all UI logic to the Presenter via an interface; in MVVM, the View binds declaratively to observable properties on the ViewModel via two-way data binding.",
+    "expected_concepts": [
+      "separation of UI and business logic",
+      "passive view in MVP",
+      "declarative data binding in MVVM",
+      "testability of Presenter and ViewModel"
+    ]
+  },
+  {
+    "question": "What is the difference between Monolithic Architecture and Microservices Architecture?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "A Monolith packages all business modules into a single deployable unit sharing one database (simple deployment and local function calls, but hard to scale independently), whereas Microservices decompose the system into independently deployable services organized around business domains with separate data stores.",
+    "expected_concepts": [
+      "single deployable unit vs independent services",
+      "shared database vs database-per-service",
+      "independent scaling and fault isolation",
+      "distributed system complexity (network latency, tracing)"
+    ]
+  },
+  {
+    "question": "What is Hexagonal Architecture (Ports and Adapters) / Clean Architecture?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Hard",
+    "reference_answer": "Hexagonal and Clean Architectures place core business logic and domain entities at the center with zero dependencies on external frameworks; the core defines inbound/outbound interfaces (Ports), and external infrastructure like databases, REST controllers, and message brokers implement them (Adapters).",
+    "expected_concepts": [
+      "domain core isolated from frameworks and DB",
+      "inward dependency rule",
+      "Ports (interfaces) and Adapters (implementations)",
+      "highly testable business logic"
+    ]
+  },
+  {
+    "question": "What are the core tactical and strategic concepts of Domain-Driven Design (DDD)?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Hard",
+    "reference_answer": "Strategically, DDD aligns software with business domains using Ubiquitous Language and Bounded Contexts; tactically, it models the domain using Entities (identity-based), Value Objects (immutable, attribute-based), Aggregates with an Aggregate Root (transactional consistency boundary), Repositories, and Domain Events.",
+    "expected_concepts": [
+      "Ubiquitous Language and Bounded Context",
+      "Entities vs immutable Value Objects",
+      "Aggregate Root consistency boundary",
+      "Repositories and Domain Events"
+    ]
+  },
+  {
+    "question": "What are CQRS (Command Query Responsibility Segregation) and Event Sourcing?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Hard",
+    "reference_answer": "CQRS separates write operations (Commands that mutate state) from read operations (Queries optimized for fast projection views) using distinct models; Event Sourcing persists state changes as an immutable, append-only sequence of domain events rather than overwriting current state.",
+    "expected_concepts": [
+      "separates read and write models",
+      "append-only immutable event log",
+      "state reconstructed by replaying events",
+      "full audit trail and eventual consistency"
+    ]
+  },
+  {
+    "question": "What is the Circuit Breaker Pattern in distributed systems?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Circuit Breaker pattern prevents cascading failures when calling an unhealthy remote service by operating as a state machine with three states: Closed (normal traffic flows), Open (requests fail fast immediately when error threshold is exceeded), and Half-Open (allows limited probe requests to test recovery).",
+    "expected_concepts": [
+      "prevents cascading failures",
+      "Closed, Open, and Half-Open states",
+      "fail-fast and fallback response",
+      "graceful degradation"
+    ]
+  },
+  {
+    "question": "What is the Strangler Fig Pattern for legacy system migration?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "The Strangler Fig pattern incrementally migrates a legacy monolith by placing an API Gateway or routing proxy in front of it and gradually extracting and redirecting specific routes/features to new microservices until the legacy system is completely replaced and decommissioned.",
+    "expected_concepts": [
+      "incremental legacy migration",
+      "routing facade / API Gateway",
+      "avoids risky big-bang rewrite",
+      "gradual feature replacement"
+    ]
+  },
+  {
+    "question": "What is the Testing Pyramid in Software Engineering?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "The Testing Pyramid structures automated tests into three layers: a large base of fast, isolated Unit Tests, a middle layer of Integration/Contract Tests verifying component and database interactions, and a small top layer of slow, end-to-end (E2E) UI tests.",
+    "expected_concepts": [
+      "Unit Tests at base (fast, cheap, isolated)",
+      "Integration Tests in middle",
+      "End-to-End (E2E) Tests at top",
+      "trade-off between speed, cost, and realistic confidence"
+    ]
+  },
+  {
+    "question": "What is Test-Driven Development (TDD) and its Red-Green-Refactor cycle?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "Test-Driven Development is an iterative practice where developers write automated tests before writing production code, following the Red-Green-Refactor cycle: Red (write a failing test for the desired behavior), Green (write the minimal code needed to pass the test), and Refactor (clean up the code while keeping tests green).",
+    "expected_concepts": [
+      "write failing test first (Red)",
+      "write minimal passing code (Green)",
+      "improve design safely (Refactor)",
+      "drives modular, testable API design"
+    ]
+  },
+  {
+    "question": "What is the difference between a Stub, a Mock, and a Fake in Unit Testing?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "A Stub provides canned, hardcoded responses to calls made during a test (state verification); a Mock is pre-programmed with expectations to verify that specific methods were called with exact arguments (behavior verification); a Fake has a working, lightweight implementation (like an in-memory database).",
+    "expected_concepts": [
+      "Stub returns canned answers",
+      "Mock verifies interactions and call counts",
+      "Fake provides working lightweight implementation",
+      "Test Doubles for isolating unit under test"
+    ]
+  },
+  {
+    "question": "Compare Waterfall and Agile (Scrum vs. Kanban) Software Development Methodologies.",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "Waterfall is a linear, sequential model where each phase (Requirements, Design, Coding, Testing) must finish before the next begins; Agile delivers working software iteratively—Scrum uses fixed-length Sprints with roles and ceremonies, while Kanban uses continuous flow and Work-In-Progress (WIP) limits.",
+    "expected_concepts": [
+      "sequential phases in Waterfall",
+      "iterative incremental delivery in Agile",
+      "time-boxed Sprints in Scrum",
+      "continuous flow and WIP limits in Kanban"
+    ]
+  },
+  {
+    "question": "What is Continuous Integration and Continuous Delivery/Deployment (CI/CD)?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "Continuous Integration (CI) automatically builds, lints, and runs tests whenever developers merge code into a shared repository; Continuous Delivery ensures the artifact is always deployable to production with a manual approval gate, while Continuous Deployment automatically releases every passing build to production.",
+    "expected_concepts": [
+      "automated build and test on commit (CI)",
+      "early bug detection",
+      "manual release gate in Continuous Delivery",
+      "automated production release in Continuous Deployment"
+    ]
+  },
+  {
+    "question": "What is the difference between Blue-Green Deployment and Canary Deployment?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "Blue-Green deployment maintains two identical production environments (Blue live, Green idle) and switches 100% of traffic via router/load balancer for instant cutover and rollback; Canary deployment gradually rolls out the new version to a small subset (e.g., 1-5%) of live users and monitors metrics before full rollout.",
+    "expected_concepts": [
+      "two identical environments in Blue-Green",
+      "instant traffic switch and rollback",
+      "gradual percentage rollout in Canary",
+      "zero-downtime deployment"
+    ]
+  },
+  {
+    "question": "What are the constraints of a RESTful API and what is Idempotency in HTTP methods?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "REST requires stateless client-server communication, cacheability, uniform resource-based URIs, and layered systems; an HTTP method is idempotent if making the exact same request multiple times produces the same server state as making it once (GET, PUT, DELETE are idempotent; POST is not).",
+    "expected_concepts": [
+      "statelessness and resource URIs",
+      "idempotency (same state on repeated retries)",
+      "GET, PUT, DELETE are idempotent",
+      "POST is non-idempotent (unless using an Idempotency-Key)"
+    ]
+  },
+  {
+    "question": "When would you choose REST vs. GraphQL vs. gRPC?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "REST is ideal for standard public web APIs and HTTP caching; GraphQL allows frontend clients to query exact nested fields in a single request (solving over-fetching and under-fetching); gRPC uses HTTP/2 and binary Protocol Buffers for high-performance, low-latency internal microservice communication and bidirectional streaming.",
+    "expected_concepts": [
+      "REST resource endpoints and HTTP caching",
+      "GraphQL solves over-fetching and under-fetching",
+      "gRPC uses HTTP/2 and Protobuf binary serialization",
+      "streaming and strongly typed contracts in gRPC"
+    ]
+  },
+  {
+    "question": "What is Technical Debt, what are Code Smells, and what is Refactoring?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "Technical Debt is the implied future rework cost of choosing an expedited design shortcut now; Code Smells (like God Class, Long Method, Feature Envy) are surface indicators of deeper design flaws; Refactoring is restructuring internal code to remove smells without changing external behavior.",
+    "expected_concepts": [
+      "expedited design trade-off and interest cost",
+      "God Class, Long Method, Shotgun Surgery smells",
+      "refactoring preserves external behavior",
+      "backed by automated regression tests"
+    ]
+  },
+  {
+    "question": "What is the Dependency Injection Container (IoC Container) Lifecycle (Singleton, Scoped, Transient)?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Medium",
+    "reference_answer": "An IoC Container manages object creation and lifetimes: Transient creates a brand-new instance every time the dependency is requested; Scoped creates one instance per client request (e.g., one per HTTP request); Singleton creates a single instance shared across the entire application lifetime.",
+    "expected_concepts": [
+      "Transient (new instance per injection)",
+      "Scoped (one instance per HTTP request/scope)",
+      "Singleton (one instance per application lifetime)",
+      "captive dependency pitfall (injecting Scoped into Singleton)"
+    ]
+  },
+  {
+    "question": "What is Semantic Versioning (SemVer) and how do MAJOR.MINOR.PATCH numbers work?",
+    "topic": "Software Engineering & Design Patterns",
+    "difficulty": "Easy",
+    "reference_answer": "Semantic Versioning uses a three-part version number (MAJOR.MINOR.PATCH): MAJOR is incremented when introducing incompatible breaking API changes, MINOR is incremented when adding functionality in a backward-compatible manner, and PATCH is incremented for backward-compatible bug fixes.",
+    "expected_concepts": [
+      "MAJOR.MINOR.PATCH format",
+      "MAJOR for breaking API changes",
+      "MINOR for backward-compatible features",
+      "PATCH for backward-compatible bug fixes"
+    ]
+  }
+]

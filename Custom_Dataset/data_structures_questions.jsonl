@@ -1,0 +1,609 @@
+[
+  {
+    "question": "What is the difference between an Array and a Linked List?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "An array stores elements in contiguous memory locations allowing O(1) random access, whereas a linked list stores elements in non-contiguous nodes connected via pointers, allowing O(1) insertion and deletion when the node is known.",
+    "expected_concepts": [
+      "contiguous memory",
+      "non-contiguous nodes",
+      "O(1) random access",
+      "dynamic size",
+      "pointer overhead"
+    ]
+  },
+  {
+    "question": "What is a Stack and what principle does it follow?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A stack is a linear data structure that follows the Last-In, First-Out (LIFO) principle, where insertion (push) and deletion (pop) happen at the same end called the top.",
+    "expected_concepts": [
+      "LIFO principle",
+      "push operation",
+      "pop operation",
+      "top pointer"
+    ]
+  },
+  {
+    "question": "What is a Queue and what principle does it follow?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A queue is a linear data structure that follows the First-In, First-Out (FIFO) principle, where elements are inserted at the rear (enqueue) and removed from the front (dequeue).",
+    "expected_concepts": [
+      "FIFO principle",
+      "enqueue at rear",
+      "dequeue at front",
+      "linear structure"
+    ]
+  },
+  {
+    "question": "What is a Circular Queue and why is it used?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A circular queue connects the last position back to the first position to form a circle, preventing memory wastage caused by unutilized empty spaces in a standard array-based queue.",
+    "expected_concepts": [
+      "reuses empty spaces",
+      "modulo arithmetic",
+      "prevents false overflow",
+      "ring buffer"
+    ]
+  },
+  {
+    "question": "What is a Doubly Linked List?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A doubly linked list is a linked data structure where each node contains data and two pointers: one pointing to the next node and another pointing to the previous node, enabling bidirectional traversal.",
+    "expected_concepts": [
+      "next and previous pointers",
+      "bidirectional traversal",
+      "easier deletion",
+      "extra memory overhead"
+    ]
+  },
+  {
+    "question": "How do you detect a cycle in a Singly Linked List?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A cycle can be detected in O(n) time and O(1) space using Floyd's Cycle-Finding Algorithm (Tortoise and Hare), where a slow pointer moves one step and a fast pointer moves two steps at a time.",
+    "expected_concepts": [
+      "Floyd's cycle-finding algorithm",
+      "slow and fast pointers",
+      "O(1) auxiliary space",
+      "pointers meet in cycle"
+    ]
+  },
+  {
+    "question": "What is a Binary Search Tree (BST)?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A Binary Search Tree is a binary tree in which for every node, all keys in its left subtree are smaller than the node's key, and all keys in its right subtree are greater.",
+    "expected_concepts": [
+      "left subtree smaller",
+      "right subtree greater",
+      "O(log n) average search",
+      "inorder traversal gives sorted order"
+    ]
+  },
+  {
+    "question": "What are the three main depth-first traversal methods for a Binary Tree?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "The three main depth-first traversals are Inorder (Left, Root, Right), Preorder (Root, Left, Right), and Postorder (Left, Right, Root).",
+    "expected_concepts": [
+      "inorder traversal",
+      "preorder traversal",
+      "postorder traversal",
+      "depth-first traversal"
+    ]
+  },
+  {
+    "question": "What is an AVL Tree?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "An AVL tree is a self-balancing Binary Search Tree where the difference between the heights of the left and right subtrees (balance factor) for any node is at most 1.",
+    "expected_concepts": [
+      "self-balancing BST",
+      "balance factor -1, 0, or 1",
+      "tree rotations",
+      "O(log n) worst-case operations"
+    ]
+  },
+  {
+    "question": "What are the four types of rotations in an AVL Tree?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "The four rotations used to restore balance in an AVL tree are Left-Left (LL), Right-Right (RR), Left-Right (LR), and Right-Left (RL) rotations.",
+    "expected_concepts": [
+      "LL rotation",
+      "RR rotation",
+      "LR rotation",
+      "RL rotation",
+      "rebalancing height"
+    ]
+  },
+  {
+    "question": "What is a Red-Black Tree?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Red-Black Tree is a self-balancing BST where each node is colored red or black, satisfying properties like root being black, no two adjacent red nodes, and equal black height on all root-to-NULL paths.",
+    "expected_concepts": [
+      "node coloring",
+      "no adjacent red nodes",
+      "equal black height",
+      "fewer rotations than AVL"
+    ]
+  },
+  {
+    "question": "What is the difference between an AVL Tree and a Red-Black Tree?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "AVL trees are more strictly balanced, providing faster lookups, whereas Red-Black trees are loosely balanced, requiring fewer rotations and offering faster insertion and deletion.",
+    "expected_concepts": [
+      "strict vs loose balancing",
+      "faster lookups in AVL",
+      "faster insertions in Red-Black",
+      "rotation overhead"
+    ]
+  },
+  {
+    "question": "What is a Heap data structure?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A Heap is a complete binary tree that satisfies the heap property: in a Max-Heap, every parent node is greater than or equal to its children; in a Min-Heap, every parent is less than or equal to its children.",
+    "expected_concepts": [
+      "complete binary tree",
+      "max-heap and min-heap",
+      "heap property",
+      "used in priority queues"
+    ]
+  },
+  {
+    "question": "What is the time complexity of building a Binary Heap from an unsorted array of n elements?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "Building a binary heap from an unsorted array using the bottom-up heapify approach takes O(n) time complexity.",
+    "expected_concepts": [
+      "O(n) time complexity",
+      "bottom-up heapify",
+      "sift-down operation",
+      "convergent series"
+    ]
+  },
+  {
+    "question": "What is a Priority Queue and how is it commonly implemented?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A Priority Queue is an abstract data type where each element has an associated priority, and elements with higher priority are dequeued before elements with lower priority; it is commonly implemented using a Binary Heap.",
+    "expected_concepts": [
+      "priority-based dequeue",
+      "binary heap implementation",
+      "O(log n) insert and extract",
+      "O(1) peek"
+    ]
+  },
+  {
+    "question": "What is a Hash Table and how does it work?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A Hash Table stores key-value pairs and uses a hash function to compute an index into an array of buckets, providing O(1) average time complexity for lookups, insertions, and deletions.",
+    "expected_concepts": [
+      "key-value pairs",
+      "hash function",
+      "O(1) average time",
+      "buckets or slots"
+    ]
+  },
+  {
+    "question": "What is a Hash Collision and how can it be resolved?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A hash collision occurs when a hash function maps two different keys to the same array index; it is resolved mainly via Separate Chaining (linked lists at buckets) or Open Addressing (probing).",
+    "expected_concepts": [
+      "same hash index",
+      "separate chaining",
+      "open addressing",
+      "linear and quadratic probing",
+      "double hashing"
+    ]
+  },
+  {
+    "question": "What is Load Factor in a Hash Table?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "The load factor is the ratio of the number of stored elements to the total number of buckets in the hash table; when it exceeds a threshold (e.g., 0.75), rehashing is triggered to maintain O(1) performance.",
+    "expected_concepts": [
+      "elements divided by buckets",
+      "rehashing threshold",
+      "collision probability",
+      "table resizing"
+    ]
+  },
+  {
+    "question": "What is the difference between Linear Probing, Quadratic Probing, and Double Hashing?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "Linear probing checks sequential slots causing primary clustering, quadratic probing uses quadratic intervals reducing primary clustering, and double hashing applies a second hash function to eliminate both primary and secondary clustering.",
+    "expected_concepts": [
+      "open addressing",
+      "primary clustering",
+      "secondary clustering",
+      "second hash function"
+    ]
+  },
+  {
+    "question": "What is a Trie (Prefix Tree)?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A Trie is an n-ary tree-like data structure used to store strings where each node represents a character, enabling fast prefix-based searches and autocomplete in O(L) time, where L is the string length.",
+    "expected_concepts": [
+      "prefix tree",
+      "character nodes",
+      "O(L) lookup time",
+      "autocomplete and spell check"
+    ]
+  },
+  {
+    "question": "What is a Graph and what are its two primary representations?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A Graph is a non-linear data structure consisting of vertices (nodes) and edges; it is primarily represented using an Adjacency Matrix or an Adjacency List.",
+    "expected_concepts": [
+      "vertices and edges",
+      "adjacency matrix",
+      "adjacency list",
+      "non-linear data structure"
+    ]
+  },
+  {
+    "question": "When should you use an Adjacency Matrix vs an Adjacency List?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "An Adjacency Matrix is preferred for dense graphs and O(1) edge lookups using O(V^2) space, while an Adjacency List is preferred for sparse graphs as it uses O(V + E) space.",
+    "expected_concepts": [
+      "dense vs sparse graphs",
+      "O(V^2) vs O(V + E) space",
+      "O(1) edge lookup",
+      "neighbor iteration efficiency"
+    ]
+  },
+  {
+    "question": "What is the difference between Breadth-First Search (BFS) and Depth-First Search (DFS)?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "BFS explores a graph level by level using a Queue and finds the shortest path in unweighted graphs, while DFS explores as deep as possible along each branch using a Stack (or recursion).",
+    "expected_concepts": [
+      "level-by-level vs deep exploration",
+      "queue vs stack",
+      "shortest path in unweighted graph",
+      "O(V + E) time complexity"
+    ]
+  },
+  {
+    "question": "What is Topological Sorting in a Graph?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "Topological sorting is a linear ordering of vertices in a Directed Acyclic Graph (DAG) such that for every directed edge u -> v, vertex u comes before vertex v in the ordering.",
+    "expected_concepts": [
+      "Directed Acyclic Graph (DAG)",
+      "linear ordering",
+      "dependency resolution",
+      "Kahn's algorithm or DFS"
+    ]
+  },
+  {
+    "question": "What is a Disjoint Set (Union-Find) data structure?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A Disjoint Set tracks a set of elements partitioned into non-overlapping subsets, supporting near-constant time Union and Find operations using Path Compression and Union by Rank/Size.",
+    "expected_concepts": [
+      "non-overlapping subsets",
+      "path compression",
+      "union by rank",
+      "inverse Ackermann time complexity",
+      "cycle detection and Kruskal's"
+    ]
+  },
+  {
+    "question": "What is a Minimum Spanning Tree (MST)?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A Minimum Spanning Tree is a subset of edges of a connected, edge-weighted undirected graph that connects all vertices together without any cycles and with the minimum possible total edge weight.",
+    "expected_concepts": [
+      "connects all vertices",
+      "V - 1 edges",
+      "no cycles",
+      "minimum total weight",
+      "Prim's and Kruskal's algorithms"
+    ]
+  },
+  {
+    "question": "What is the difference between Prim's and Kruskal's algorithms for MST?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "Prim's algorithm grows the MST from a starting vertex by greedily adding the cheapest adjacent edge (good for dense graphs), whereas Kruskal's sorts all edges by weight and adds them using Union-Find if they don't form a cycle (good for sparse graphs).",
+    "expected_concepts": [
+      "vertex-based vs edge-based",
+      "priority queue in Prim's",
+      "union-find in Kruskal's",
+      "dense vs sparse graphs"
+    ]
+  },
+  {
+    "question": "How does Dijkstra's Algorithm work and what is its limitation?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "Dijkstra's algorithm finds the shortest path from a source vertex to all other vertices in a graph by greedily relaxing edges using a Min-Priority Queue, but it fails on graphs with negative edge weights.",
+    "expected_concepts": [
+      "single-source shortest path",
+      "greedy approach",
+      "edge relaxation",
+      "fails on negative weight edges"
+    ]
+  },
+  {
+    "question": "How does the Bellman-Ford Algorithm differ from Dijkstra's Algorithm?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "Bellman-Ford computes single-source shortest paths by relaxing all edges V - 1 times in O(VE) time; unlike Dijkstra's, it handles negative edge weights and can detect negative weight cycles.",
+    "expected_concepts": [
+      "handles negative weights",
+      "detects negative weight cycles",
+      "relaxes edges V - 1 times",
+      "O(V * E) time complexity"
+    ]
+  },
+  {
+    "question": "What is a Segment Tree and when is it used?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Segment Tree is a binary tree data structure used for storing intervals or segments, enabling both range queries (like range sum or minimum) and point/range updates in O(log n) time.",
+    "expected_concepts": [
+      "range queries",
+      "point and range updates",
+      "O(log n) time complexity",
+      "O(n) space complexity",
+      "lazy propagation"
+    ]
+  },
+  {
+    "question": "What is a Fenwick Tree (Binary Indexed Tree)?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Fenwick Tree is an array-based data structure that efficiently calculates prefix sums and updates elements in O(log n) time while requiring only O(n) space using bitwise operations on indices.",
+    "expected_concepts": [
+      "prefix sums",
+      "point updates",
+      "O(log n) time",
+      "bitwise least significant bit",
+      "less memory than segment tree"
+    ]
+  },
+  {
+    "question": "What is a Deque (Double-Ended Queue)?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A Deque is a generalized queue data structure that allows insertion and deletion of elements from both the front and the rear ends in O(1) time.",
+    "expected_concepts": [
+      "double-ended operations",
+      "insert and delete at both ends",
+      "O(1) time complexity",
+      "sliding window maximum"
+    ]
+  },
+  {
+    "question": "What is a Monotonic Stack and where is it used?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A Monotonic Stack is a stack whose elements are maintained in a strictly increasing or decreasing order by popping violating elements, commonly used to solve Next Greater Element and Largest Rectangle in Histogram problems in O(n) time.",
+    "expected_concepts": [
+      "increasing or decreasing order",
+      "next greater element",
+      "O(n) amortized time",
+      "histogram problems"
+    ]
+  },
+  {
+    "question": "What is a B-Tree and why is it suited for disk storage?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A B-Tree is a self-balancing m-ary search tree where each node can hold multiple keys and children, minimizing tree height and reducing slow disk I/O operations.",
+    "expected_concepts": [
+      "self-balancing m-ary tree",
+      "multiple keys per node",
+      "high fanout",
+      "minimizes disk I/O"
+    ]
+  },
+  {
+    "question": "What is the difference between a Complete Binary Tree and a Full Binary Tree?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A Full Binary Tree is one where every node has either 0 or 2 children, whereas a Complete Binary Tree is completely filled on all levels except possibly the last, which is filled from left to right.",
+    "expected_concepts": [
+      "0 or 2 children in full tree",
+      "filled left to right in complete tree",
+      "array representation of complete tree"
+    ]
+  },
+  {
+    "question": "What is a Skip List?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Skip List is a probabilistic multi-layered linked list data structure that allows O(log n) average time complexity for search, insertion, and deletion by skipping over multiple elements in higher layers.",
+    "expected_concepts": [
+      "probabilistic data structure",
+      "multi-layered linked list",
+      "O(log n) average search",
+      "alternative to balanced trees"
+    ]
+  },
+  {
+    "question": "What is a Bloom Filter?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Bloom Filter is a space-efficient probabilistic data structure consisting of a bit array and multiple hash functions used to test whether an element is a member of a set; it can yield false positives but never false negatives.",
+    "expected_concepts": [
+      "probabilistic set membership",
+      "bit array and multiple hashes",
+      "false positives possible",
+      "no false negatives",
+      "space-efficient"
+    ]
+  },
+  {
+    "question": "How is an LRU (Least Recently Used) Cache implemented in O(1) time?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "An LRU Cache is implemented by combining a Hash Map (storing keys mapped to node references for O(1) lookup) and a Doubly Linked List (maintaining usage order for O(1) eviction and movement to the front).",
+    "expected_concepts": [
+      "hash map plus doubly linked list",
+      "O(1) get and put",
+      "evict least recently used",
+      "move accessed node to head"
+    ]
+  },
+  {
+    "question": "What is Amortized Time Complexity in the context of Dynamic Arrays (like C++ std::vector or Java ArrayList)?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "Although resizing a dynamic array by doubling its capacity and copying elements takes O(n) time, it happens so infrequently that the average (amortized) cost per insertion over a sequence of n operations is O(1).",
+    "expected_concepts": [
+      "capacity doubling",
+      "O(n) worst-case resize",
+      "O(1) amortized insertion",
+      "aggregate analysis"
+    ]
+  },
+  {
+    "question": "What is a Sparse Matrix and how is it efficiently stored?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "A Sparse Matrix is a matrix in which most elements are zero; it is efficiently stored by recording only non-zero elements using formats like Coordinate List (COO - row, column, value) or Compressed Sparse Row (CSR).",
+    "expected_concepts": [
+      "majority zero elements",
+      "stores only non-zero values",
+      "row-column-value triplets",
+      "Compressed Sparse Row (CSR)"
+    ]
+  },
+  {
+    "question": "What is a Suffix Tree or Suffix Array?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Suffix Tree is a compressed trie of all suffixes of a given string, and a Suffix Array is a sorted array of all suffixes, both enabling fast pattern matching and substring queries.",
+    "expected_concepts": [
+      "compressed trie of suffixes",
+      "sorted array of suffixes",
+      "fast substring search",
+      "longest common substring"
+    ]
+  },
+  {
+    "question": "What is Strongly Connected Components (SCC) in a Directed Graph?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Strongly Connected Component of a directed graph is a maximal subgraph in which there is a directed path from every vertex to every other vertex, commonly found in O(V + E) time using Kosaraju's or Tarjan's algorithm.",
+    "expected_concepts": [
+      "mutual reachability",
+      "directed graph",
+      "Kosaraju's algorithm",
+      "Tarjan's algorithm",
+      "O(V + E) time"
+    ]
+  },
+  {
+    "question": "What is an Articulation Point (Cut Vertex) in a Graph?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "An articulation point is a vertex in an undirected graph whose removal (along with its incident edges) increases the number of connected components in the graph.",
+    "expected_concepts": [
+      "increases connected components",
+      "single point of failure",
+      "Tarjan's DFS discovery and low time"
+    ]
+  },
+  {
+    "question": "What is the Floyd-Warshall Algorithm?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "The Floyd-Warshall algorithm is a dynamic programming algorithm that finds the shortest paths between all pairs of vertices in a weighted graph in O(V^3) time.",
+    "expected_concepts": [
+      "all-pairs shortest path",
+      "dynamic programming",
+      "O(V^3) time complexity",
+      "works with negative edges (no negative cycles)"
+    ]
+  },
+  {
+    "question": "What is a Threaded Binary Tree?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A Threaded Binary Tree replaces NULL left and right pointers in nodes with threads pointing to the inorder predecessor and inorder successor, enabling O(1) space inorder traversal without a stack or recursion.",
+    "expected_concepts": [
+      "replaces NULL pointers",
+      "inorder predecessor and successor",
+      "traversal without stack or recursion",
+      "single and double threading"
+    ]
+  },
+  {
+    "question": "What is a Splay Tree?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Splay Tree is a self-adjusting Binary Search Tree that moves recently accessed elements to the root via splaying (rotations), providing O(log n) amortized time and fast access to frequently used elements.",
+    "expected_concepts": [
+      "self-adjusting BST",
+      "splaying to root",
+      "temporal locality of reference",
+      "O(log n) amortized complexity"
+    ]
+  },
+  {
+    "question": "What is a Treap?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A Treap is a randomized binary search tree that maintains both BST ordering on keys and Heap ordering on randomly assigned priorities, ensuring O(log n) expected height with high probability.",
+    "expected_concepts": [
+      "tree plus heap",
+      "BST property on keys",
+      "heap property on random priorities",
+      "O(log n) expected time"
+    ]
+  },
+  {
+    "question": "What is a K-D Tree (K-Dimensional Tree)?",
+    "topic": "Data Structures",
+    "difficulty": "Hard",
+    "reference_answer": "A K-D Tree is a space-partitioning binary search tree used to organize points in a k-dimensional space, enabling efficient multidimensional range searches and nearest-neighbor queries.",
+    "expected_concepts": [
+      "space-partitioning tree",
+      "k-dimensional points",
+      "nearest-neighbor search",
+      "alternating axis splits"
+    ]
+  },
+  {
+    "question": "How are Infix, Prefix, and Postfix expressions related to Stacks?",
+    "topic": "Data Structures",
+    "difficulty": "Easy",
+    "reference_answer": "Stacks are used to convert infix expressions to postfix or prefix notation using operator precedence (Shunting-Yard algorithm) and to evaluate postfix/prefix expressions in a single O(n) pass without parentheses.",
+    "expected_concepts": [
+      "operator precedence",
+      "postfix evaluation",
+      "no parentheses needed in postfix",
+      "O(n) time evaluation"
+    ]
+  },
+  {
+    "question": "What is a Bipartite Graph and how do you check if a graph is bipartite?",
+    "topic": "Data Structures",
+    "difficulty": "Medium",
+    "reference_answer": "A Bipartite Graph is a graph whose vertices can be divided into two disjoint sets such that every edge connects vertices from different sets; it is checked in O(V + E) time using 2-coloring via BFS or DFS (no odd-length cycles).",
+    "expected_concepts": [
+      "two disjoint vertex sets",
+      "2-coloring with BFS or DFS",
+      "no odd-length cycles",
+      "O(V + E) time complexity"
+    ]
+  }
+]

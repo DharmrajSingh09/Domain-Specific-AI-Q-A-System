@@ -1,0 +1,25 @@
+{
+  "topic": "DBMS",
+  "difficulty": "Easy",
+  "input_mode": "speech",
+  "total_questions": 1,
+  "session_start": "2026-10-27T21:23:48.718704",
+  "session_end": "2026-10-27T21:23:48.718704",
+  "records": [
+    {
+      "question_num": 1,
+      "question": "What is a Superkey vs a Candidate Key?",
+      "topic": "DBMS",
+      "difficulty": "Easy",
+      "user_answer": "a super key is versus a standard key is a super key is a key in which which contains all the available columns which can be considered which can make up a primary key and a candidate key is the key which is suitable for qualifying as a primary key",
+      "reference_answer": "A superkey is any set of attributes that uniquely identifies a tuple, whereas a candidate key is a minimal superkey with no redundant attributes.",
+      "expected_concepts": [
+        "unique identification",
+        "minimal superkey",
+        "no redundant attributes"
+      ],
+      "timestamp": "2026-10-27T21:23:48.718704",
+      "input_mode": "speech"
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+[
+  {
+    "question": "What is normalization in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "Normalization reduces redundancy and improves data integrity by organizing data into structured normal forms.",
+    "expected_concepts": [
+      "reduces redundancy",
+      "improves data integrity",
+      "normal forms"
+    ]
+  },
+  {
+    "question": "What are the ACID properties in a DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "ACID stands for Atomicity, Consistency, Isolation, and Durability, which ensure reliable processing of database transactions.",
+    "expected_concepts": [
+      "atomicity",
+      "consistency",
+      "isolation",
+      "durability",
+      "reliable transactions"
+    ]
+  },
+  {
+    "question": "What is the difference between a Primary Key and a Unique Key?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "A primary key uniquely identifies each record and cannot contain NULL values, whereas a unique key also enforces uniqueness but allows one NULL value.",
+    "expected_concepts": [
+      "unique identification",
+      "no NULL in primary key",
+      "allows NULL in unique key",
+      "one primary key per table"
+    ]
+  },
+  {
+    "question": "What is a Foreign Key?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "A foreign key is an attribute in one table that references the primary key of another table to maintain referential integrity.",
+    "expected_concepts": [
+      "references primary key",
+      "referential integrity",
+      "links two tables"
+    ]
+  },
+  {
+    "question": "Explain First Normal Form (1NF).",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "A relation is in 1NF if all its attributes contain only atomic (indivisible) values and there are no repeating groups.",
+    "expected_concepts": [
+      "atomic values",
+      "indivisible attributes",
+      "no repeating groups"
+    ]
+  },
+  {
+    "question": "Explain Second Normal Form (2NF).",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A table is in 2NF if it is in 1NF and every non-prime attribute is fully functionally dependent on the entire primary key, eliminating partial dependencies.",
+    "expected_concepts": [
+      "must be in 1NF",
+      "no partial dependency",
+      "full functional dependency"
+    ]
+  },
+  {
+    "question": "Explain Third Normal Form (3NF).",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A table is in 3NF if it is in 2NF and contains no transitive dependencies among non-prime attributes.",
+    "expected_concepts": [
+      "must be in 2NF",
+      "no transitive dependency",
+      "non-prime attributes"
+    ]
+  },
+  {
+    "question": "What is Boyce-Codd Normal Form (BCNF)?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "BCNF is a stricter version of 3NF where for every non-trivial functional dependency X -> Y, X must be a superkey.",
+    "expected_concepts": [
+      "stricter than 3NF",
+      "functional dependency",
+      "determinant is a superkey"
+    ]
+  },
+  {
+    "question": "What is a deadlock in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A deadlock occurs when two or more transactions are waiting indefinitely for locks held by each other to be released.",
+    "expected_concepts": [
+      "mutual waiting",
+      "resource locks",
+      "circular wait",
+      "transactions blocked"
+    ]
+  },
+  {
+    "question": "How is deadlock handled in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Deadlocks are handled through prevention protocols (Wait-Die, Wound-Wait), detection via wait-for graphs, and recovery via transaction rollback.",
+    "expected_concepts": [
+      "wait-for graph",
+      "wait-die",
+      "wound-wait",
+      "transaction rollback"
+    ]
+  },
+  {
+    "question": "What is Two-Phase Locking (2PL)?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Two-Phase Locking is a concurrency control protocol that ensures serializability by dividing transaction execution into a growing phase (acquiring locks) and a shrinking phase (releasing locks).",
+    "expected_concepts": [
+      "concurrency control",
+      "growing phase",
+      "shrinking phase",
+      "serializability"
+    ]
+  },
+  {
+    "question": "What is the difference between Strict 2PL and Rigorous 2PL?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "In Strict 2PL, only exclusive (write) locks are held until commit/abort, whereas in Rigorous 2PL, both shared (read) and exclusive locks are held until commit/abort.",
+    "expected_concepts": [
+      "exclusive locks",
+      "shared locks",
+      "held until commit",
+      "cascadeless schedules"
+    ]
+  },
+  {
+    "question": "What is a dirty read in database transactions?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A dirty read occurs when a transaction reads data that has been modified by another concurrent transaction but not yet committed.",
+    "expected_concepts": [
+      "uncommitted data",
+      "concurrent transactions",
+      "rollback risk"
+    ]
+  },
+  {
+    "question": "What is a phantom read?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A phantom read occurs when a transaction re-executes a query returning a set of rows and finds that additional rows satisfying the condition have been inserted by another committed transaction.",
+    "expected_concepts": [
+      "new rows inserted",
+      "range queries",
+      "inconsistent row sets"
+    ]
+  },
+  {
+    "question": "What are the four transaction isolation levels in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "The four isolation levels are Read Uncommitted, Read Committed, Repeatable Read, and Serializable, ordered from lowest to highest isolation.",
+    "expected_concepts": [
+      "read uncommitted",
+      "read committed",
+      "repeatable read",
+      "serializable"
+    ]
+  },
+  {
+    "question": "What is the difference between Conflict Serializability and View Serializability?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "Conflict serializability checks if a schedule can be transformed into a serial schedule by swapping non-conflicting operations using a precedence graph, while view serializability checks if the schedule is view-equivalent to a serial schedule.",
+    "expected_concepts": [
+      "precedence graph",
+      "non-conflicting operations",
+      "view equivalence",
+      "blind writes"
+    ]
+  },
+  {
+    "question": "What is an ER (Entity-Relationship) diagram?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "An ER diagram is a visual conceptual data model that represents entities, their attributes, and the relationships between them.",
+    "expected_concepts": [
+      "entities",
+      "attributes",
+      "relationships",
+      "conceptual design"
+    ]
+  },
+  {
+    "question": "What is a Weak Entity in an ER diagram?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A weak entity is an entity that cannot be uniquely identified by its own attributes alone and depends on a strong (owner) entity along with a partial key (discriminator).",
+    "expected_concepts": [
+      "no primary key",
+      "depends on strong entity",
+      "partial key or discriminator",
+      "identifying relationship"
+    ]
+  },
+  {
+    "question": "What is data independence in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "Data independence is the capacity to change the schema at one level of a database system without having to change the schema at the next higher level.",
+    "expected_concepts": [
+      "three-schema architecture",
+      "physical data independence",
+      "logical data independence"
+    ]
+  },
+  {
+    "question": "What is the difference between Physical and Logical Data Independence?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Physical data independence allows changes to physical storage without affecting the conceptual schema, while logical data independence allows changes to the conceptual schema without affecting external views.",
+    "expected_concepts": [
+      "physical storage changes",
+      "conceptual schema changes",
+      "external views unaffected"
+    ]
+  },
+  {
+    "question": "What is the Three-Schema Architecture in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "The Three-Schema Architecture divides the database into Internal (physical storage), Conceptual (logical structure), and External (user views) levels to achieve data abstraction and independence.",
+    "expected_concepts": [
+      "internal level",
+      "conceptual level",
+      "external level",
+      "data abstraction"
+    ]
+  },
+  {
+    "question": "What is a Superkey vs a Candidate Key?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "A superkey is any set of attributes that uniquely identifies a tuple, whereas a candidate key is a minimal superkey with no redundant attributes.",
+    "expected_concepts": [
+      "unique identification",
+      "minimal superkey",
+      "no redundant attributes"
+    ]
+  },
+  {
+    "question": "What is Functional Dependency?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "A functional dependency (X -> Y) is a constraint between two sets of attributes where the value of attribute X uniquely determines the value of attribute Y.",
+    "expected_concepts": [
+      "determinant",
+      "dependent attribute",
+      "unique determination"
+    ]
+  },
+  {
+    "question": "What are Armstrong's Axioms?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Armstrong's Axioms are a set of sound and complete inference rules (Reflexivity, Augmentation, Transitivity) used to infer all functional dependencies on a relational database.",
+    "expected_concepts": [
+      "reflexivity",
+      "augmentation",
+      "transitivity",
+      "inferring functional dependencies"
+    ]
+  },
+  {
+    "question": "What is Lossless Join Decomposition?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "Lossless join decomposition ensures that when a relation is decomposed into two or more smaller relations, joining them back via natural join produces the exact original relation without spurious tuples.",
+    "expected_concepts": [
+      "no spurious tuples",
+      "natural join reconstruction",
+      "common attribute is superkey"
+    ]
+  },
+  {
+    "question": "What is Dependency Preserving Decomposition?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "A decomposition is dependency preserving if the union of functional dependencies projected onto the decomposed relations has the same closure as the original set of dependencies.",
+    "expected_concepts": [
+      "functional dependency closure",
+      "no join needed to verify FDs",
+      "projection of dependencies"
+    ]
+  },
+  {
+    "question": "What is Relational Algebra?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "Relational algebra is a procedural query language that takes instances of relations as input and yields instances of relations as output using operators like select, project, union, and join.",
+    "expected_concepts": [
+      "procedural query language",
+      "selection and projection",
+      "relational operators"
+    ]
+  },
+  {
+    "question": "What is the difference between Relational Algebra and Relational Calculus?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Relational algebra is procedural (specifies how to retrieve data), whereas relational calculus is non-procedural or declarative (specifies what data to retrieve).",
+    "expected_concepts": [
+      "procedural vs declarative",
+      "tuple relational calculus",
+      "domain relational calculus"
+    ]
+  },
+  {
+    "question": "What is Write-Ahead Logging (WAL)?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "Write-Ahead Logging is a recovery protocol ensuring that all log records describing modifications to database pages are flushed to stable storage before the actual data pages are written to disk.",
+    "expected_concepts": [
+      "crash recovery",
+      "log flushed before data",
+      "atomicity and durability",
+      "undo and redo logging"
+    ]
+  },
+  {
+    "question": "What is the ARIES recovery algorithm?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "ARIES is a steal/no-force database recovery algorithm that uses Write-Ahead Logging and operates in three phases after a crash: Analysis, Redo, and Undo.",
+    "expected_concepts": [
+      "analysis phase",
+      "redo phase",
+      "undo phase",
+      "steal/no-force policy"
+    ]
+  },
+  {
+    "question": "What is the difference between Steal and No-Force buffer management policies?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "A Steal policy allows the buffer manager to write uncommitted dirty pages to disk, requiring Undo logging, while a No-Force policy does not require dirty pages to be flushed to disk at commit time, requiring Redo logging.",
+    "expected_concepts": [
+      "uncommitted pages to disk",
+      "undo logging",
+      "redo logging",
+      "buffer pool management"
+    ]
+  },
+  {
+    "question": "What is a Checkpoint in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A checkpoint is a mechanism where all modified buffer blocks and log records are flushed to disk periodically to reduce the time required for crash recovery.",
+    "expected_concepts": [
+      "flushing dirty pages",
+      "reduces recovery time",
+      "log synchronization"
+    ]
+  },
+  {
+    "question": "What is Timestamp Ordering Protocol?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "Timestamp Ordering is a lock-free concurrency control mechanism that orders transactions based on their timestamps to guarantee conflict serializability and prevent deadlocks.",
+    "expected_concepts": [
+      "read and write timestamps",
+      "deadlock-free",
+      "conflict serializability",
+      "transaction rollback"
+    ]
+  },
+  {
+    "question": "What is Thomas' Write Rule?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "Thomas' Write Rule is a modification to the Timestamp Ordering protocol that ignores obsolete write operations instead of rolling back the transaction, improving concurrency.",
+    "expected_concepts": [
+      "ignores obsolete writes",
+      "view serializability",
+      "timestamp ordering optimization"
+    ]
+  },
+  {
+    "question": "What is Multi-Version Concurrency Control (MVCC)?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "MVCC is a concurrency control method that maintains multiple physical versions of a data item so that read operations do not block write operations and vice versa.",
+    "expected_concepts": [
+      "multiple data versions",
+      "readers do not block writers",
+      "snapshot isolation"
+    ]
+  },
+  {
+    "question": "What is Fourth Normal Form (4NF)?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "A relation is in 4NF if it is in BCNF and contains no non-trivial multi-valued dependencies.",
+    "expected_concepts": [
+      "must be in BCNF",
+      "multi-valued dependency",
+      "independent multi-valued facts"
+    ]
+  },
+  {
+    "question": "What is Fifth Normal Form (5NF)?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "A relation is in 5NF (Project-Join Normal Form) if it is in 4NF and contains no join dependencies that are not implied by the candidate keys.",
+    "expected_concepts": [
+      "project-join normal form",
+      "join dependency",
+      "lossless decomposition"
+    ]
+  },
+  {
+    "question": "What is a B+ Tree and why is it used in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A B+ Tree is a self-balancing multi-level search tree where all data pointers are stored in linked leaf nodes, minimizing disk I/O and optimizing both point and range queries.",
+    "expected_concepts": [
+      "self-balancing tree",
+      "data in leaf nodes",
+      "linked leaf nodes for range queries",
+      "minimizes disk I/O"
+    ]
+  },
+  {
+    "question": "What is the difference between a B-Tree and a B+ Tree?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "In a B-Tree, keys and data pointers can be stored in both internal and leaf nodes, whereas in a B+ Tree, data pointers are stored only in leaf nodes, which are linked sequentially.",
+    "expected_concepts": [
+      "internal vs leaf node storage",
+      "linked leaf nodes",
+      "higher fanout in B+ tree"
+    ]
+  },
+  {
+    "question": "What is a Clustered vs Non-Clustered Index?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A clustered index determines the physical storage order of data rows in a table (only one per table), whereas a non-clustered index stores pointers to the physical data separately.",
+    "expected_concepts": [
+      "physical sorting of data",
+      "one clustered index per table",
+      "secondary pointers in non-clustered"
+    ]
+  },
+  {
+    "question": "What is a Dense Index vs a Sparse Index?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "A dense index contains an index record for every search key value in the data file, while a sparse index contains index records for only some search key values (typically one per data block).",
+    "expected_concepts": [
+      "entry for every search key",
+      "entry per data block",
+      "requires sorted data for sparse index"
+    ]
+  },
+  {
+    "question": "What is Denormalization and when is it used?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Denormalization is the intentional introduction of redundancy into a normalized database schema to reduce expensive joins and improve read query performance.",
+    "expected_concepts": [
+      "intentional redundancy",
+      "improves read performance",
+      "reduces joins",
+      "slower writes trade-off"
+    ]
+  },
+  {
+    "question": "What is Referential Integrity?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "Referential integrity is a relational constraint ensuring that a foreign key value in a child table always matches an existing primary key value in the parent table or is NULL.",
+    "expected_concepts": [
+      "foreign key constraint",
+      "no orphan records",
+      "cascade delete or update"
+    ]
+  },
+  {
+    "question": "What are Cascading Actions in Foreign Keys?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "Cascading actions (like ON DELETE CASCADE or ON UPDATE CASCADE) automatically propagate deletions or updates of primary key rows in the parent table to matching foreign key rows in child tables.",
+    "expected_concepts": [
+      "on delete cascade",
+      "on update cascade",
+      "maintains referential integrity"
+    ]
+  },
+  {
+    "question": "What is a Cascadeless Schedule?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "A cascadeless schedule is one where a transaction is only allowed to read a data item after the transaction that last wrote it has committed, preventing cascading rollbacks.",
+    "expected_concepts": [
+      "prevents cascading rollback",
+      "reads only committed data",
+      "subset of recoverable schedules"
+    ]
+  },
+  {
+    "question": "What is a Recoverable Schedule?",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "reference_answer": "A schedule is recoverable if, for every pair of transactions where T2 reads data written by T1, T1 commits before T2 commits.",
+    "expected_concepts": [
+      "commit order dependency",
+      "dirty read handling",
+      "transaction recovery"
+    ]
+  },
+  {
+    "question": "What is Generalization and Specialization in ER modeling?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Generalization is a bottom-up approach combining lower-level entities with shared features into a higher-level superclass, while Specialization is a top-down approach dividing an entity into sub-entities.",
+    "expected_concepts": [
+      "bottom-up vs top-down",
+      "is-a relationship",
+      "attribute inheritance"
+    ]
+  },
+  {
+    "question": "What is Aggregation in an ER Model?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Aggregation is an abstraction in which a relationship set and its participating entity sets are treated as a single higher-level entity set so it can participate in another relationship.",
+    "expected_concepts": [
+      "relationship among relationships",
+      "higher-level abstraction",
+      "composite entity"
+    ]
+  },
+  {
+    "question": "What is Cardinality Ratio in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "reference_answer": "Cardinality ratio specifies the maximum number of relationship instances that an entity can participate in, such as 1:1, 1:N, or M:N.",
+    "expected_concepts": [
+      "one-to-one",
+      "one-to-many",
+      "many-to-many",
+      "relationship participation"
+    ]
+  },
+  {
+    "question": "What is Query Optimization in DBMS?",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "reference_answer": "Query optimization is the process of selecting the most efficient query execution plan among multiple candidate plans using relational algebra equivalences and cost estimation.",
+    "expected_concepts": [
+      "execution plan",
+      "cost-based optimizer",
+      "heuristic optimization",
+      "minimizing disk I/O and CPU"
+    ]
+  }
+]

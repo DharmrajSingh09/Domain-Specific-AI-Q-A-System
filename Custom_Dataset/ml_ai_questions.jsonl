@@ -1,0 +1,612 @@
+[
+  {
+    "question": "What is the difference between Supervised, Unsupervised, and Reinforcement Learning?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Supervised learning trains models on labeled input-output pairs, unsupervised learning discovers hidden patterns in unlabeled data, and reinforcement learning trains an agent to make sequential decisions by maximizing cumulative reward in an environment.",
+    "expected_concepts": [
+      "labeled data in supervised",
+      "unlabeled data in unsupervised",
+      "agent and environment",
+      "reward maximization in reinforcement"
+    ]
+  },
+  {
+    "question": "What is the Bias-Variance Tradeoff?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Bias is error from overly simplistic assumptions leading to underfitting, while variance is error from high sensitivity to training data fluctuations leading to overfitting; the tradeoff involves balancing both to minimize total generalization error.",
+    "expected_concepts": [
+      "high bias causes underfitting",
+      "high variance causes overfitting",
+      "generalization error",
+      "model complexity balance"
+    ]
+  },
+  {
+    "question": "What is Overfitting and how can you prevent it?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Overfitting occurs when a model learns noise and specific details of the training data rather than the underlying pattern, performing poorly on unseen data; it is prevented using regularization (L1/L2), cross-validation, dropout, early stopping, and adding more training data.",
+    "expected_concepts": [
+      "memorizing training noise",
+      "poor test generalization",
+      "L1 and L2 regularization",
+      "dropout and early stopping",
+      "cross-validation"
+    ]
+  },
+  {
+    "question": "What is the difference between L1 (Lasso) and L2 (Ridge) Regularization?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "L1 regularization adds the absolute value of weights as a penalty and drives less important feature weights to zero (performing feature selection), whereas L2 regularization adds the squared magnitude of weights, shrinking weights evenly without making them exactly zero.",
+    "expected_concepts": [
+      "Lasso vs Ridge",
+      "absolute weight penalty in L1",
+      "squared weight penalty in L2",
+      "sparse weights and feature selection in L1"
+    ]
+  },
+  {
+    "question": "How does Gradient Descent work, and what are its main variants?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Gradient Descent is an iterative optimization algorithm that minimizes a loss function by updating model parameters in the opposite direction of the gradient; its main variants are Batch Gradient Descent, Stochastic Gradient Descent (SGD), and Mini-Batch Gradient Descent.",
+    "expected_concepts": [
+      "minimizes loss function",
+      "opposite direction of gradient",
+      "learning rate",
+      "Batch, Stochastic (SGD), and Mini-Batch"
+    ]
+  },
+  {
+    "question": "Why is Logistic Regression used for classification despite having 'Regression' in its name?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Logistic Regression applies the logistic (sigmoid) function to a linear combination of inputs to squash the output between 0 and 1, modeling the probability of an instance belonging to a specific class.",
+    "expected_concepts": [
+      "sigmoid or logistic function",
+      "probability output between 0 and 1",
+      "log-odds (logit)",
+      "binary cross-entropy loss"
+    ]
+  },
+  {
+    "question": "What are Precision, Recall, and F1-Score?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Precision is the ratio of true positives to all predicted positives (TP / (TP + FP)), Recall is the ratio of true positives to all actual positives (TP / (TP + FN)), and F1-Score is the harmonic mean of Precision and Recall.",
+    "expected_concepts": [
+      "true positives and false positives",
+      "false negatives",
+      "harmonic mean in F1-score",
+      "imbalanced dataset evaluation"
+    ]
+  },
+  {
+    "question": "What is the ROC Curve and AUC?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "The Receiver Operating Characteristic (ROC) curve plots the True Positive Rate (Recall) against the False Positive Rate across various classification thresholds, and Area Under the Curve (AUC) measures the model's ability to distinguish between classes.",
+    "expected_concepts": [
+      "True Positive Rate vs False Positive Rate",
+      "classification thresholds",
+      "Area Under the Curve (AUC)",
+      "threshold-independent metric"
+    ]
+  },
+  {
+    "question": "How does a Decision Tree select which feature to split on?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "A Decision Tree selects splits that maximize node purity using metrics such as Information Gain (based on Entropy) or Gini Impurity for classification, and variance reduction for regression.",
+    "expected_concepts": [
+      "Information Gain",
+      "Entropy",
+      "Gini Impurity",
+      "variance reduction",
+      "greedy recursive splitting"
+    ]
+  },
+  {
+    "question": "What is the difference between Bagging and Boosting?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Bagging (Bootstrap Aggregating) trains multiple base learners independently in parallel on bootstrapped subsets to reduce variance (e.g., Random Forest), whereas Boosting trains base learners sequentially where each new model focuses on correcting the errors of previous ones to reduce bias (e.g., XGBoost, AdaBoost).",
+    "expected_concepts": [
+      "parallel vs sequential training",
+      "reduces variance in bagging",
+      "reduces bias in boosting",
+      "Random Forest vs XGBoost/AdaBoost"
+    ]
+  },
+  {
+    "question": "How does a Random Forest work?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "A Random Forest is an ensemble method that builds multiple decision trees using bootstrap samples of data and random subsets of features at each split, combining their predictions via majority voting (classification) or averaging (regression).",
+    "expected_concepts": [
+      "bootstrap sampling (bagging)",
+      "random feature subspace",
+      "decorrelates trees",
+      "majority voting or averaging"
+    ]
+  },
+  {
+    "question": "What makes XGBoost so effective and fast compared to traditional Gradient Boosting?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Hard",
+    "reference_answer": "XGBoost improves upon traditional Gradient Boosting by using second-order Taylor expansion (Hessians) for loss optimization, built-in L1/L2 regularization, parallelized tree construction, cache-aware block structures, and native handling of missing values.",
+    "expected_concepts": [
+      "second-order gradients (Hessians)",
+      "built-in L1 and L2 regularization",
+      "parallel tree construction",
+      "sparsity-aware split finding"
+    ]
+  },
+  {
+    "question": "What is a Support Vector Machine (SVM) and what is the Kernel Trick?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "An SVM finds the optimal hyperplane that maximizes the margin between classes; the Kernel Trick implicitly maps non-linearly separable data into a higher-dimensional space (using RBF, polynomial kernels) where it becomes linearly separable without computing the coordinates explicitly.",
+    "expected_concepts": [
+      "maximum margin hyperplane",
+      "support vectors",
+      "kernel trick",
+      "implicit high-dimensional mapping",
+      "RBF and polynomial kernels"
+    ]
+  },
+  {
+    "question": "How does the K-Nearest Neighbors (KNN) algorithm work, and what are its pros and cons?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "KNN is a non-parametric, lazy learning algorithm that classifies a data point based on the majority vote of its K closest neighbors using distance metrics like Euclidean distance; it requires no training phase but has high O(N) inference cost and suffers from the curse of dimensionality.",
+    "expected_concepts": [
+      "lazy learner / instance-based",
+      "Euclidean or Manhattan distance",
+      "high inference latency",
+      "curse of dimensionality",
+      "requires feature scaling"
+    ]
+  },
+  {
+    "question": "What is the Naive Bayes classifier and why is it called 'Naive'?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Naive Bayes is a probabilistic classifier based on Bayes' Theorem; it is called 'naive' because it assumes that all features are conditionally independent of each other given the class label.",
+    "expected_concepts": [
+      "Bayes' theorem",
+      "conditional independence assumption",
+      "prior and posterior probability",
+      "Laplace smoothing"
+    ]
+  },
+  {
+    "question": "How does K-Means Clustering work?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "K-Means partitions data into K clusters by initializing K centroids, assigning each data point to its nearest centroid, and iteratively recomputing centroids as the mean of assigned points until convergence.",
+    "expected_concepts": [
+      "unsupervised clustering",
+      "centroid initialization (K-Means++)",
+      "iterative assignment and update",
+      "minimizes Within-Cluster Sum of Squares (WCSS)"
+    ]
+  },
+  {
+    "question": "How do you choose the optimal number of clusters (K) in K-Means?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "The optimal K is commonly chosen using the Elbow Method (finding the inflection point in the WCSS vs. K plot) or the Silhouette Score (measuring how similar a point is to its own cluster compared to other clusters).",
+    "expected_concepts": [
+      "Elbow Method",
+      "Within-Cluster Sum of Squares (WCSS)",
+      "Silhouette Score",
+      "inter-cluster vs intra-cluster distance"
+    ]
+  },
+  {
+    "question": "What is DBSCAN and how does it improve upon K-Means?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "DBSCAN is a density-based clustering algorithm that groups closely packed points using epsilon-neighborhood and minimum points parameters; unlike K-Means, it does not require specifying K upfront, can find arbitrarily shaped clusters, and automatically identifies outliers.",
+    "expected_concepts": [
+      "density-based clustering",
+      "epsilon and minPts parameters",
+      "arbitrary cluster shapes",
+      "noise and outlier detection",
+      "no predefined K"
+    ]
+  },
+  {
+    "question": "What is Principal Component Analysis (PCA)?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "PCA is an unsupervised linear dimensionality reduction technique that projects data onto orthogonal axes (principal components) that capture the maximum variance in the dataset, computed via eigenvectors of the covariance matrix or Singular Value Decomposition (SVD).",
+    "expected_concepts": [
+      "dimensionality reduction",
+      "orthogonal principal components",
+      "maximizes variance",
+      "eigenvectors and eigenvalues",
+      "covariance matrix or SVD"
+    ]
+  },
+  {
+    "question": "What is the Curse of Dimensionality?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "The Curse of Dimensionality refers to phenomena that arise in high-dimensional spaces where data becomes extremely sparse, distance metrics lose discriminative power as all points become roughly equidistant, and models require exponentially more data to generalize.",
+    "expected_concepts": [
+      "data sparsity in high dimensions",
+      "distance metrics lose meaning",
+      "exponential sample complexity",
+      "overfitting risk"
+    ]
+  },
+  {
+    "question": "What is Cross-Validation and why is K-Fold Cross-Validation used?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Cross-validation evaluates model generalization by partitioning data into multiple subsets; in K-Fold Cross-Validation, data is split into K folds where the model is trained on K-1 folds and validated on the remaining fold K times, reducing variance in performance estimation.",
+    "expected_concepts": [
+      "K-Fold partitioning",
+      "out-of-sample evaluation",
+      "reduces evaluation variance",
+      "Stratified K-Fold for imbalanced data"
+    ]
+  },
+  {
+    "question": "What is Data Leakage in Machine Learning?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Data leakage occurs when information from outside the training dataset (such as test set statistics or future target information) is inadvertently used to create the model, resulting in overly optimistic validation metrics and poor production performance.",
+    "expected_concepts": [
+      "test information in training",
+      "target leakage",
+      "preprocessing before train-test split",
+      "inflated validation performance"
+    ]
+  },
+  {
+    "question": "How do you handle an imbalanced dataset in classification?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Imbalanced datasets are handled via resampling techniques (oversampling with SMOTE or undersampling the majority class), using class-weighted loss functions (cost-sensitive learning), anomaly detection methods, and evaluating with Precision-Recall AUC or F1-Score instead of accuracy.",
+    "expected_concepts": [
+      "SMOTE oversampling",
+      "majority undersampling",
+      "class weights / cost-sensitive loss",
+      "PR-AUC and F1 evaluation"
+    ]
+  },
+  {
+    "question": "What is the role of Activation Functions in Neural Networks?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Activation functions (such as ReLU, Sigmoid, Tanh, and GELU) introduce non-linearity into neural networks, allowing them to learn complex non-linear mappings; without them, a deep neural network would collapse into a single linear transformation.",
+    "expected_concepts": [
+      "introduces non-linearity",
+      "prevents collapse to linear model",
+      "ReLU, Sigmoid, Tanh, Softmax",
+      "gradient propagation"
+    ]
+  },
+  {
+    "question": "What is the Vanishing and Exploding Gradient Problem?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "During backpropagation in deep networks, repeated multiplication of small gradients causes gradients to shrink exponentially toward zero (vanishing), halting early layer learning, while gradients larger than 1 grow exponentially (exploding), causing unstable weight updates.",
+    "expected_concepts": [
+      "chain rule multiplication",
+      "sigmoid/tanh saturation",
+      "mitigated by ReLU and residual connections",
+      "gradient clipping for exploding gradients",
+      "batch normalization and proper initialization"
+    ]
+  },
+  {
+    "question": "How does Backpropagation work in Neural Networks?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Backpropagation computes the gradient of the loss function with respect to each weight in the network by applying the calculus chain rule backward from the output layer to the input layer, enabling weight updates via gradient descent.",
+    "expected_concepts": [
+      "forward pass and backward pass",
+      "chain rule of calculus",
+      "loss gradient with respect to weights",
+      "parameter update"
+    ]
+  },
+  {
+    "question": "What is Dropout and how does it work during training vs. inference?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Dropout is a regularization technique that randomly sets a fraction p of neuron activations to zero during each training step to prevent co-adaptation; during inference, all neurons remain active and activations are scaled (typically via inverted dropout during training).",
+    "expected_concepts": [
+      "randomly zeroes activations",
+      "prevents neuron co-adaptation",
+      "ensemble approximation",
+      "disabled during inference",
+      "inverted dropout scaling"
+    ]
+  },
+  {
+    "question": "What is Batch Normalization and why is it useful?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Batch Normalization normalizes layer inputs across each mini-batch to have zero mean and unit variance, followed by learnable scale (gamma) and shift (beta) parameters, which stabilizes training, allows higher learning rates, and reduces sensitivity to weight initialization.",
+    "expected_concepts": [
+      "zero mean and unit variance per mini-batch",
+      "learnable gamma and beta parameters",
+      "running mean and variance at inference",
+      "faster convergence"
+    ]
+  },
+  {
+    "question": "How does the Adam Optimizer work?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Adam (Adaptive Moment Estimation) combines Momentum and RMSProp by maintaining exponentially decaying moving averages of both past gradients (first moment) and squared gradients (second moment) with bias correction to adapt learning rates per parameter.",
+    "expected_concepts": [
+      "first moment (momentum)",
+      "second moment (uncentered variance / RMSProp)",
+      "bias correction",
+      "adaptive per-parameter learning rate"
+    ]
+  },
+  {
+    "question": "What is a Convolutional Neural Network (CNN) and why is it better than an MLP for images?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "A CNN uses convolutional layers with learnable filters and pooling layers to extract spatial hierarchies of features; it outperforms MLPs on images due to parameter sharing, sparse local connectivity, and translation equivariance/invariance.",
+    "expected_concepts": [
+      "convolutional filters/kernels",
+      "parameter sharing",
+      "local receptive fields",
+      "spatial hierarchy and translation invariance"
+    ]
+  },
+  {
+    "question": "What is the purpose of Residual Connections (Skip Connections) in ResNet?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Residual connections add the input of a layer block directly to its output (F(x) + x), creating an identity shortcut path that allows gradients to flow directly backward, solving the vanishing gradient and degradation problems in very deep networks.",
+    "expected_concepts": [
+      "identity shortcut F(x) + x",
+      "uninterrupted gradient flow",
+      "solves degradation problem",
+      "enables training very deep networks"
+    ]
+  },
+  {
+    "question": "What is Transfer Learning and Fine-Tuning?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Transfer learning reuses a model pre-trained on a large general dataset as a starting point for a target task; fine-tuning involves unfreezing some or all pre-trained layers and training them with a small learning rate on task-specific data.",
+    "expected_concepts": [
+      "pre-trained model weights",
+      "feature extraction vs fine-tuning",
+      "requires less labeled target data",
+      "faster training convergence"
+    ]
+  },
+  {
+    "question": "What is an Autoencoder and what is a Variational Autoencoder (VAE)?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Hard",
+    "reference_answer": "An Autoencoder compresses input into a deterministic low-dimensional bottleneck (encoder) and reconstructs it (decoder); a VAE is a generative model that maps inputs to a continuous probability distribution in latent space regularized by KL divergence, allowing sampling of new data.",
+    "expected_concepts": [
+      "encoder and decoder bottleneck",
+      "reconstruction loss",
+      "probabilistic latent space in VAE",
+      "KL divergence regularization",
+      "reparameterization trick"
+    ]
+  },
+  {
+    "question": "How do Generative Adversarial Networks (GANs) work?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "GANs consist of two neural networks trained in a minimax game: a Generator that creates synthetic data from random noise to fool the Discriminator, and a Discriminator that tries to distinguish real data from generated data.",
+    "expected_concepts": [
+      "Generator and Discriminator",
+      "adversarial minimax game",
+      "mode collapse challenge",
+      "Nash equilibrium"
+    ]
+  },
+  {
+    "question": "How do Diffusion Models work in generative AI?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Hard",
+    "reference_answer": "Diffusion models work via a forward process that gradually adds Gaussian noise to data over many timesteps until it becomes pure noise, and a learned reverse denoising process (often using a U-Net or Diffusion Transformer) that iteratively removes noise to generate realistic samples.",
+    "expected_concepts": [
+      "forward Gaussian noise process",
+      "reverse iterative denoising",
+      "noise prediction network (U-Net / DiT)",
+      "high-fidelity sample generation"
+    ]
+  },
+  {
+    "question": "What are the core components of Reinforcement Learning (MDP)?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Reinforcement Learning is formally modeled as a Markov Decision Process (MDP) defined by States (S), Actions (A), Transition Probabilities P(s'|s,a), Rewards R(s,a), and a Discount Factor (gamma), where an agent learns an optimal policy pi(a|s).",
+    "expected_concepts": [
+      "Markov Decision Process (MDP)",
+      "states, actions, rewards",
+      "policy and value function",
+      "discount factor (gamma)"
+    ]
+  },
+  {
+    "question": "What is the Exploration vs. Exploitation Tradeoff in Reinforcement Learning?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Exploration involves trying new actions to discover potentially higher rewards, while exploitation involves choosing actions known to yield high rewards based on current knowledge; algorithms like epsilon-greedy and Upper Confidence Bound (UCB) balance the two.",
+    "expected_concepts": [
+      "discovering new actions vs maximizing known reward",
+      "epsilon-greedy strategy",
+      "Upper Confidence Bound (UCB)",
+      "multi-armed bandit"
+    ]
+  },
+  {
+    "question": "What is Q-Learning and Deep Q-Network (DQN)?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Hard",
+    "reference_answer": "Q-Learning is a model-free off-policy RL algorithm that learns the action-value function Q(s,a) using the Bellman equation; DQN replaces the Q-table with a deep neural network and uses Experience Replay and a Target Network to stabilize training.",
+    "expected_concepts": [
+      "model-free off-policy RL",
+      "Bellman optimality equation",
+      "Experience Replay buffer",
+      "Target Network stabilization"
+    ]
+  },
+  {
+    "question": "What is the A* (A-Star) Search Algorithm in AI?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "A* is a best-first graph search algorithm that finds the shortest path by evaluating nodes using f(n) = g(n) + h(n), where g(n) is the actual cost from the start node and h(n) is an admissible heuristic estimating the cost to the goal.",
+    "expected_concepts": [
+      "f(n) = g(n) + h(n)",
+      "actual cost plus heuristic estimate",
+      "admissible and consistent heuristic",
+      "optimal and complete search"
+    ]
+  },
+  {
+    "question": "What is the Minimax Algorithm and Alpha-Beta Pruning?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Minimax is a decision-making algorithm for two-player zero-sum games where one player maximizes the score and the other minimizes it; Alpha-Beta Pruning optimizes Minimax by eliminating branches that cannot influence the final decision.",
+    "expected_concepts": [
+      "two-player zero-sum games",
+      "maximizer and minimizer nodes",
+      "alpha and beta bounds",
+      "prunes unpromising search branches"
+    ]
+  },
+  {
+    "question": "Why is Feature Scaling (Standardization vs. Normalization) important, and which algorithms need it?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Easy",
+    "reference_answer": "Feature scaling puts numerical features on a similar scale via Standardization (zero mean, unit variance) or Min-Max Normalization ([0,1] range); it is essential for distance-based and gradient-based algorithms (KNN, SVM, K-Means, Neural Networks, PCA) but not required for tree-based models.",
+    "expected_concepts": [
+      "Z-score standardization vs Min-Max scaling",
+      "required for KNN, SVM, PCA, gradient descent",
+      "not required for Decision Trees and Random Forests",
+      "faster gradient convergence"
+    ]
+  },
+  {
+    "question": "What are the assumptions of Linear Regression?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Linear regression assumes linearity between features and target, independence of errors (no autocorrelation), homoscedasticity (constant variance of residuals), normality of residuals, and no high multicollinearity among independent variables.",
+    "expected_concepts": [
+      "linearity",
+      "independence of residuals",
+      "homoscedasticity",
+      "normality of errors",
+      "no multicollinearity (VIF)"
+    ]
+  },
+  {
+    "question": "What is the difference between Parametric and Non-Parametric Machine Learning models?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Parametric models assume a fixed functional form with a finite number of parameters regardless of dataset size (e.g., Linear/Logistic Regression), while non-parametric models make fewer assumptions and allow complexity to grow with the amount of training data (e.g., KNN, Decision Trees, RBF SVM).",
+    "expected_concepts": [
+      "fixed vs growing number of parameters",
+      "strong vs flexible distribution assumptions",
+      "Linear Regression vs KNN/Decision Trees",
+      "computational efficiency vs flexibility"
+    ]
+  },
+  {
+    "question": "What is the difference between Generative and Discriminative Models?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Discriminative models learn the decision boundary directly by modeling the conditional probability P(Y|X) (e.g., Logistic Regression, SVM), whereas Generative models learn the underlying data distribution by modeling the joint probability P(X, Y) or P(X) (e.g., Naive Bayes, VAEs, Diffusion Models).",
+    "expected_concepts": [
+      "conditional probability P(Y|X)",
+      "joint probability P(X,Y)",
+      "decision boundary vs data generation",
+      "Logistic Regression vs Naive Bayes/GANs"
+    ]
+  },
+  {
+    "question": "What is Explainable AI (XAI) and how do SHAP values work?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Hard",
+    "reference_answer": "Explainable AI makes black-box model predictions interpretable to humans; SHAP (SHapley Additive exPlanations) uses cooperative game theory (Shapley values) to fairly attribute the contribution of each feature to an individual prediction relative to the baseline average.",
+    "expected_concepts": [
+      "model interpretability",
+      "cooperative game theory / Shapley values",
+      "local and global feature attribution",
+      "additive feature importance"
+    ]
+  },
+  {
+    "question": "What is Self-Supervised Learning?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Self-supervised learning is a paradigm where a model generates supervisory signals automatically from unlabeled data via pretext tasks (such as predicting masked tokens, next tokens, or contrastive similarity), forming the foundation of modern LLMs and vision foundation models.",
+    "expected_concepts": [
+      "learns from unlabeled data",
+      "pretext tasks (masked or autoregressive prediction)",
+      "contrastive learning (SimCLR, CLIP)",
+      "foundation model pre-training"
+    ]
+  },
+  {
+    "question": "What is Contrastive Learning?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Hard",
+    "reference_answer": "Contrastive learning trains an encoder to learn useful representations by pulling embeddings of similar (positive) pairs closer together in vector space while pushing dissimilar (negative) pairs farther apart, often using InfoNCE or Triplet Loss.",
+    "expected_concepts": [
+      "positive and negative pairs",
+      "embedding space alignment",
+      "InfoNCE or Triplet loss",
+      "used in CLIP and dense retrieval"
+    ]
+  },
+  {
+    "question": "What is Model Drift (Data Drift vs. Concept Drift) in MLOps?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Data Drift (Covariate Shift) occurs when the distribution of input features P(X) changes over time, whereas Concept Drift occurs when the underlying relationship between inputs and the target variable P(Y|X) changes, both requiring model monitoring and retraining.",
+    "expected_concepts": [
+      "covariate shift P(X) change",
+      "concept drift P(Y|X) change",
+      "production performance degradation",
+      "monitoring (PSI, KL divergence) and retraining"
+    ]
+  },
+  {
+    "question": "What is Knowledge Distillation in Deep Learning?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Hard",
+    "reference_answer": "Knowledge Distillation is a model compression technique where a smaller, faster 'student' model is trained to mimic the soft probability distributions (logits with temperature scaling) produced by a larger, high-performing 'teacher' model.",
+    "expected_concepts": [
+      "teacher-student framework",
+      "soft targets / dark knowledge",
+      "temperature scaling in softmax",
+      "model compression and faster inference"
+    ]
+  },
+  {
+    "question": "What is Quantization in AI model deployment?",
+    "topic": "Machine Learning & AI",
+    "difficulty": "Medium",
+    "reference_answer": "Quantization reduces the numerical precision of a model's weights and activations (e.g., from 32-bit or 16-bit floating point to 8-bit or 4-bit integers) via Post-Training Quantization (PTQ) or Quantization-Aware Training (QAT) to shrink memory footprint and accelerate inference.",
+    "expected_concepts": [
+      "FP32/FP16 to INT8/INT4",
+      "reduced memory footprint",
+      "faster hardware inference",
+      "Post-Training Quantization (PTQ) vs QAT"
+    ]
+  }
+]

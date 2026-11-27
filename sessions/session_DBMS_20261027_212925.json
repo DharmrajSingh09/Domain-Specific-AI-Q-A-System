@@ -1,0 +1,26 @@
+{
+  "topic": "DBMS",
+  "difficulty": "Easy",
+  "input_mode": "speech",
+  "total_questions": 1,
+  "session_start": "2026-10-27T21:29:25.974533",
+  "session_end": "2026-10-27T21:29:25.974533",
+  "records": [
+    {
+      "question_num": 1,
+      "question": "What is Cardinality Ratio in DBMS?",
+      "topic": "DBMS",
+      "difficulty": "Easy",
+      "user_answer": "cardinality ratio, cardinality means her column, cardinality means the number of columns",
+      "reference_answer": "Cardinality ratio specifies the maximum number of relationship instances that an entity can participate in, such as 1:1, 1:N, or M:N.",
+      "expected_concepts": [
+        "one-to-one",
+        "one-to-many",
+        "many-to-many",
+        "relationship participation"
+      ],
+      "timestamp": "2026-10-27T21:29:25.974533",
+      "input_mode": "speech"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "topic": "DBMS",
+  "difficulty": "Easy",
+  "input_mode": "speech",
+  "total_questions": 1,
+  "session_start": "2026-10-27T21:31:56.180452",
+  "session_end": "2026-10-27T21:31:56.180452",
+  "records": [
+    {
+      "question_num": 1,
+      "question": "What is an ER (Entity-Relationship) diagram?",
+      "topic": "DBMS",
+      "difficulty": "Easy",
+      "user_answer": "An entity relationship diagram tells the relationship between the tables present in the database.",
+      "reference_answer": "An ER diagram is a visual conceptual data model that represents entities, their attributes, and the relationships between them.",
+      "expected_concepts": [
+        "entities",
+        "attributes",
+        "relationships",
+        "conceptual design"
+      ],
+      "timestamp": "2026-10-27T21:31:56.180452",
+      "input_mode": "speech"
+    }
+  ]
+}

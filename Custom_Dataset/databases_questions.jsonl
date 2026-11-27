@@ -1,0 +1,604 @@
+[
+  {
+    "question": "What is the difference between SQL (Relational) and NoSQL (Non-Relational) databases?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "SQL databases store structured data in tables with predefined schemas and enforce ACID properties (usually scaling vertically), whereas NoSQL databases use flexible schemas (document, key-value, wide-column, graph) and prioritize horizontal scalability and high availability.",
+    "expected_concepts": [
+      "structured tables vs flexible schemas",
+      "ACID vs BASE",
+      "vertical vs horizontal scaling",
+      "relational vs document/key-value/graph"
+    ]
+  },
+  {
+    "question": "What are the different types of JOINs in SQL?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "The main SQL JOIN types are INNER JOIN (matching rows in both tables), LEFT JOIN (all left table rows plus matched right rows), RIGHT JOIN (all right table rows plus matched left rows), FULL OUTER JOIN (all rows from both tables), and CROSS JOIN (Cartesian product).",
+    "expected_concepts": [
+      "INNER JOIN",
+      "LEFT and RIGHT OUTER JOIN",
+      "FULL OUTER JOIN",
+      "CROSS JOIN (Cartesian product)"
+    ]
+  },
+  {
+    "question": "What is the difference between WHERE and HAVING clauses in SQL?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "The WHERE clause filters individual rows before grouping (GROUP BY) and cannot use aggregate functions, whereas the HAVING clause filters grouped records after the GROUP BY clause using aggregate functions.",
+    "expected_concepts": [
+      "filters rows before GROUP BY",
+      "filters groups after GROUP BY",
+      "aggregate functions allowed in HAVING",
+      "query execution order"
+    ]
+  },
+  {
+    "question": "What is the difference between DELETE, TRUNCATE, and DROP in SQL?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "DELETE is a DML command that removes specific rows using a WHERE clause and logs each row deletion; TRUNCATE is a DDL command that rapidly removes all rows from a table without logging individual rows while preserving the schema; DROP removes the entire table data and schema permanently.",
+    "expected_concepts": [
+      "DML vs DDL",
+      "row-by-row logging in DELETE",
+      "TRUNCATE resets table keeping schema",
+      "DROP removes table structure and data"
+    ]
+  },
+  {
+    "question": "What is the logical order of execution of a SQL SELECT query?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A SQL SELECT query executes logically in the following order: FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT (including window functions), DISTINCT, ORDER BY, and finally LIMIT/OFFSET.",
+    "expected_concepts": [
+      "FROM and JOIN first",
+      "WHERE before GROUP BY",
+      "HAVING before SELECT",
+      "ORDER BY and LIMIT last"
+    ]
+  },
+  {
+    "question": "What is the difference between UNION and UNION ALL in SQL?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "UNION combines the result sets of two queries and removes duplicate rows (requiring an expensive sort/hash step), whereas UNION ALL retains all rows including duplicates and executes much faster.",
+    "expected_concepts": [
+      "removes duplicates in UNION",
+      "retains duplicates in UNION ALL",
+      "UNION ALL is faster",
+      "same column count and compatible types"
+    ]
+  },
+  {
+    "question": "What are Window Functions in SQL, and how do ROW_NUMBER(), RANK(), and DENSE_RANK() differ?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "Window functions perform calculations across a set of rows related to the current row without collapsing them; ROW_NUMBER() assigns unique sequential integers, RANK() assigns the same rank to ties and skips subsequent ranks, and DENSE_RANK() assigns the same rank to ties without skipping any ranks.",
+    "expected_concepts": [
+      "OVER (PARTITION BY ... ORDER BY ...)",
+      "does not collapse rows",
+      "ROW_NUMBER unique numbers",
+      "RANK skips after ties vs DENSE_RANK no gaps"
+    ]
+  },
+  {
+    "question": "What is a Common Table Expression (CTE) and a Recursive CTE in SQL?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A CTE (defined using WITH) is a temporary named result set within a query that improves readability; a Recursive CTE references itself using an anchor member and a recursive member to query hierarchical or graph-structured data like organizational charts.",
+    "expected_concepts": [
+      "WITH clause",
+      "temporary named result set",
+      "anchor member and recursive member",
+      "hierarchical/tree data traversal"
+    ]
+  },
+  {
+    "question": "What is the difference between a Correlated Subquery and a Non-Correlated Subquery?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A non-correlated subquery executes once independently of the outer query, whereas a correlated subquery references columns from the outer query and is re-evaluated once for every row processed by the outer query.",
+    "expected_concepts": [
+      "independent single execution",
+      "depends on outer query",
+      "row-by-row evaluation",
+      "EXISTS optimization"
+    ]
+  },
+  {
+    "question": "What is the difference between a View and a Materialized View?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A standard View is a virtual table that stores only the SQL query definition and recomputes results on every access, while a Materialized View physically stores the precomputed query results on disk and must be refreshed periodically.",
+    "expected_concepts": [
+      "virtual table vs physical storage",
+      "recomputed on the fly vs precomputed",
+      "faster read performance in materialized view",
+      "periodic refresh required"
+    ]
+  },
+  {
+    "question": "What is the difference between a Stored Procedure and a User-Defined Function (UDF)?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "A Stored Procedure can return zero or multiple values, manage transactions, and cannot be called inside a SELECT statement, whereas a Function must return a value, cannot perform transaction control, and can be invoked directly within SQL SELECT/WHERE clauses.",
+    "expected_concepts": [
+      "must return a value in function",
+      "called inside SELECT vs EXEC/CALL",
+      "transaction management in procedures",
+      "side-effect restrictions in functions"
+    ]
+  },
+  {
+    "question": "What is a Database Trigger and what are its use cases and drawbacks?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "A trigger is a stored program that automatically executes before or after a specified event (INSERT, UPDATE, DELETE) on a table; it is used for auditing and enforcing complex rules, but can cause hidden performance overhead and cascading execution chains.",
+    "expected_concepts": [
+      "BEFORE and AFTER events",
+      "INSERT, UPDATE, DELETE hooks",
+      "audit logging",
+      "hidden latency and debugging difficulty"
+    ]
+  },
+  {
+    "question": "What is SQL Injection and how do you prevent it?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "SQL Injection is a security vulnerability where attackers insert malicious SQL statements into input fields to manipulate the database; it is prevented primarily by using Parameterized Queries (Prepared Statements), input validation, and Principle of Least Privilege.",
+    "expected_concepts": [
+      "malicious SQL payload injection",
+      "parameterized queries / prepared statements",
+      "separating code from data",
+      "input sanitization"
+    ]
+  },
+  {
+    "question": "What is a Composite Index and why does column order matter (Leftmost Prefix Rule)?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A Composite Index is an index built on multiple columns (e.g., (A, B, C)); because B+ trees sort by the first column, then the second, queries can only utilize the index efficiently if they filter by a leftmost prefix (A, or A and B, or A, B, and C).",
+    "expected_concepts": [
+      "multi-column index",
+      "leftmost prefix rule",
+      "lexicographical B+ tree sorting",
+      "equality columns before range columns"
+    ]
+  },
+  {
+    "question": "What is a Covering Index (Index-Only Scan)?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A Covering Index is an index that contains all the columns requested by a query (in SELECT, WHERE, and JOIN clauses), allowing the database engine to satisfy the query entirely from the index without performing a table/heap lookup.",
+    "expected_concepts": [
+      "contains all queried columns",
+      "index-only scan",
+      "avoids random table heap lookups",
+      "INCLUDE clause in PostgreSQL/SQL Server"
+    ]
+  },
+  {
+    "question": "What is a Bitmap Index and when is it preferred over a B+ Tree Index?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "A Bitmap Index stores a bit array (0s and 1s) for each distinct value of a column and performs fast bitwise AND/OR/XOR operations; it is ideal for low-cardinality columns in read-heavy OLAP data warehouses but poor for high-concurrency OLTP writes.",
+    "expected_concepts": [
+      "bit arrays per distinct value",
+      "fast bitwise AND/OR operations",
+      "low-cardinality columns",
+      "OLAP vs OLTP write contention"
+    ]
+  },
+  {
+    "question": "What is an Inverted Index and how does Full-Text Search use it?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "An Inverted Index maps tokenized terms (words) to a posting list of document IDs and positions where those terms appear, enabling fast full-text search and relevance ranking in systems like Elasticsearch and PostgreSQL GIN indexes.",
+    "expected_concepts": [
+      "term-to-document posting lists",
+      "tokenization and stemming",
+      "full-text search",
+      "Elasticsearch and GIN indexes"
+    ]
+  },
+  {
+    "question": "How do you analyze and optimize a slow SQL query using EXPLAIN / EXPLAIN ANALYZE?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "EXPLAIN shows the query planner's estimated execution plan, while EXPLAIN ANALYZE actually executes the query to report real execution time and row counts; optimization involves replacing Sequential/Full Table Scans with Index Scans, avoiding SELECT *, and optimizing join strategies.",
+    "expected_concepts": [
+      "estimated plan vs actual execution metrics",
+      "sequential scan vs index scan",
+      "cardinality estimation errors",
+      "join algorithms (Nested Loop, Hash, Merge)"
+    ]
+  },
+  {
+    "question": "What are the three physical Join Algorithms used by database engines?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "Database engines execute joins using Nested Loop Join (best for small inputs with an index on the inner table), Hash Join (builds an in-memory hash table on the smaller input for equi-joins), and Sort-Merge Join (best when both inputs are already sorted on the join key).",
+    "expected_concepts": [
+      "Nested Loop Join",
+      "Hash Join (build and probe phases)",
+      "Sort-Merge Join",
+      "equi-join vs non-equi-join"
+    ]
+  },
+  {
+    "question": "What is the N+1 Query Problem in ORMs and how do you fix it?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "The N+1 query problem occurs when an application executes 1 query to fetch N parent records and then executes N additional queries in a loop to fetch child records for each parent; it is fixed using Eager Loading (JOIN FETCH or batch IN queries).",
+    "expected_concepts": [
+      "lazy loading in a loop",
+      "1 parent query + N child queries",
+      "network round-trip bottleneck",
+      "fixed via Eager Loading or JOINs"
+    ]
+  },
+  {
+    "question": "What is the CAP Theorem in Distributed Databases?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "The CAP Theorem states that in the presence of a Network Partition (P), a distributed data store must choose between Consistency (C - every read receives the most recent write or an error) and Availability (A - every request receives a non-error response).",
+    "expected_concepts": [
+      "Consistency (Linearizability)",
+      "Availability",
+      "Partition Tolerance",
+      "CP vs AP trade-off during network split"
+    ]
+  },
+  {
+    "question": "What is the PACELC Theorem and how does it extend the CAP Theorem?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "PACELC states that if there is a Partition (P), a distributed system trades off Availability (A) and Consistency (C); Else (E), during normal operation without partitions, the system must trade off Latency (L) and Consistency (C).",
+    "expected_concepts": [
+      "Partition: Availability vs Consistency",
+      "Else: Latency vs Consistency",
+      "normal operation trade-off",
+      "replication overhead"
+    ]
+  },
+  {
+    "question": "What is the BASE property in NoSQL databases?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "BASE stands for Basically Available, Soft state, and Eventual consistency, representing a design philosophy in distributed NoSQL databases that trades strict immediate ACID consistency for high availability and partition tolerance.",
+    "expected_concepts": [
+      "Basically Available",
+      "Soft state",
+      "Eventual consistency",
+      "high availability and scalability"
+    ]
+  },
+  {
+    "question": "What are the four main categories of NoSQL databases and their use cases?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "The four types are Key-Value stores (Redis, DynamoDB - caching and session storage), Document databases (MongoDB - catalogs and nested JSON), Wide-Column stores (Cassandra, HBase - high-write time-series/IoT), and Graph databases (Neo4j - social networks and fraud detection).",
+    "expected_concepts": [
+      "Key-Value (Redis/DynamoDB)",
+      "Document (MongoDB)",
+      "Wide-Column (Cassandra/Bigtable)",
+      "Graph (Neo4j)"
+    ]
+  },
+  {
+    "question": "What is the difference between Horizontal Scaling (Scale-Out) and Vertical Scaling (Scale-Up)?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "Vertical scaling upgrades the hardware capacity (CPU, RAM, SSD) of a single server but hits physical and cost limits, whereas horizontal scaling distributes data and load across multiple commodity nodes in a cluster.",
+    "expected_concepts": [
+      "adding CPU/RAM to single node",
+      "adding more nodes to cluster",
+      "single point of failure in vertical scaling",
+      "distributed coordination in horizontal scaling"
+    ]
+  },
+  {
+    "question": "What is Database Partitioning vs. Database Sharding?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "Partitioning splits a large table into smaller, manageable pieces (range, list, or hash) typically within a single database instance, whereas Sharding is horizontal partitioning that distributes those subsets across multiple independent database servers.",
+    "expected_concepts": [
+      "single-node table splitting vs multi-node distribution",
+      "horizontal partitioning",
+      "shared-nothing architecture",
+      "shard key selection"
+    ]
+  },
+  {
+    "question": "What is a Hotspot (Celebrity Problem) in Sharded Databases and how do you mitigate it?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "A hotspot occurs when a poorly chosen shard key or skewed access pattern routes disproportionate traffic to a single shard; it is mitigated using compound shard keys, hash-based sharding, or salting (appending random prefixes/suffixes to hot keys).",
+    "expected_concepts": [
+      "skewed traffic on a single shard",
+      "celebrity / hot key problem",
+      "key salting with random suffix",
+      "compound or hashed shard keys"
+    ]
+  },
+  {
+    "question": "How does Consistent Hashing work in Distributed Databases and Caches?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "Consistent Hashing maps both server nodes and data keys onto a circular hash ring (0 to 2^32 - 1) using virtual nodes; when a node is added or removed, only K/N keys need to be remapped rather than rehashing almost all keys.",
+    "expected_concepts": [
+      "circular hash ring",
+      "minimizes key movement (K/N)",
+      "virtual nodes for load balancing",
+      "used in Cassandra, DynamoDB, Redis Cluster"
+    ]
+  },
+  {
+    "question": "What are the differences between Single-Leader, Multi-Leader, and Leaderless Replication?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "Single-leader sends all writes to one primary node which replicates to read replicas; Multi-leader allows writes on multiple primary nodes (requiring conflict resolution); Leaderless (Dynamo-style) sends reads and writes to multiple nodes concurrently using quorums.",
+    "expected_concepts": [
+      "primary-replica / read scaling",
+      "multi-master write conflict resolution",
+      "leaderless quorum reads and writes",
+      "replication lag"
+    ]
+  },
+  {
+    "question": "What is Quorum Consensus (W + R > N) in Leaderless Distributed Databases?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "In a cluster of N replicas, if a write must be acknowledged by W nodes and a read queries R nodes such that W + R > N, the read set and write set are guaranteed to overlap by at least one node containing the latest value.",
+    "expected_concepts": [
+      "N replicas, W write quorum, R read quorum",
+      "W + R > N guarantees overlap",
+      "tunable consistency",
+      "read repair and hinted handoff"
+    ]
+  },
+  {
+    "question": "What is the difference between Synchronous and Asynchronous Replication?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "Synchronous replication waits for at least one replica to confirm the write before reporting success to the client (guaranteeing zero data loss but higher latency), whereas asynchronous replication commits locally and propagates changes in the background (low latency but risks data loss on primary failure).",
+    "expected_concepts": [
+      "zero data loss vs low write latency",
+      "replication lag",
+      "read-after-write consistency",
+      "semi-synchronous replication"
+    ]
+  },
+  {
+    "question": "What is an LSM-Tree (Log-Structured Merge-Tree) and how does it compare to a B+ Tree?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "An LSM-Tree buffers writes in an in-memory MemTable (with a Write-Ahead Log) and flushes sorted immutable SSTables to disk with background compaction, offering much faster sequential write throughput than B+ Trees at the cost of higher read amplification.",
+    "expected_concepts": [
+      "MemTable and SSTables (Sorted String Tables)",
+      "sequential disk writes",
+      "background compaction",
+      "used in RocksDB, Cassandra, LevelDB",
+      "Bloom filters to speed up reads"
+    ]
+  },
+  {
+    "question": "What is the difference between OLTP and OLAP databases?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "OLTP (Online Transaction Processing) databases handle high volumes of short, concurrent read/write transactions using row-oriented normalized schemas, whereas OLAP (Online Analytical Processing) data warehouses handle complex analytical aggregations over massive historical datasets using columnar star/snowflake schemas.",
+    "expected_concepts": [
+      "transactional vs analytical workloads",
+      "row-oriented vs column-oriented storage",
+      "normalized vs star/snowflake schema",
+      "low-latency point queries vs large scans"
+    ]
+  },
+  {
+    "question": "Why are Columnar Databases (like ClickHouse, Snowflake, Parquet) faster for analytics than Row-Oriented Databases?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "Columnar databases store values of each column contiguously on disk, allowing analytical queries to read only the required columns (reducing I/O), achieve high compression ratios (via Run-Length and Dictionary Encoding), and execute vectorized SIMD CPU operations.",
+    "expected_concepts": [
+      "reads only queried columns",
+      "high compression (run-length encoding)",
+      "vectorized SIMD execution",
+      "poor for single-row transactional updates"
+    ]
+  },
+  {
+    "question": "What is the difference between a Star Schema and a Snowflake Schema in Data Warehousing?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "A Star Schema consists of a central Fact Table connected directly to denormalized Dimension Tables (faster queries with fewer joins), whereas a Snowflake Schema normalizes the dimension tables into multiple sub-dimension tables (saving storage but requiring more joins).",
+    "expected_concepts": [
+      "central fact table and dimension tables",
+      "denormalized dimensions in star schema",
+      "normalized dimensions in snowflake schema",
+      "query speed vs storage efficiency"
+    ]
+  },
+  {
+    "question": "What is Two-Phase Commit (2PC) and what are its limitations?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "Two-Phase Commit is an atomic commitment protocol for distributed transactions using a coordinator that runs a Prepare (voting) phase followed by a Commit/Abort phase; its main limitation is that it is a blocking protocol where coordinator failure can leave participants locked indefinitely.",
+    "expected_concepts": [
+      "prepare phase and commit phase",
+      "distributed atomic transactions",
+      "blocking protocol on coordinator failure",
+      "high latency and lock contention"
+    ]
+  },
+  {
+    "question": "What is the Saga Pattern in microservices databases?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "The Saga Pattern manages distributed data consistency across microservices without distributed locks by executing a sequence of local transactions; if any step fails, the Saga executes compensating transactions to undo the changes made by preceding steps.",
+    "expected_concepts": [
+      "sequence of local transactions",
+      "compensating transactions for rollback",
+      "Choreography vs Orchestration",
+      "eventual consistency without 2PC"
+    ]
+  },
+  {
+    "question": "What is the Transactional Outbox Pattern?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "The Transactional Outbox Pattern solves the dual-write problem by saving domain state changes and outgoing events in the same local ACID database transaction (into an Outbox table), which an asynchronous relay process (or CDC like Debezium) then publishes to a message broker.",
+    "expected_concepts": [
+      "solves dual-write problem",
+      "atomic write to entity and outbox table",
+      "Change Data Capture (CDC) / polling relay",
+      "at-least-once event delivery"
+    ]
+  },
+  {
+    "question": "What are the main Caching Strategies (Cache-Aside, Read-Through, Write-Through, Write-Back)?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "In Cache-Aside, the application checks the cache first and loads from the DB on a miss; Read-Through delegates DB loading to the cache provider; Write-Through writes synchronously to both cache and DB; Write-Back (Write-Behind) writes to the cache immediately and flushes to the DB asynchronously.",
+    "expected_concepts": [
+      "Cache-Aside (lazy loading)",
+      "Write-Through synchronous consistency",
+      "Write-Back low latency with data loss risk",
+      "cache invalidation and TTL"
+    ]
+  },
+  {
+    "question": "What is a Cache Stampede (Thundering Herd) and how do you prevent it?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "A Cache Stampede occurs when a popular cached key expires and thousands of concurrent requests simultaneously miss the cache and hammer the database to recompute it; it is prevented using distributed locks (mutex/singleflight), probabilistic early expiration, or background refresh.",
+    "expected_concepts": [
+      "concurrent cache misses on hot key expiration",
+      "database overload",
+      "mutex lock / request coalescing (singleflight)",
+      "probabilistic early recomputation / jittered TTL"
+    ]
+  },
+  {
+    "question": "Why is Redis so fast, and how does it handle persistence?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "Redis is fast because it operates entirely in-memory, uses a single-threaded event loop with I/O multiplexing (avoiding lock contention), and utilizes optimized C data structures; it persists data to disk using RDB (point-in-time snapshots) and AOF (Append-Only File command logs).",
+    "expected_concepts": [
+      "in-memory storage",
+      "single-threaded event loop with epoll/kqueue",
+      "RDB point-in-time snapshots",
+      "AOF (Append-Only File)"
+    ]
+  },
+  {
+    "question": "What is Connection Pooling in databases and why is it necessary?",
+    "topic": "Databases",
+    "difficulty": "Easy",
+    "reference_answer": "Connection pooling maintains a cache of reusable database connections (e.g., via HikariCP or PgBouncer) so applications do not have to repeatedly incur the high overhead of TCP handshakes, TLS negotiation, authentication, and server process/thread creation per query.",
+    "expected_concepts": [
+      "reuses open database connections",
+      "avoids TCP/TLS and auth overhead",
+      "caps max concurrent DB connections",
+      "PgBouncer or HikariCP"
+    ]
+  },
+  {
+    "question": "What is Optimistic Locking vs. Pessimistic Locking in databases?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "Pessimistic locking locks records upon reading (e.g., SELECT FOR UPDATE) to block other transactions from modifying them, whereas Optimistic locking uses a version number or timestamp column and checks at update time that the version has not changed since it was read.",
+    "expected_concepts": [
+      "SELECT FOR UPDATE in pessimistic locking",
+      "version column check in optimistic locking",
+      "high contention vs low contention workloads",
+      "prevents lost updates"
+    ]
+  },
+  {
+    "question": "How does MVCC (Multi-Version Concurrency Control) work in PostgreSQL and why is VACUUM needed?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "PostgreSQL implements MVCC by creating a new physical tuple version on every UPDATE and marking old versions with transaction IDs (xmin/xmax) rather than overwriting in-place; VACUUM is required to reclaim storage occupied by dead tuples and prevent Transaction ID (XID) wraparound.",
+    "expected_concepts": [
+      "xmin and xmax transaction IDs",
+      "append-only tuple updates",
+      "dead tuples and table bloat",
+      "autovacuum and XID wraparound prevention"
+    ]
+  },
+  {
+    "question": "What is a Vector Database and how does Approximate Nearest Neighbor (ANN) search work?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A Vector Database stores high-dimensional embedding vectors and performs semantic similarity searches (using cosine similarity, dot product, or L2 distance) via Approximate Nearest Neighbor (ANN) indexes like HNSW (Hierarchical Navigable Small World) or IVF (Inverted File Index).",
+    "expected_concepts": [
+      "high-dimensional embeddings",
+      "cosine similarity and Euclidean distance",
+      "Approximate Nearest Neighbor (ANN)",
+      "HNSW and IVF indexing",
+      "used in RAG and semantic search"
+    ]
+  },
+  {
+    "question": "What is a Time-Series Database (TSDB) and how is it optimized?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A Time-Series Database (like InfluxDB, TimescaleDB, Prometheus) is optimized for time-stamped metrics and events by partitioning data into time chunks, using delta-of-delta and Gorilla compression, and supporting automated data retention (downsampling/TTL) policies.",
+    "expected_concepts": [
+      "time-chunk partitioning",
+      "append-only time-stamped data",
+      "delta-of-delta compression",
+      "automated retention and downsampling"
+    ]
+  },
+  {
+    "question": "What is Change Data Capture (CDC)?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "Change Data Capture is a pattern that tracks and streams row-level changes (INSERT, UPDATE, DELETE) directly from a database's transaction log (such as MySQL binlog or Postgres WAL) in real time to downstream consumers like Kafka, caches, or search indexes.",
+    "expected_concepts": [
+      "reads transaction log (WAL / binlog)",
+      "real-time event streaming",
+      "zero impact on query layer",
+      "Debezium and Kafka Connect"
+    ]
+  },
+  {
+    "question": "What is Split-Brain in a Distributed Database Cluster and how is it prevented?",
+    "topic": "Databases",
+    "difficulty": "Hard",
+    "reference_answer": "Split-Brain occurs when a network partition divides a cluster into two isolated sub-clusters and both elect their own primary leader, leading to conflicting writes and data corruption; it is prevented using majority quorums (Raft/Paxos) and fencing tokens (STONITH).",
+    "expected_concepts": [
+      "two active leaders during network partition",
+      "divergent writes and data corruption",
+      "majority quorum (N/2 + 1) via Raft/Paxos",
+      "fencing tokens / STONITH"
+    ]
+  },
+  {
+    "question": "What is the difference between Keyset (Cursor-Based) Pagination and Offset Pagination?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "Offset pagination (LIMIT M OFFSET N) becomes slow on deep pages because the database must scan and discard N rows, and it can skip/duplicate rows on concurrent inserts; Keyset (Cursor) pagination uses an indexed WHERE clause (WHERE id > last_seen_id LIMIT M) for consistent O(1) index lookup.",
+    "expected_concepts": [
+      "OFFSET scans and discards N rows",
+      "inconsistent rows during concurrent writes",
+      "WHERE id > cursor uses index seek",
+      "constant time performance on deep pages"
+    ]
+  },
+  {
+    "question": "What is a Graph Database and why does it outperform Relational Databases for deeply connected queries?",
+    "topic": "Databases",
+    "difficulty": "Medium",
+    "reference_answer": "A Graph Database (like Neo4j) stores entities as nodes and relationships as first-class edges using index-free adjacency, meaning each node holds direct physical pointers to its adjacent nodes, making multi-hop traversals O(1) per hop instead of requiring expensive recursive SQL JOINs.",
+    "expected_concepts": [
+      "nodes, edges, and properties",
+      "index-free adjacency",
+      "fast multi-hop graph traversal",
+      "avoids expensive recursive SQL JOINs"
+    ]
+  }
+]

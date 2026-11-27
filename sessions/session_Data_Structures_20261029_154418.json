@@ -1,0 +1,26 @@
+{
+  "topic": "Data Structures",
+  "difficulty": "Easy",
+  "input_mode": "text",
+  "total_questions": 1,
+  "session_start": "2026-10-29T15:44:18.101054",
+  "session_end": "2026-10-29T15:44:18.101054",
+  "records": [
+    {
+      "question_num": 1,
+      "question": "What is a Hash Table and how does it work?",
+      "topic": "Data Structures",
+      "difficulty": "Easy",
+      "user_answer": "hello what are you doinh.",
+      "reference_answer": "A Hash Table stores key-value pairs and uses a hash function to compute an index into an array of buckets, providing O(1) average time complexity for lookups, insertions, and deletions.",
+      "expected_concepts": [
+        "key-value pairs",
+        "hash function",
+        "O(1) average time",
+        "buckets or slots"
+      ],
+      "timestamp": "2026-10-29T15:44:18.101054",
+      "input_mode": "text"
+    }
+  ]
+}

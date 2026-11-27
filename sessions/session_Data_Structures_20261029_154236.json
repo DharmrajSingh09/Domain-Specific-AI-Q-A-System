@@ -1,0 +1,26 @@
+{
+  "topic": "Data Structures",
+  "difficulty": "Medium",
+  "input_mode": "speech",
+  "total_questions": 1,
+  "session_start": "2026-10-29T15:42:36.628126",
+  "session_end": "2026-10-29T15:42:36.628126",
+  "records": [
+    {
+      "question_num": 1,
+      "question": "What is Topological Sorting in a Graph?",
+      "topic": "Data Structures",
+      "difficulty": "Medium",
+      "user_answer": "Hello, what are you doing? I forgot about the office.",
+      "reference_answer": "Topological sorting is a linear ordering of vertices in a Directed Acyclic Graph (DAG) such that for every directed edge u -> v, vertex u comes before vertex v in the ordering.",
+      "expected_concepts": [
+        "Directed Acyclic Graph (DAG)",
+        "linear ordering",
+        "dependency resolution",
+        "Kahn's algorithm or DFS"
+      ],
+      "timestamp": "2026-10-29T15:42:36.628126",
+      "input_mode": "speech"
+    }
+  ]
+}
