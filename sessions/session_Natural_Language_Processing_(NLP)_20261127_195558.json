@@ -1,0 +1,53 @@
+{
+  "topic": "Natural Language Processing (NLP)",
+  "difficulty": "Easy",
+  "total_questions": 2,
+  "answered": 2,
+  "skipped": 0,
+  "average_score": 2.0,
+  "session_start": "2026-11-27T19:55:58.900566",
+  "records": [
+    {
+      "question": "What is Prompt Engineering, Few-Shot Prompting, and Chain-of-Thought (CoT) Prompting?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "Prompt engineering guides LLM output via text instructions; few-shot prompting provides a few input-output examples in the prompt; Chain-of-Thought (CoT) prompting prompts the model to generate intermediate reasoning steps before arriving at the final answer, significantly improving complex logic performance.",
+      "expected_concepts": [
+        "zero-shot and few-shot examples",
+        "Chain-of-Thought reasoning steps",
+        "improves multi-step arithmetic and logic",
+        "in-context learning"
+      ],
+      "user_answer": "Prompt engineer wing is a type of AISC problem in which we give a structured prompt to an AI model so that we can get a proper response.",
+      "status": "answered",
+      "score": 2.0,
+      "feedback": "The candidate correctly identified Prompt Engineering as a type of AI problem, but did not cover other key aspects such as few-shot prompting or Chain-of-Thought (CoT) prompting. The explanation was incomplete and lacked detail.",
+      "missing_concepts": [
+        "few-shot examples",
+        "Chain-of-Thought reasoning steps",
+        "improves multi-step arithmetic and logic"
+      ]
+    },
+    {
+      "question": "What is the Bag-of-Words (BoW) model in text representation?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "The Bag-of-Words model represents text as an unordered multiset of word counts, disregarding grammar and word order while capturing frequency information as feature vectors for classification.",
+      "expected_concepts": [
+        "word frequency count vectors",
+        "disregards grammar and word order",
+        "sparse document representation",
+        "simple baseline for text classification"
+      ],
+      "user_answer": "Bag of Word model is a model in which there is a target word and a context word in which we get the, we are talking about the target word and the model has to predict the context word.",
+      "status": "answered",
+      "score": 2.0,
+      "feedback": "The candidate's answer is not accurate in explaining the Bag-of-Words (BoW) model. The reference answer correctly states that BoW represents text as an unordered multiset of word counts, disregarding grammar and word order while capturing frequency information for classification. The candidate's response does not mention these key points.",
+      "missing_concepts": [
+        "word frequency count vectors",
+        "disregards grammar and word order",
+        "sparse document representation"
+      ]
+    }
+  ]
+}

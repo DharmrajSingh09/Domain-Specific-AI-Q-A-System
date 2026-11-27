@@ -1,0 +1,33 @@
+{
+  "topic": "Databases",
+  "difficulty": "Easy",
+  "total_questions": 1,
+  "answered": 0,
+  "skipped": 1,
+  "average_score": 0.0,
+  "session_start": "2026-11-27T20:01:59.692325",
+  "records": [
+    {
+      "question": "What is the CAP Theorem in Distributed Databases?",
+      "topic": "Databases",
+      "difficulty": "Easy",
+      "reference_answer": "The CAP Theorem states that in the presence of a Network Partition (P), a distributed data store must choose between Consistency (C - every read receives the most recent write or an error) and Availability (A - every request receives a non-error response).",
+      "expected_concepts": [
+        "Consistency (Linearizability)",
+        "Availability",
+        "Partition Tolerance",
+        "CP vs AP trade-off during network split"
+      ],
+      "user_answer": "[SKIPPED]",
+      "status": "skipped",
+      "score": 0,
+      "feedback": "Question skipped by user.",
+      "missing_concepts": [
+        "Consistency (Linearizability)",
+        "Availability",
+        "Partition Tolerance",
+        "CP vs AP trade-off during network split"
+      ]
+    }
+  ]
+}

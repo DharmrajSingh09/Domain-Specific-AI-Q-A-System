@@ -1,0 +1,53 @@
+{
+  "topic": "Natural Language Processing (NLP)",
+  "difficulty": "Easy",
+  "total_questions": 2,
+  "answered": 2,
+  "skipped": 0,
+  "average_score": 3.5,
+  "session_start": "2026-11-27T20:00:59.738416",
+  "records": [
+    {
+      "question": "What is Sentiment Analysis and Opinion Mining?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "Sentiment analysis uses NLP and machine learning to determine whether a block of text expresses positive, negative, or neutral sentiment, opinion, or emotional polarity.",
+      "expected_concepts": [
+        "polarity classification",
+        "positive, negative, neutral",
+        "customer feedback and review mining",
+        "aspect-based sentiment analysis"
+      ],
+      "user_answer": "Sentiment Analysis is a type of NLP problem where the AI tries to find the type of sentiment the text is conveying. It means it tries to find whether the person is happy, sad or what is he feeling from just his words.",
+      "status": "answered",
+      "score": 5.0,
+      "feedback": "The candidate correctly identified Sentiment Analysis as a type of NLP problem, but did not cover all aspects. They mentioned finding whether the person is happy or sad, which is part of polarity classification and emotional polarity, but missed other key points such as aspect-based sentiment analysis and customer feedback.",
+      "missing_concepts": [
+        "aspect-based sentiment analysis",
+        "customer feedback and review mining"
+      ]
+    },
+    {
+      "question": "What is Stemming vs. Lemmatization in NLP?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "Stemming is a crude heuristic process that chops off word suffixes to produce root stems (which may not be valid words, e.g., 'studies' -> 'studi'), whereas Lemmatization uses vocabulary and morphological analysis (POS tagging) to return the proper dictionary base form or lemma (e.g., 'studies' -> 'study').",
+      "expected_concepts": [
+        "heuristic suffix chopping in stemming",
+        "dictionary base form in lemmatization",
+        "POS tagging dependency",
+        "linguistic accuracy"
+      ],
+      "user_answer": "Timing is a type of NLP problem, Elimitization is also a type of NLP problem.",
+      "status": "answered",
+      "score": 2.0,
+      "feedback": "The candidate did not provide any accurate information about Stemming or Lemmatization. They confused these terms with 'Timing' and 'Elimitization', which are not related to NLP concepts as described in the reference answer and RAG context.",
+      "missing_concepts": [
+        "heuristic suffix chopping in stemming",
+        "dictionary base form in lemmatization",
+        "POS tagging dependency",
+        "linguistic accuracy"
+      ]
+    }
+  ]
+}

@@ -72,6 +72,7 @@ AI_Interview_Agent/
 ├── working.md                      ← Development log & plan tracker
 ├── Explanation.md                  ← This file (project explanation)
 ├── requirements.txt                ← Python dependencies
+├── app.py                          ← Phase 5: Streamlit web UI (entry point)
 │
 ├── Knowledge_Base/                 ← Domain documentation (7 markdown files)
 │   ├── databases_docs.md
@@ -578,22 +579,129 @@ It also includes `evaluate_session(session_records)` to batch-grade an entire sa
 
 ---
 
-## 7. Technology Stack
+## 7. Phase 5: Streamlit Web UI
+
+### 7.1 What It Does
+
+`app.py` is a production-ready **Streamlit web application** that connects all backend modules into a single interactive browser-based interface. Instead of running the CLI-based `interview_engine.py`, users open a web page, configure their interview, answer questions by typing or speaking, and receive instant AI-powered evaluation feedback.
+
+### 7.2 Architecture
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│                     STREAMLIT WEB UI (Phase 5)                    │
+│                     app.py — browser interface                    │
+│                                                                    │
+│  Sidebar                     Main Area                            │
+│  ┌──────────────┐           ┌───────────────────────────────┐    │
+│  │ Topic        │           │ Question Card + Progress Bar   │    │
+│  │ Difficulty   │           │                               │    │
+│  │ # Questions  │           │ Dual-Mode Input:              │    │
+│  │ Start Button │           │   Text → st.text_area         │    │
+│  └──────────────┘           │   Speech → st.audio_input     │    │
+│                              │            ↓                  │    │
+│                              │     transcribe_file()         │    │
+│                              │            ↓                  │    │
+│                              │     Editable text area        │    │
+│                              │                               │    │
+│                              │  Submit → evaluate_answer()   │    │
+│                              │       ↓        ↓              │    │
+│                              │  ChromaDB   Ollama (qwen2.5)  │    │
+│                              │       ↓                       │    │
+│                              │  Score + Feedback + Missing   │    │
+│                              │  Concepts → Next Question     │    │
+│                              │                               │    │
+│                              │  Session Summary + Export      │    │
+│                              └───────────────────────────────┘    │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+### 7.3 Core Code: Session State Management
+
+Streamlit reruns the entire script on every interaction. To prevent data loss, all interview progress is stored in `st.session_state`:
+
+```python
+_defaults = {
+    "interview_active": False,       # True once interview starts
+    "interview_completed": False,    # True after last question
+    "questions": [],                 # Loaded question list
+    "current_index": 0,              # Active question index
+    "is_evaluated": False,           # True after evaluate_answer() returns
+    "current_evaluation": None,      # Latest {score, feedback, missing_concepts}
+    "transcribed_text": "",          # Current transcription for speech mode
+    "last_audio_bytes": None,        # Guards against duplicate transcriptions
+    "session_history": [],           # Full Q&A + evaluation records
+    "selected_topic": "...",         # For export filenames
+    "selected_difficulty": "...",    # For export filenames
+}
+```
+
+### 7.4 Core Code: Speech Input with Transcription Guard
+
+The speech mode uses `st.audio_input()` (browser microphone) and only calls `transcribe_file()` when new audio is detected:
+
+```python
+audio_value = st.audio_input("Record your answer", key=f"audio_input_{idx}")
+
+if audio_value is not None:
+    audio_bytes = audio_value.getvalue()
+    # Only transcribe if this is a NEW recording
+    if audio_bytes != st.session_state.last_audio_bytes:
+        with st.spinner("Transcribing your answer..."):
+            tmp_file = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+            tmp_file.write(audio_bytes)
+            tmp_file.close()
+            transcription = transcribe_file(tmp_file.name)
+            st.session_state.transcribed_text = transcription
+            st.session_state.last_audio_bytes = audio_bytes
+            os.remove(tmp_file.name)
+```
+
+**Key detail:** We check `WHISPER_AVAILABLE` (not `is_speech_available()`) because `is_speech_available()` checks the server's local microphone via `sounddevice`, which is irrelevant for Streamlit — the browser handles mic access via `st.audio_input()`.
+
+### 7.5 Core Code: Answer Submission & Evaluation
+
+```python
+if st.button("Submit Answer", type="primary"):
+    answer_text = final_answer.strip()
+    if not answer_text:
+        st.warning("Please provide an answer or click Skip Question.")
+    else:
+        with st.spinner("Evaluating your answer with RAG + qwen2.5:3b..."):
+            result = evaluate_answer(current_q, answer_text)
+        # Store result, append to history, show feedback
+        st.session_state.current_evaluation = result
+        st.session_state.is_evaluated = True
+```
+
+### 7.6 UI Flow Summary
+
+| State | What the User Sees |
+|-------|-------------------|
+| **Idle** | Welcome message + sidebar instructions |
+| **Active (unanswered)** | Progress bar, question card, input mode toggle, text/speech area, Submit + Skip buttons |
+| **Active (evaluated)** | Score metric, feedback, missing concepts, reference answer expander, Next/Finish button |
+| **Completed** | Summary dashboard: avg score, answered/skipped counts, per-question expanders, Save + Download buttons |
+
+---
+
+## 8. Technology Stack
 
 | Component | Technology | Why |
 |-----------|-----------|-----|
 | Language | Python 3.10 | ML/NLP ecosystem |
+| Web UI | Streamlit | Rapid interactive frontend, `st.audio_input` for browser mic |
 | Document Splitting | LangChain Text Splitters | Markdown-aware chunking |
 | Embeddings | `all-MiniLM-L6-v2` (sentence-transformers) | Fast, local, 384-dim, no API key |
 | Vector Database | ChromaDB | Persistent, supports metadata filtering |
 | Speech-to-Text | faster-whisper (Whisper `base`) | Local, offline, no API cost |
-| Audio Recording | sounddevice + scipy | Cross-platform mic access |
+| Audio Recording | `st.audio_input` (browser) + sounddevice (CLI) | Browser mic for Streamlit, OS mic for CLI |
 | Question Format | JSON (350 questions) | Structured, filterable by topic & difficulty |
 | Answer Evaluation | Ollama (`qwen2.5:3b`) + Pydantic | Local LLM judge with strict JSON schema output |
 
 ---
 
-## 8. How to Run
+## 9. How to Run
 
 ### Prerequisites
 ```bash
@@ -606,7 +714,14 @@ python scripts/index_knowledge_base.py --reset
 ```
 This creates `chroma_db/` with 159 embedded chunks.
 
-### Step 2: Start an Interview
+### Step 2: Launch the Streamlit Web UI
+```bash
+# Make sure Ollama is running with qwen2.5:3b loaded
+streamlit run app.py
+```
+Opens a browser at `http://localhost:8501`. Select a topic, difficulty, and question count in the sidebar, then click **Start / Reset Interview**.
+
+### Step 3: CLI Interview (alternative)
 ```bash
 cd scripts
 
@@ -620,12 +735,12 @@ python interview_engine.py --topic "DBMS" --difficulty "Medium" --num-questions 
 python interview_engine.py --text-only
 ```
 
-### Step 3: Test Answer Evaluation (requires Ollama running with `qwen2.5:3b`)
+### Step 4: Test Answer Evaluation (requires Ollama running with `qwen2.5:3b`)
 ```bash
 python scripts/evaluator.py
 ```
 
-### Step 4: Inspect the Vector DB (optional)
+### Step 5: Inspect the Vector DB (optional)
 ```bash
 python scripts/inspect_vector_db.py                                          # stats
 python scripts/inspect_vector_db.py --topic "DBMS"                           # browse
@@ -634,7 +749,11 @@ python scripts/inspect_vector_db.py --query "What is a B+ tree?" --topic "DBMS" 
 
 ---
 
-## 9. What's Next
+## 10. What's Next
 
-- **Phase 5: UI Layer** — Connect `question_bank.py`, `speech_to_text.py`, and `evaluator.py` to a web interface (e.g., Streamlit, Gradio, or FastAPI + frontend) for a polished interview experience.
+All 5 core phases are complete. Potential future enhancements:
+- **Deployment** — Containerize with Docker and deploy to a cloud platform.
+- **Authentication** — Add user login to track progress across sessions.
+- **Analytics Dashboard** — Visualize performance trends over time.
+- **Additional Topics** — Expand the question bank beyond the current 7 domains.
 

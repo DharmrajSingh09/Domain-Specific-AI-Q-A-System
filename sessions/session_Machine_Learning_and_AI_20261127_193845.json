@@ -1,0 +1,55 @@
+{
+  "topic": "Machine Learning & AI",
+  "difficulty": "Easy",
+  "total_questions": 2,
+  "answered": 0,
+  "skipped": 2,
+  "average_score": 0.0,
+  "session_start": "2026-11-27T19:38:45.731294",
+  "records": [
+    {
+      "question": "What is a Convolutional Neural Network (CNN) and why is it better than an MLP for images?",
+      "topic": "Machine Learning & AI",
+      "difficulty": "Easy",
+      "reference_answer": "A CNN uses convolutional layers with learnable filters and pooling layers to extract spatial hierarchies of features; it outperforms MLPs on images due to parameter sharing, sparse local connectivity, and translation equivariance/invariance.",
+      "expected_concepts": [
+        "convolutional filters/kernels",
+        "parameter sharing",
+        "local receptive fields",
+        "spatial hierarchy and translation invariance"
+      ],
+      "user_answer": "[SKIPPED]",
+      "status": "skipped",
+      "score": 0,
+      "feedback": "Question skipped by user.",
+      "missing_concepts": [
+        "convolutional filters/kernels",
+        "parameter sharing",
+        "local receptive fields",
+        "spatial hierarchy and translation invariance"
+      ]
+    },
+    {
+      "question": "How do you choose the optimal number of clusters (K) in K-Means?",
+      "topic": "Machine Learning & AI",
+      "difficulty": "Easy",
+      "reference_answer": "The optimal K is commonly chosen using the Elbow Method (finding the inflection point in the WCSS vs. K plot) or the Silhouette Score (measuring how similar a point is to its own cluster compared to other clusters).",
+      "expected_concepts": [
+        "Elbow Method",
+        "Within-Cluster Sum of Squares (WCSS)",
+        "Silhouette Score",
+        "inter-cluster vs intra-cluster distance"
+      ],
+      "user_answer": "[SKIPPED]",
+      "status": "skipped",
+      "score": 0,
+      "feedback": "Question skipped by user.",
+      "missing_concepts": [
+        "Elbow Method",
+        "Within-Cluster Sum of Squares (WCSS)",
+        "Silhouette Score",
+        "inter-cluster vs intra-cluster distance"
+      ]
+    }
+  ]
+}

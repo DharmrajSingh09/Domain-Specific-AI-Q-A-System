@@ -13,6 +13,7 @@ AI_Interview_Agent/
 ├── working.md                          ← This file (project log & plan)
 ├── Explanation.md                      ← Comprehensive project explanation & core code guide
 ├── requirements.txt                    ← Python dependencies for Phase 2+
+├── app.py                              ← Phase 5: Streamlit web UI
 ├── Custom_Dataset/                     ← JSONL question banks (7 topics)
 │   ├── databases_questions.jsonl
 │   ├── data_structures_questions.jsonl
@@ -241,11 +242,32 @@ AI_Interview_Agent/
     └── inspect_vector_db.py      ← DB inspection utility
 ```
 
+### ✅ Phase 5: Streamlit Web UI (Completed — 27 Nov 2026)
+
+**File created:**
+- `app.py` — Production-ready Streamlit frontend at the project root
+
+**Dependency added:**
+- `streamlit>=1.39.0` in `requirements.txt`
+
+**Features implemented:**
+- **Sidebar Interview Setup:** Topic dropdown (`VALID_TOPICS`), difficulty selector (`All` / `Easy` / `Medium` / `Hard`), dynamic question count slider (adjusts max based on available questions), Start / Reset button.
+- **Session State Management:** 10+ `st.session_state` variables to prevent data loss on Streamlit reruns (questions, current index, evaluation state, transcription cache, session history, etc.).
+- **Progress Tracking:** Progress bar + question counter with colored difficulty badges (🟢 Easy, 🟡 Medium, 🔴 Hard).
+- **Dual-Mode Answer Input:**
+  - **Type Answer:** `st.text_area` for typed answers.
+  - **Speak Answer:** `st.audio_input` (browser microphone) → temp `.wav` file → `transcribe_file()` → editable text area for review. Only re-transcribes when new audio is recorded (`last_audio_bytes` guard).
+  - Checks `WHISPER_AVAILABLE` (not `is_speech_available()`) to gate speech mode correctly in Streamlit.
+- **Submit & Skip Buttons:** Submit validates non-empty answer, calls `evaluate_answer()` with spinner, appends to session history. Skip appends a `[SKIPPED]` record with `score: 0`.
+- **Instant Evaluation Feedback:** `st.metric` for score, conditional `st.success`/`st.info` for feedback, `st.warning` for missing concepts, `st.expander` for reference answer, Next/Finish button.
+- **Session Summary Dashboard:** 3 aggregate metrics (average score, answered, skipped), per-question expanders with full details, Save to `sessions/` button + `st.download_button` for JSON export.
+- **Error Handling:** All backend calls wrapped in `try/except` with `st.error()` — UI never crashes even if Ollama is down or Whisper fails.
+
 ---
 
 ## Upcoming Phases (TODO)
 
-- **Phase 5:** UI / interface layer (connect `question_bank.py`, `speech_to_text.py`, and `evaluator.py` to a frontend such as Streamlit/Gradio/FastAPI).
+- All 5 phases completed. Future enhancements: deployment, authentication, analytics dashboard.
 
 ---
 
