@@ -1,0 +1,32 @@
+{
+  "topic": "Databases",
+  "difficulty": "Easy",
+  "total_questions": 1,
+  "answered": 1,
+  "skipped": 0,
+  "average_score": 2.0,
+  "session_start": "2026-11-27T20:56:43.918167",
+  "records": [
+    {
+      "question": "What is the difference between OLTP and OLAP databases?",
+      "topic": "Databases",
+      "difficulty": "Easy",
+      "reference_answer": "OLTP (Online Transaction Processing) databases handle high volumes of short, concurrent read/write transactions using row-oriented normalized schemas, whereas OLAP (Online Analytical Processing) data warehouses handle complex analytical aggregations over massive historical datasets using columnar star/snowflake schemas.",
+      "expected_concepts": [
+        "transactional vs analytical workloads",
+        "row-oriented vs column-oriented storage",
+        "normalized vs star/snowflake schema",
+        "low-latency point queries vs large scans"
+      ],
+      "user_answer": "Both are a type of data basis or TPN or LEP are also type of data basis.",
+      "status": "answered",
+      "score": 2.0,
+      "feedback": "The candidate's answer is very vague and does not provide any specific details about OLTP vs OLAP databases. They only mentioned that both are types of data bases, which is incorrect and incomplete.",
+      "missing_concepts": [
+        "transactional vs analytical workloads",
+        "row-oriented vs column-oriented storage",
+        "normalized vs star/snowflake schema"
+      ]
+    }
+  ]
+}

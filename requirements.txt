@@ -17,5 +17,5 @@ pydantic>=2.9.0
 
 # Phase 5: Streamlit Web UI
 streamlit>=1.39.0
-edge-tts>=6.1.0
+pyttsx3>=2.90
 

@@ -691,6 +691,7 @@ if st.button("Submit Answer", type="primary"):
 |-----------|-----------|-----|
 | Language | Python 3.10 | ML/NLP ecosystem |
 | Web UI | Streamlit | Rapid interactive frontend, `st.audio_input` for browser mic |
+| Text-to-Speech | `pyttsx3` | Offline question reader via Windows SAPI5 (no internet/API needed) |
 | Document Splitting | LangChain Text Splitters | Markdown-aware chunking |
 | Embeddings | `all-MiniLM-L6-v2` (sentence-transformers) | Fast, local, 384-dim, no API key |
 | Vector Database | ChromaDB | Persistent, supports metadata filtering |

@@ -1,0 +1,55 @@
+{
+  "topic": "Machine Learning & AI",
+  "difficulty": "Easy",
+  "total_questions": 2,
+  "answered": 2,
+  "skipped": 0,
+  "average_score": 2.5,
+  "session_start": "2026-11-27T21:01:20.484806",
+  "records": [
+    {
+      "question": "Why is Logistic Regression used for classification despite having 'Regression' in its name?",
+      "topic": "Machine Learning & AI",
+      "difficulty": "Easy",
+      "reference_answer": "Logistic Regression applies the logistic (sigmoid) function to a linear combination of inputs to squash the output between 0 and 1, modeling the probability of an instance belonging to a specific class.",
+      "expected_concepts": [
+        "sigmoid or logistic function",
+        "probability output between 0 and 1",
+        "log-odds (logit)",
+        "binary cross-entropy loss"
+      ],
+      "user_answer": "Logistic regression is used for classification despite having regression in its name, because it only outputs value zero or one, that is it is used for binary classification, that whether it is somewhere something is true or false. And regression basically means predicting the next value based on the given previous set of values, but logistic regression, it doesn't predict, it is a classification model, it is a classification technique which classifies the answer whether it is zero or one.",
+      "status": "answered",
+      "score": 2.0,
+      "feedback": "The candidate correctly identified that Logistic Regression is used for binary classification, but missed explaining why it's called 'regression' despite its use in classification. They also did not mention the sigmoid function or probability output between 0 and 1.",
+      "missing_concepts": [
+        "sigmoid or logistic function",
+        "probability output between 0 and 1"
+      ]
+    },
+    {
+      "question": "How does Gradient Descent work, and what are its main variants?",
+      "topic": "Machine Learning & AI",
+      "difficulty": "Easy",
+      "reference_answer": "Gradient Descent is an iterative optimization algorithm that minimizes a loss function by updating model parameters in the opposite direction of the gradient; its main variants are Batch Gradient Descent, Stochastic Gradient Descent (SGD), and Mini-Batch Gradient Descent.",
+      "expected_concepts": [
+        "minimizes loss function",
+        "opposite direction of gradient",
+        "learning rate",
+        "Batch, Stochastic (SGD), and Mini-Batch"
+      ],
+      "user_answer": "Gradient descent is a type of calculating the gradient that is where the answer is going.",
+      "status": "answered",
+      "score": 3.0,
+      "feedback": "The candidate provided a vague answer about gradient descent without explaining its core concept or mentioning any of the main variants. They did not cover Batch Gradient Descent, Stochastic Gradient Descent (SGD), and Mini-Batch Gradient Descent.",
+      "missing_concepts": [
+        "minimizes loss function",
+        "opposite direction of gradient",
+        "learning rate",
+        "Batch Gradient Descent",
+        "Stochastic Gradient Descent (SGD)",
+        "Mini-Batch Gradient Descent"
+      ]
+    }
+  ]
+}

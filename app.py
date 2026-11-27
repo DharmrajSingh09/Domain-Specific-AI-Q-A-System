@@ -8,7 +8,6 @@ Usage:
     streamlit run app.py
 """
 
-import asyncio
 import json
 import os
 import sys
@@ -19,11 +18,15 @@ from pathlib import Path
 import streamlit as st
 
 try:
-    import edge_tts
+    import pyttsx3
     TTS_AVAILABLE = True
 except ImportError:
     TTS_AVAILABLE = False
 
+try:
+    import pythoncom
+except ImportError:
+    pythoncom = None
 # ── Fix Windows console encoding ─────────────────────────────────────────────
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -47,26 +50,36 @@ SESSIONS_DIR.mkdir(exist_ok=True)
 
 # ── Text-to-Speech Helper ────────────────────────────────────────────────────
 
-async def _tts_save_async(text: str, out_path: str) -> None:
-    """Generate MP3 speech audio using edge-tts."""
-    communicate = edge_tts.Communicate(text, voice="en-US-AriaNeural")
-    await communicate.save(out_path)
-
-
-def _synthesize_question_audio(text: str) -> bytes | None:
-    """Convert question text to MP3 bytes for one-time playback. Returns None on failure."""
+def _synthesize_question_audio(text: str) -> tuple[bytes | None, str | None]:
+    """Convert question text to WAV bytes using offline pyttsx3. Returns (bytes, error_msg)."""
     if not TTS_AVAILABLE or not text.strip():
-        return None
+        return None, None
     tmp_path = None
+    com_initialized = False
     try:
-        tmp_file = tempfile.NamedTemporaryFile(suffix=".mp3", delete=False)
+        if pythoncom is not None:
+            pythoncom.CoInitialize()
+            com_initialized = True
+
+        tmp_file = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
         tmp_path = tmp_file.name
         tmp_file.close()
-        asyncio.run(_tts_save_async(text, tmp_path))
-        return Path(tmp_path).read_bytes()
-    except Exception:
-        return None
+
+        engine = pyttsx3.init()
+        engine.save_to_file(text, tmp_path)
+        engine.runAndWait()
+        engine.stop()
+
+        audio_bytes = Path(tmp_path).read_bytes()
+        return (audio_bytes if audio_bytes else None), None
+    except Exception as e:
+        return None, str(e)
     finally:
+        if com_initialized and pythoncom is not None:
+            try:
+                pythoncom.CoUninitialize()
+            except Exception:
+                pass
         if tmp_path and os.path.exists(tmp_path):
             try:
                 os.remove(tmp_path)
@@ -105,6 +118,8 @@ _defaults = {
     "transcribed_text": "",
     "last_audio_bytes": None,
     "last_spoken_index": -1,
+    "question_audio_bytes": None,
+    "question_audio_error": None,
     "session_history": [],
     "selected_topic": VALID_TOPICS[0],
     "selected_difficulty": "All",
@@ -171,6 +186,8 @@ with st.sidebar:
         st.session_state.transcribed_text = ""
         st.session_state.last_audio_bytes = None
         st.session_state.last_spoken_index = -1
+        st.session_state.question_audio_bytes = None
+        st.session_state.question_audio_error = None
         st.session_state.session_history = []
         st.session_state.interview_active = True
         st.session_state.interview_completed = False
@@ -230,12 +247,23 @@ if st.session_state.interview_active and not st.session_state.interview_complete
     with st.container(border=True):
         st.subheader(current_q["question"])
 
-    # Read question out loud once when it first appears
-    if not st.session_state.is_evaluated and st.session_state.last_spoken_index != idx:
-        question_audio = _synthesize_question_audio(current_q["question"])
-        if question_audio:
-            st.audio(question_audio, format="audio/mp3", autoplay=True)
-        st.session_state.last_spoken_index = idx
+    # Read question out loud once when it first appears (keep player mounted across reruns)
+    if not st.session_state.is_evaluated:
+        should_autoplay = st.session_state.last_spoken_index != idx
+        if should_autoplay:
+            audio_bytes, tts_err = _synthesize_question_audio(current_q["question"])
+            st.session_state.question_audio_bytes = audio_bytes
+            st.session_state.question_audio_error = tts_err
+            st.session_state.last_spoken_index = idx
+
+        if st.session_state.question_audio_bytes:
+            st.audio(
+                st.session_state.question_audio_bytes,
+                format="audio/wav",
+                autoplay=should_autoplay,
+            )
+        elif st.session_state.question_audio_error:
+            st.warning(f"Question audio unavailable: {st.session_state.question_audio_error}")
 
     # ── 6. Dual-Mode Answer Input (before evaluation) ────────────────────────
     if not st.session_state.is_evaluated:

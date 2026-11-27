@@ -1,0 +1,31 @@
+{
+  "topic": "Machine Learning & AI",
+  "difficulty": "Easy",
+  "total_questions": 1,
+  "answered": 1,
+  "skipped": 0,
+  "average_score": 5.0,
+  "session_start": "2026-11-27T20:59:10.807146",
+  "records": [
+    {
+      "question": "What is the difference between Supervised, Unsupervised, and Reinforcement Learning?",
+      "topic": "Machine Learning & AI",
+      "difficulty": "Easy",
+      "reference_answer": "Supervised learning trains models on labeled input-output pairs, unsupervised learning discovers hidden patterns in unlabeled data, and reinforcement learning trains an agent to make sequential decisions by maximizing cumulative reward in an environment.",
+      "expected_concepts": [
+        "labeled data in supervised",
+        "unlabeled data in unsupervised",
+        "agent and environment",
+        "reward maximization in reinforcement"
+      ],
+      "user_answer": "Supervised learning is a type of ML model training technique in which the model is trained which labeled data set, and answer wise learning, the model is trained, which is with an unlabeled data set and reinforcement learning it uses the mechanism of reward and punishment in which the model predicts the value and then it gets reward or punishment based on the whether the answer is correct or wrong. And then it tries to make a pattern that which answer will get it more rewards and not punishment.",
+      "status": "answered",
+      "score": 5.0,
+      "feedback": "The candidate correctly identified that supervised learning uses labeled data, unsupervised learning uses unlabeled data, but did not cover reinforcement learning in terms of agent-environment interaction or reward maximization. The explanation for reinforcement learning was vague and lacked detail.",
+      "missing_concepts": [
+        "agent and environment",
+        "reward maximization in reinforcement"
+      ]
+    }
+  ]
+}

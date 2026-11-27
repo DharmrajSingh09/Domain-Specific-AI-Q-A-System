@@ -249,14 +249,16 @@ AI_Interview_Agent/
 
 **Dependency added:**
 - `streamlit>=1.39.0` in `requirements.txt`
+- `pyttsx3>=2.90` in `requirements.txt` (offline Text-to-Speech via Windows SAPI5)
 
 **Features implemented:**
 - **Sidebar Interview Setup:** Topic dropdown (`VALID_TOPICS`), difficulty selector (`All` / `Easy` / `Medium` / `Hard`), dynamic question count slider (adjusts max based on available questions), Start / Reset button.
-- **Session State Management:** 10+ `st.session_state` variables to prevent data loss on Streamlit reruns (questions, current index, evaluation state, transcription cache, session history, etc.).
+- **Session State Management:** 12+ `st.session_state` variables to prevent data loss on Streamlit reruns (questions, current index, evaluation state, transcription cache, TTS audio cache, session history, etc.).
+- **One-Time Question Reader (TTS):** Uses offline `pyttsx3` (with `pythoncom.CoInitialize()` for Streamlit worker threads) to synthesize the question into `.wav` bytes once per question and play it via `st.audio(..., autoplay=True)` while keeping the player mounted across reruns.
 - **Progress Tracking:** Progress bar + question counter with colored difficulty badges (🟢 Easy, 🟡 Medium, 🔴 Hard).
 - **Dual-Mode Answer Input:**
   - **Type Answer:** `st.text_area` for typed answers.
-  - **Speak Answer:** `st.audio_input` (browser microphone) → temp `.wav` file → `transcribe_file()` → editable text area for review. Only re-transcribes when new audio is recorded (`last_audio_bytes` guard).
+  - **Speak Answer:** `st.audio_input` (browser microphone) → temp `.wav` file → `transcribe_file()` → editable text area (updates `st.session_state[f"speech_text_{idx}"]` directly so transcribed text displays immediately). Only re-transcribes when new audio is recorded (`last_audio_bytes` guard).
   - Checks `WHISPER_AVAILABLE` (not `is_speech_available()`) to gate speech mode correctly in Streamlit.
 - **Submit & Skip Buttons:** Submit validates non-empty answer, calls `evaluate_answer()` with spinner, appends to session history. Skip appends a `[SKIPPED]` record with `score: 0`.
 - **Instant Evaluation Feedback:** `st.metric` for score, conditional `st.success`/`st.info` for feedback, `st.warning` for missing concepts, `st.expander` for reference answer, Next/Finish button.
