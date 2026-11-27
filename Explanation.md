@@ -50,6 +50,17 @@ An **AI-powered technical interview agent** that uses a **Retrieval-Augmented Ge
 │                                   as JSON file                  │
 │                                   (for Phase 4)                 │
 └─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    ANSWER EVALUATOR (Phase 4)                   │
+│                    (UI-ready RAG + LLM Judge)                   │
+│                                                                 │
+│  Question + User Answer ──→ ChromaDB (topic filter) ──→ Top 3   │
+│                                                        Chunks   │
+│                                                           │     │
+│  {score, feedback, missing_concepts} ◄── Ollama (qwen2.5:3b) ◄──┘
+│        (Strict Pydantic JSON)            (temp=0.1, fallback)   │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -85,7 +96,8 @@ AI_Interview_Agent/
 │   ├── inspect_vector_db.py        ← Utility: Browse & query the vector DB
 │   ├── question_bank.py            ← Phase 3: Load & filter questions
 │   ├── speech_to_text.py           ← Phase 3: Mic recording + Whisper transcription
-│   └── interview_engine.py         ← Phase 3: Interactive interview loop
+│   ├── interview_engine.py         ← Phase 3: Interactive interview loop
+│   └── evaluator.py                ← Phase 4: RAG + Ollama (qwen2.5:3b) answer evaluator
 │
 ├── chroma_db/                      ← Persisted vector database (auto-generated)
 └── sessions/                       ← Interview session recordings (auto-generated)
@@ -479,7 +491,94 @@ If the microphone or Whisper model is unavailable, the system **gracefully falls
 
 ---
 
-## 6. Technology Stack
+## 6. Phase 4: Answer Evaluator (RAG + Local LLM Judge)
+
+### 6.1 What It Does
+
+`scripts/evaluator.py` is a **100% UI-compatible backend module** (zero `print()` or `input()` calls inside core functions). For any question and user answer, it:
+1. Queries **ChromaDB** (filtered by `topic`) to retrieve the top 3 relevant RAG knowledge chunks.
+2. Combines the **question**, **user's answer**, **reference answer**, **expected concepts**, and **RAG chunks** into a grading prompt.
+3. Sends the prompt to a local **Ollama** LLM (`qwen2.5:3b`) with **strict Pydantic JSON schema enforcement**.
+4. Returns a clean dictionary with exact keys: `score`, `feedback`, and `missing_concepts`.
+
+### 6.2 Core Code: Strict Pydantic Output Schema
+
+Using Pydantic's `.model_json_schema()` with Ollama's `format` parameter forces the 3B model to output valid JSON with no markdown wrappers:
+
+```python
+class EvaluationResult(BaseModel):
+    score: float = Field(..., ge=0.0, le=10.0)
+    feedback: str
+    missing_concepts: list[str] = Field(default_factory=list)
+```
+
+### 6.3 Core Code: Topic-Filtered RAG Retrieval
+
+Fetches top-k domain chunks from ChromaDB so grading is grounded in the Knowledge Base:
+
+```python
+def retrieve_rag_context(question_text: str, topic: str, n_results: int = 3) -> list[str]:
+    collection = _get_chroma_collection()  # lazy-loaded ChromaDB singleton
+    results = collection.query(
+        query_texts=[question_text],
+        n_results=n_results,
+        where={"topic": topic},            # prevents cross-domain mix-ups
+    )
+    return results.get("documents", [[]])[0]
+```
+
+### 6.4 Core Code: Local LLM Judge & Fallback Handling
+
+Calls Ollama (`qwen2.5:3b`) at `temperature: 0.1` and safely handles empty answers, connection errors, or malformed JSON so a UI never crashes:
+
+```python
+def evaluate_answer(question_data: dict, user_answer: str) -> dict:
+    cleaned = (user_answer or "").strip()
+    if not cleaned or cleaned == "[SKIPPED]":
+        return _build_fallback_result(question_data, "No answer was provided.", score=0.0)
+
+    rag_chunks = retrieve_rag_context(question_data["question"], question_data["topic"])
+    prompt = build_evaluation_prompt(question_data, cleaned, rag_chunks)
+
+    try:
+        client = ollama.Client(host="http://localhost:11434")
+        response = client.chat(
+            model="qwen2.5:3b",
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": prompt},
+            ],
+            format=EvaluationResult.model_json_schema(),
+            options={"temperature": 0.1},
+        )
+        validated = EvaluationResult.model_validate(json.loads(response.message.content))
+        return {
+            "score": round(max(0.0, min(10.0, float(validated.score))), 2),
+            "feedback": validated.feedback.strip(),
+            "missing_concepts": [str(c).strip() for c in validated.missing_concepts],
+        }
+    except Exception as err:
+        return _build_fallback_result(question_data, f"Evaluation fallback: {err}", score=0.0)
+```
+
+### 6.5 Sample Output
+
+```json
+{
+  "score": 5.0,
+  "feedback": "The candidate correctly identified that a deadlock happens when processes get stuck waiting on each other, but missed important details such as the four Coffman conditions. They also did not mention mutual exclusion and hold and wait.",
+  "missing_concepts": [
+    "mutual exclusion",
+    "hold and wait"
+  ]
+}
+```
+
+It also includes `evaluate_session(session_records)` to batch-grade an entire saved session JSON from Phase 3 and compute `average_score`.
+
+---
+
+## 7. Technology Stack
 
 | Component | Technology | Why |
 |-----------|-----------|-----|
@@ -490,10 +589,11 @@ If the microphone or Whisper model is unavailable, the system **gracefully falls
 | Speech-to-Text | faster-whisper (Whisper `base`) | Local, offline, no API cost |
 | Audio Recording | sounddevice + scipy | Cross-platform mic access |
 | Question Format | JSON (350 questions) | Structured, filterable by topic & difficulty |
+| Answer Evaluation | Ollama (`qwen2.5:3b`) + Pydantic | Local LLM judge with strict JSON schema output |
 
 ---
 
-## 7. How to Run
+## 8. How to Run
 
 ### Prerequisites
 ```bash
@@ -520,7 +620,12 @@ python interview_engine.py --topic "DBMS" --difficulty "Medium" --num-questions 
 python interview_engine.py --text-only
 ```
 
-### Step 3: Inspect the Vector DB (optional)
+### Step 3: Test Answer Evaluation (requires Ollama running with `qwen2.5:3b`)
+```bash
+python scripts/evaluator.py
+```
+
+### Step 4: Inspect the Vector DB (optional)
 ```bash
 python scripts/inspect_vector_db.py                                          # stats
 python scripts/inspect_vector_db.py --topic "DBMS"                           # browse
@@ -529,8 +634,7 @@ python scripts/inspect_vector_db.py --query "What is a B+ tree?" --topic "DBMS" 
 
 ---
 
-## 8. What's Next
+## 9. What's Next
 
-- **Phase 4: Answer Evaluation** — Use the RAG pipeline (retrieve relevant chunks from ChromaDB) + an LLM to evaluate user answers against reference answers and expected concepts, providing scores and feedback.
-- **Phase 5: UI Layer** — Build a web interface for a more polished interview experience.
+- **Phase 5: UI Layer** — Connect `question_bank.py`, `speech_to_text.py`, and `evaluator.py` to a web interface (e.g., Streamlit, Gradio, or FastAPI + frontend) for a polished interview experience.
 
