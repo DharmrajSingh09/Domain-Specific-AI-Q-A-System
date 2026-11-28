@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { margin: 0; padding: 4px 0; background: transparent; color: inherit; }
+    .recorder-box {
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: rgba(128, 128, 128, 0.06);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-start {
+      background: #ff4b4b;
+      color: #ffffff;
+    }
+    .btn-stop {
+      background: #4b5563;
+      color: #ffffff;
+      display: none;
+    }
+    .status {
+      font-size: 13.5px;
+      color: #6b7280;
+      flex: 1;
+      min-width: 200px;
+    }
+    .status.recording { color: #dc2626; font-weight: 600; }
+    .status.done { color: #16a34a; font-weight: 600; }
+    .status.error { color: #dc2626; }
+    .meter-wrap {
+      margin-top: 10px;
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.2);
+      overflow: hidden;
+      display: none;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+      transition: width 0.08s linear;
+    }
+  </style>
+</head>
+<body>
+  <div class="recorder-box">
+    <div class="controls">
+      <button id="startBtn" class="btn-start">🎙️ Start Recording</button>
+      <button id="stopBtn" class="btn-stop">⏹️ Stop Early</button>
+      <span id="statusText" class="status">Click Start Recording and speak. Auto-stops after 5s of silence.</span>
+    </div>
+    <div id="meterWrap" class="meter-wrap">
+      <div id="meterFill" class="meter-fill"></div>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const statusText = document.getElementById("statusText");
+    const meterWrap = document.getElementById("meterWrap");
+    const meterFill = document.getElementById("meterFill");
+
+    let cfg = {
+      silence_duration: 5.0,
+      silence_threshold: 0.015,
+      min_duration: 3.0,
+      max_duration: 120.0,
+      question_index: 0,
+    };
+
+    let lastQuestionIndex = null;
+    let isRecording = false;
+    let audioCtx = null;
+    let mediaStream = null;
+    let sourceNode = null;
+    let processorNode = null;
+    let recordedChunks = [];
+    let startTimeMs = 0;
+    let silenceSeconds = 0;
+    let inputSampleRate = 48000;
+    let lastSentHeight = 0;
+
+    function postToStreamlit(type, payload = {}) {
+      window.parent.postMessage({ isStreamlitMessage: true, type, ...payload }, "*");
+    }
+
+    function updateHeight() {
+      const box = document.querySelector(".recorder-box");
+      const h = box ? Math.ceil(box.getBoundingClientRect().height) + 10 : 80;
+      if (h !== lastSentHeight) {
+        lastSentHeight = h;
+        postToStreamlit("streamlit:setFrameHeight", { height: h });
+      }
+    }
+
+    function resetIdleUI() {
+      statusText.className = "status";
+      statusText.textContent = `Click Start Recording and speak. Auto-stops after ${cfg.silence_duration.toFixed(0)}s of silence.`;
+      meterWrap.style.display = "none";
+      meterFill.style.width = "0%";
+      startBtn.disabled = false;
+      stopBtn.style.display = "none";
+      updateHeight();
+    }
+
+    window.addEventListener("message", (event) => {
+      if (!event.data || event.data.type !== "streamlit:render") return;
+      const args = event.data.args || {};
+      cfg = {
+        silence_duration: args.silence_duration ?? 5.0,
+        silence_threshold: args.silence_threshold ?? 0.015,
+        min_duration: args.min_duration ?? 3.0,
+        max_duration: args.max_duration ?? 120.0,
+        question_index: args.question_index ?? 0,
+      };
+      if (lastQuestionIndex !== null && lastQuestionIndex !== cfg.question_index && !isRecording) {
+        resetIdleUI();
+      }
+      lastQuestionIndex = cfg.question_index;
+      updateHeight();
+    });
+
+    function mergeBuffers(chunks) {
+      let totalLength = 0;
+      for (const c of chunks) totalLength += c.length;
+      const result = new Float32Array(totalLength);
+      let offset = 0;
+      for (const c of chunks) {
+        result.set(c, offset);
+        offset += c.length;
+      }
+      return result;
+    }
+
+    function downsampleTo16k(buffer, sampleRate) {
+      const targetRate = 16000;
+      if (sampleRate === targetRate) return buffer;
+      const ratio = sampleRate / targetRate;
+      const newLength = Math.round(buffer.length / ratio);
+      const result = new Float32Array(newLength);
+      let offsetResult = 0;
+      let offsetBuffer = 0;
+      while (offsetResult < result.length) {
+        const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+        let accum = 0;
+        let count = 0;
+        for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+          accum += buffer[i];
+          count++;
+        }
+        result[offsetResult] = count > 0 ? accum / count : 0;
+        offsetResult++;
+        offsetBuffer = nextOffsetBuffer;
+      }
+      return result;
+    }
+
+    function encodeWav16Bit(samples, sampleRate) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      }
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, samples.length * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        offset += 2;
+      }
+      return buffer;
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    async function stopRecording(reason) {
+      if (!isRecording) return;
+      isRecording = false;
+
+      if (processorNode) processorNode.disconnect();
+      if (sourceNode) sourceNode.disconnect();
+      if (mediaStream) mediaStream.getTracks().forEach((t) => t.stop());
+      if (audioCtx) {
+        try { await audioCtx.close(); } catch (_) {}
+      }
+
+      startBtn.disabled = false;
+      stopBtn.style.display = "none";
+      meterWrap.style.display = "none";
+
+      const merged = mergeBuffers(recordedChunks);
+      const downsampled = downsampleTo16k(merged, inputSampleRate);
+      const durationSec = (downsampled.length / 16000).toFixed(1);
+
+      const wavBuffer = encodeWav16Bit(downsampled, 16000);
+      const wavBase64 = arrayBufferToBase64(wavBuffer);
+
+      statusText.className = "status done";
+      statusText.textContent = `✓ Captured ${durationSec}s (${reason}). Sending for transcription...`;
+      updateHeight();
+
+      postToStreamlit("streamlit:setComponentValue", {
+        dataType: "json",
+        value: {
+          id: `${cfg.question_index}_${Date.now()}`,
+          wav_base64: wavBase64,
+          duration: Number(durationSec),
+        },
+      });
+    }
+
+    startBtn.addEventListener("click", async () => {
+      if (isRecording) return;
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        inputSampleRate = audioCtx.sampleRate;
+        sourceNode = audioCtx.createMediaStreamSource(mediaStream);
+        processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
+
+        recordedChunks = [];
+        silenceSeconds = 0;
+        startTimeMs = Date.now();
+        isRecording = true;
+
+        startBtn.disabled = true;
+        stopBtn.style.display = "inline-block";
+        meterWrap.style.display = "block";
+        statusText.className = "status recording";
+        statusText.textContent = "Listening... Speak your answer.";
+        updateHeight();
+
+        processorNode.onaudioprocess = (e) => {
+          if (!isRecording) return;
+          const input = e.inputBuffer.getChannelData(0);
+          recordedChunks.push(new Float32Array(input));
+
+          let sumSq = 0;
+          for (let i = 0; i < input.length; i++) {
+            sumSq += input[i] * input[i];
+          }
+          const rms = Math.sqrt(sumSq / input.length);
+          const pct = Math.min(100, Math.round(rms * 500));
+          meterFill.style.width = `${pct}%`;
+
+          const elapsed = (Date.now() - startTimeMs) / 1000;
+          const chunkSec = input.length / inputSampleRate;
+
+          if (rms < cfg.silence_threshold) {
+            silenceSeconds += chunkSec;
+          } else {
+            silenceSeconds = 0;
+          }
+
+          if (elapsed >= cfg.max_duration) {
+            stopRecording("max duration reached");
+            return;
+          }
+
+          if (silenceSeconds >= cfg.silence_duration && elapsed >= cfg.min_duration) {
+            stopRecording("5s silence detected");
+            return;
+          }
+
+          if (silenceSeconds >= 1.0 && elapsed >= cfg.min_duration) {
+            const remaining = Math.max(0, cfg.silence_duration - silenceSeconds).toFixed(1);
+            statusText.textContent = `Recording ${elapsed.toFixed(0)}s — silence detected, auto-stopping in ${remaining}s...`;
+          } else {
+            statusText.textContent = `Listening... ${elapsed.toFixed(0)}s`;
+          }
+        };
+
+        sourceNode.connect(processorNode);
+        processorNode.connect(audioCtx.destination);
+      } catch (err) {
+        isRecording = false;
+        startBtn.disabled = false;
+        stopBtn.style.display = "none";
+        meterWrap.style.display = "none";
+        statusText.className = "status error";
+        statusText.textContent = `Microphone error: ${err.message || err}`;
+        updateHeight();
+      }
+    });
+
+    stopBtn.addEventListener("click", () => stopRecording("stopped by user"));
+
+    postToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+    updateHeight();
+  </script>
+</body>
+</html>

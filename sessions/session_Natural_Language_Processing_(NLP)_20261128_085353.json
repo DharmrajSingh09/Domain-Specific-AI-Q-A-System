@@ -1,0 +1,33 @@
+{
+  "topic": "Natural Language Processing (NLP)",
+  "difficulty": "Easy",
+  "total_questions": 1,
+  "answered": 1,
+  "skipped": 0,
+  "average_score": 4.0,
+  "session_start": "2026-11-28T08:53:53.887165",
+  "records": [
+    {
+      "question": "What is Prompt Engineering, Few-Shot Prompting, and Chain-of-Thought (CoT) Prompting?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "Prompt engineering guides LLM output via text instructions; few-shot prompting provides a few input-output examples in the prompt; Chain-of-Thought (CoT) prompting prompts the model to generate intermediate reasoning steps before arriving at the final answer, significantly improving complex logic performance.",
+      "expected_concepts": [
+        "zero-shot and few-shot examples",
+        "Chain-of-Thought reasoning steps",
+        "improves multi-step arithmetic and logic",
+        "in-context learning"
+      ],
+      "user_answer": "prompt engineering is a type of technique which is used to give structured prompt to an AI so that it can give meaningful answers. Few short prompting means a type of prompting in which we give a few examples of the type of answer we want. And a chain of thought means how proceeding or later prompts are related to the previous prompts.",
+      "status": "answered",
+      "score": 4.0,
+      "feedback": "The candidate provided a basic understanding of Prompt Engineering, Few-Shot Prompting, but did not cover Chain-of-Thought (CoT) Prompting. They also did not mention any of the concepts from RAG context such as Retrieval-Augmented Generation or Semantic Similarity.",
+      "missing_concepts": [
+        "zero-shot and few-shot examples",
+        "Chain-of-Thought reasoning steps",
+        "improves multi-step arithmetic and logic",
+        "in-context learning"
+      ]
+    }
+  ]
+}

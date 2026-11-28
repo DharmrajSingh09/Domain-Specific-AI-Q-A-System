@@ -73,6 +73,9 @@ AI_Interview_Agent/
 ├── Explanation.md                  ← This file (project explanation)
 ├── requirements.txt                ← Python dependencies
 ├── app.py                          ← Phase 5: Streamlit web UI (entry point)
+├── components/                     ← Custom Streamlit components
+│   └── auto_recorder/
+│       └── index.html              ← Browser Web Audio recorder (5s auto-silence stop)
 │
 ├── Knowledge_Base/                 ← Domain documentation (7 markdown files)
 │   ├── databases_docs.md
@@ -636,28 +639,36 @@ _defaults = {
 }
 ```
 
-### 7.4 Core Code: Speech Input with Transcription Guard
+### 7.4 Core Code: Browser Auto-Silence Speech Input (`components/auto_recorder`)
 
-The speech mode uses `st.audio_input()` (browser microphone) and only calls `transcribe_file()` when new audio is detected:
+The speech mode uses a custom bidirectional Streamlit component (`components/auto_recorder/index.html`) built with the browser's Web Audio API so it works both on `localhost` and when deployed to a cloud server, while automatically stopping after 5 seconds of silence:
 
 ```python
-audio_value = st.audio_input("Record your answer", key=f"audio_input_{idx}")
+rec_result = _auto_recorder(
+    silence_duration=5.0,
+    silence_threshold=0.015,
+    min_duration=3.0,
+    max_duration=120.0,
+    question_index=idx,
+    key=f"auto_recorder_{idx}",
+)
 
-if audio_value is not None:
-    audio_bytes = audio_value.getvalue()
+if isinstance(rec_result, dict) and rec_result.get("wav_base64"):
+    rec_id = rec_result.get("id")
     # Only transcribe if this is a NEW recording
-    if audio_bytes != st.session_state.last_audio_bytes:
-        with st.spinner("Transcribing your answer..."):
-            tmp_file = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
-            tmp_file.write(audio_bytes)
-            tmp_file.close()
-            transcription = transcribe_file(tmp_file.name)
-            st.session_state.transcribed_text = transcription
-            st.session_state.last_audio_bytes = audio_bytes
-            os.remove(tmp_file.name)
+    if rec_id != st.session_state.last_audio_bytes:
+        audio_bytes = base64.b64decode(rec_result["wav_base64"])
+        tmp_file = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        tmp_file.write(audio_bytes)
+        tmp_file.close()
+        transcription = transcribe_file(tmp_file.name)
+        st.session_state.transcribed_text = transcription
+        st.session_state[f"speech_text_{idx}"] = transcription
+        st.session_state.last_audio_bytes = rec_id
+        os.remove(tmp_file.name)
 ```
 
-**Key detail:** We check `WHISPER_AVAILABLE` (not `is_speech_available()`) because `is_speech_available()` checks the server's local microphone via `sounddevice`, which is irrelevant for Streamlit — the browser handles mic access via `st.audio_input()`.
+**Key detail:** We check `WHISPER_AVAILABLE` (not `is_speech_available()`) because `is_speech_available()` checks the server's local microphone via `sounddevice`, whereas the custom component captures audio in the user's browser and sends 16 kHz mono `.wav` bytes to Python.
 
 ### 7.5 Core Code: Answer Submission & Evaluation
 

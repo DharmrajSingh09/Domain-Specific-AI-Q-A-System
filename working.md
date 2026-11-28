@@ -14,6 +14,9 @@ AI_Interview_Agent/
 ├── Explanation.md                      ← Comprehensive project explanation & core code guide
 ├── requirements.txt                    ← Python dependencies for Phase 2+
 ├── app.py                              ← Phase 5: Streamlit web UI
+├── components/                         ← Custom Streamlit UI components
+│   └── auto_recorder/
+│       └── index.html                  ← Browser mic recorder with 5s auto-silence stop
 ├── Custom_Dataset/                     ← JSONL question banks (7 topics)
 │   ├── databases_questions.jsonl
 │   ├── data_structures_questions.jsonl
@@ -258,7 +261,7 @@ AI_Interview_Agent/
 - **Progress Tracking:** Progress bar + question counter with colored difficulty badges (🟢 Easy, 🟡 Medium, 🔴 Hard).
 - **Dual-Mode Answer Input:**
   - **Type Answer:** `st.text_area` for typed answers.
-  - **Speak Answer:** `st.audio_input` (browser microphone) → temp `.wav` file → `transcribe_file()` → editable text area (updates `st.session_state[f"speech_text_{idx}"]` directly so transcribed text displays immediately). Only re-transcribes when new audio is recorded (`last_audio_bytes` guard).
+  - **Speak Answer:** Custom browser Web Audio API component (`components/auto_recorder/index.html`) → records from the user's browser mic (works both locally and when deployed), detects 5 seconds of continuous silence automatically (no manual stop required), encodes 16 kHz mono `.wav` → temp `.wav` file → `transcribe_file()` → editable text area (updates `st.session_state[f"speech_text_{idx}"]` directly so transcribed text displays immediately). Only re-transcribes when a new recording ID arrives (`last_audio_bytes` guard).
   - Checks `WHISPER_AVAILABLE` (not `is_speech_available()`) to gate speech mode correctly in Streamlit.
 - **Submit & Skip Buttons:** Submit validates non-empty answer, calls `evaluate_answer()` with spinner, appends to session history. Skip appends a `[SKIPPED]` record with `score: 0`.
 - **Instant Evaluation Feedback:** `st.metric` for score, conditional `st.success`/`st.info` for feedback, `st.warning` for missing concepts, `st.expander` for reference answer, Next/Finish button.

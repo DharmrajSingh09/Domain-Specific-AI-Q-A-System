@@ -8,6 +8,7 @@ Usage:
     streamlit run app.py
 """
 
+import base64
 import json
 import os
 import sys
@@ -16,6 +17,7 @@ from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 try:
     import pyttsx3
@@ -46,6 +48,11 @@ from scripts.evaluator import evaluate_answer
 PROJECT_ROOT = Path(__file__).resolve().parent
 SESSIONS_DIR = PROJECT_ROOT / "sessions"
 SESSIONS_DIR.mkdir(exist_ok=True)
+
+_auto_recorder = components.declare_component(
+    "auto_recorder",
+    path=str(PROJECT_ROOT / "components" / "auto_recorder"),
+)
 
 
 # ── Text-to-Speech Helper ────────────────────────────────────────────────────
@@ -291,17 +298,22 @@ if st.session_state.interview_active and not st.session_state.interview_complete
                     "Please switch to **Type Answer** mode."
                 )
             else:
-                audio_value = st.audio_input(
-                    "Record your answer",
-                    key=f"audio_input_{idx}",
+                rec_result = _auto_recorder(
+                    silence_duration=5.0,
+                    silence_threshold=0.015,
+                    min_duration=3.0,
+                    max_duration=120.0,
+                    question_index=idx,
+                    key=f"auto_recorder_{idx}",
                 )
 
-                if audio_value is not None:
-                    audio_bytes = audio_value.getvalue()
-                    if audio_bytes != st.session_state.last_audio_bytes:
+                if isinstance(rec_result, dict) and rec_result.get("wav_base64"):
+                    rec_id = rec_result.get("id")
+                    if rec_id != st.session_state.last_audio_bytes:
                         tmp_path = None
                         try:
                             with st.spinner("Transcribing your answer..."):
+                                audio_bytes = base64.b64decode(rec_result["wav_base64"])
                                 tmp_file = tempfile.NamedTemporaryFile(
                                     suffix=".wav", delete=False
                                 )
@@ -311,7 +323,7 @@ if st.session_state.interview_active and not st.session_state.interview_complete
                                 transcription = transcribe_file(tmp_path)
                                 st.session_state.transcribed_text = transcription
                                 st.session_state[f"speech_text_{idx}"] = transcription
-                                st.session_state.last_audio_bytes = audio_bytes
+                                st.session_state.last_audio_bytes = rec_id
                         except Exception as e:
                             st.error(f"Transcription failed: {e}")
                         finally:
