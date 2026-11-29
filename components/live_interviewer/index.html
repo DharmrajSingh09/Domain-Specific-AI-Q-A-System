@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 2px 0;
+      background: transparent;
+      color: #1f1a38;
+    }
+    .room-card {
+      border: 1px solid #ddd3fe;
+      border-radius: 18px;
+      padding: 18px 20px;
+      background: linear-gradient(160deg, #ffffff 0%, #f7f4ff 55%, #f0ebff 100%);
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.08);
+    }
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #eae4fe;
+      flex-wrap: wrap;
+    }
+    .interviewer-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-ring {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ede9fe;
+      flex-shrink: 0;
+      transition: box-shadow 0.25s ease, transform 0.2s ease, background 0.25s ease;
+    }
+    .avatar-core {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    }
+    .avatar-ring.speaking {
+      background: #ede9fe;
+      box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.18);
+      animation: pulseSpeak 1.25s ease-in-out infinite;
+    }
+    .avatar-ring.speaking .avatar-core {
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    }
+    .avatar-ring.listening {
+      background: #dcfce7;
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.2);
+      animation: pulseListen 1.05s ease-in-out infinite;
+    }
+    .avatar-ring.listening .avatar-core {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+    .avatar-ring.thinking {
+      background: #fef3c7;
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.2);
+      animation: pulseThink 1.4s ease-in-out infinite;
+    }
+    .avatar-ring.thinking .avatar-core {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+    .avatar-ring.paused .avatar-core,
+    .avatar-ring.idle .avatar-core {
+      background: linear-gradient(135deg, #8b83a8, #6b6388);
+    }
+    .avatar-ring.error {
+      background: #fee2e2;
+      box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.18);
+    }
+    .avatar-ring.error .avatar-core {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 11px rgba(124, 58, 237, 0.08); }
+    }
+    @keyframes pulseListen {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 11px rgba(16, 185, 129, 0.08); }
+    }
+    @keyframes pulseThink {
+      0%, 100% { opacity: 0.88; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    .status-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .state-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+    .state-badge.listening { background: #d1fae5; color: #065f46; }
+    .state-badge.thinking { background: #fef3c7; color: #92400e; }
+    .state-badge.error { background: #fee2e2; color: #991b1b; }
+    .state-badge.paused { background: #e2e8f0; color: #334155; }
+    .persona-name {
+      font-size: 12px;
+      color: #6b5e99;
+      font-weight: 600;
+    }
+    .state-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1f1a38;
+    }
+    .state-sub {
+      font-size: 12.5px;
+      color: #5d5480;
+    }
+    .action-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill-btn {
+      border: 1px solid #d4c8fc;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #ffffff;
+      color: #4c1d95;
+      cursor: pointer;
+      display: none;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { background: #f3efff; border-color: #8b5cf6; }
+    .pill-btn.visible { display: inline-flex; align-items: center; gap: 5px; }
+    .pill-btn.primary {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #7c3aed;
+    }
+    .pill-btn.primary:hover { background: #6d28d9; }
+
+    /* Equalizer bars */
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      opacity: 0.25;
+      transition: opacity 0.2s ease;
+    }
+    .wave-bars.active { opacity: 1; }
+    .wave-bars span {
+      width: 3px;
+      height: 5px;
+      border-radius: 3px;
+      background: #7c3aed;
+    }
+    .wave-bars.listening span { background: #10b981; }
+    .wave-bars.active span { animation: waveBounce 0.9s ease-in-out infinite; }
+    .wave-bars.active span:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bars.active span:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bars.active span:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes waveBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    .meter-wrap {
+      margin-top: 14px;
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: #ebe4fe;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8b5cf6, #10b981, #f59e0b);
+      transition: width 0.07s linear;
+    }
+
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    .bubble {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      background: #ffffff;
+      border: 1px solid #e6defe;
+    }
+    .interviewer-bubble {
+      background: #f5f1ff;
+      border-left: 4px solid #7c3aed;
+    }
+    .transcript-bubble {
+      background: #ffffff;
+      border-left: 4px solid #10b981;
+    }
+    .bubble-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b5e99;
+      margin-bottom: 4px;
+    }
+    .room-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #dfd6fe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #645a8a;
+    }
+    .cmd-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cmd-chip {
+      background: #ede9fe;
+      color: #5b21b6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .voice-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .voice-select {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid #d4c8fc;
+      background: #ffffff;
+      color: #1f1a38;
+      max-width: 220px;
+    }
+    .voice-note {
+      font-size: 11px;
+      color: #7c3aed;
+    }
+  </style>
+</head>
+<body>
+  <div class="room-card" id="roomCard">
+    <div class="stage-header">
+      <div class="interviewer-id">
+        <div id="avatarRing" class="avatar-ring idle">
+          <div id="avatarCore" class="avatar-core">🎙️</div>
+        </div>
+        <div class="status-meta">
+          <div class="badge-row">
+            <span id="stateBadge" class="state-badge">READY</span>
+            <div id="waveBars" class="wave-bars">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="persona-name">AI Technical Interviewer</span>
+          </div>
+          <div id="stateTitle" class="state-title">Entering live interview room...</div>
+          <div id="stateSub" class="state-sub">Preparing voice &amp; microphone</div>
+        </div>
+      </div>
+
+      <div class="action-pills">
+        <button id="resumeAudioBtn" class="pill-btn primary">🔊 Enable Voice</button>
+        <button id="interruptBtn" class="pill-btn">🗣️ Speak Now</button>
+        <button id="finishEarlyBtn" class="pill-btn">⏹️ Done Speaking</button>
+      </div>
+    </div>
+
+    <div class="meter-wrap">
+      <div id="meterFill" class="meter-fill"></div>
+    </div>
+
+    <div class="dialogue-grid">
+      <div class="bubble interviewer-bubble">
+        <div class="bubble-label">Interviewer</div>
+        <div id="interviewerText">...</div>
+      </div>
+
+      <div class="bubble transcript-bubble">
+        <div class="bubble-label">Your Live Transcript</div>
+        <div id="transcriptText">Waiting for your response...</div>
+      </div>
+    </div>
+
+    <div class="room-footer">
+      <div class="cmd-chips">
+        <span>Say:</span>
+        <span class="cmd-chip">"repeat the question"</span>
+        <span class="cmd-chip">"give me a hint"</span>
+        <span class="cmd-chip">"skip"</span>
+      </div>
+      <div class="voice-picker-wrap">
+        <label for="voiceSelect">Voice:</label>
+        <select id="voiceSelect" class="voice-select" title="Browser TTS voice"></select>
+        <span id="voiceNote" class="voice-note"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const roomCard = document.getElementById("roomCard");
+    const avatarRing = document.getElementById("avatarRing");
+    const avatarCore = document.getElementById("avatarCore");
+    const stateBadge = document.getElementById("stateBadge");
+    const waveBars = document.getElementById("waveBars");
+    const stateTitle = document.getElementById("stateTitle");
+    const stateSub = document.getElementById("stateSub");
+    const meterFill = document.getElementById("meterFill");
+    const interviewerText = document.getElementById("interviewerText");
+    const transcriptText = document.getElementById("transcriptText");
+    const resumeAudioBtn = document.getElementById("resumeAudioBtn");
+    const interruptBtn = document.getElementById("interruptBtn");
+    const finishEarlyBtn = document.getElementById("finishEarlyBtn");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const voiceNote = document.getElementById("voiceNote");
+
+    let cfg = {
+      session_id: "",
+      phase: "GREETING",
+      utterance_id: "",
+      utterance_text: "",
+      utterance_audio_b64: null,
+      utterance_audio_mime: null,
+      expect_listen_after: false,
+      barge_in_enabled: true,
+      speech_rate: 1.0,
+      speech_lang: "en-IN",
+      post_speech_silence: 2.5,
+      initial_silence_timeout: 15.0,
+      max_answer_seconds: 120.0,
+      speech_rms_threshold: 0.015,
+      barge_in_rms_threshold: 0.045,
+      barge_in_hold_ms: 280,
+      speech_grace_ms: 450,
+      question_index: 0,
+      filler_pool: ["Hmm, okay.", "Got it.", "Alright, let me think about that."],
+      server_transcript: "",
+      mic_enabled: true,
+      thinking_detail: "",
+    };
+
+    let lastSessionId = "";
+    let lastHandledUtteranceId = "";
+    let lastSpeechLang = "en-IN";
+    let localMode = "IDLE";
+    let expectListenAfterSpeech = false;
+    let currentUtteranceMeta = { id: "", phase: "" };
+    let lastSentHeight = 0;
+
+    // Voice selection
+    let userChosenVoiceName = "";
+
+    // Audio / Mic pipeline
+    let audioCtx = null;
+    let mediaStream = null;
+    let sourceNode = null;
+    let captureNode = null;
+    let inputSampleRate = 48000;
+    let micReady = false;
+    let micInitializing = false;
+    let micErrorReported = false;
+    let pcmAccum = [];
+    let pcmAccumLen = 0;
+    const PROCESS_FRAME_SIZE = 2048;
+
+    // Recording & VAD state
+    let preBufferChunks = [];
+    let preBufferSamples = 0;
+    let recordedChunks = [];
+    let hasSpoken = false;
+    let consecutiveSpeechFrames = 0;
+    let initialSilenceSec = 0;
+    let postSpeechSilenceSec = 0;
+    let speechRecordSec = 0;
+    let bargeInHoldMs = 0;
+    let speakStartedAtMs = 0;
+    let ttsToken = 0;
+
+    // Playback timers
+    let activeAudioEl = null;
+    let speechKeepAliveTimer = null;
+    let speechWatchdogTimer = null;
+    let lastFillerIdx = -1;
+    let pendingUtteranceRetry = null;
+
+    // Optional browser live caption preview
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let speechRec = null;
+    let speechRecBlocked = false;
+
+    function postToStreamlit(type, payload = {}) {
+      try {
+        window.parent.postMessage({ isStreamlitMessage: true, type, ...payload }, "*");
+      } catch (_) {}
+    }
+
+    function sendEvent(eventObj) {
+      postToStreamlit("streamlit:setComponentValue", {
+        dataType: "json",
+        value: eventObj,
+      });
+    }
+
+    function updateHeight(force = false) {
+      const cardHeight = roomCard ? Math.ceil(roomCard.getBoundingClientRect().height) : 0;
+      const h = Math.max(cardHeight + 16, 380);
+      if (force || Math.abs(h - lastSentHeight) >= 2) {
+        lastSentHeight = h;
+        postToStreamlit("streamlit:setFrameHeight", { height: h });
+      }
+    }
+
+    // Immediately signal readiness to Streamlit
+    postToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+    updateHeight(true);
+
+    function setOrbUI(mode, badge, title, sub) {
+      avatarRing.className = `avatar-ring ${mode}`;
+      const icons = {
+        idle: "🎙️",
+        paused: "⏸️",
+        speaking: "🗣️",
+        listening: "🎤",
+        thinking: "⏳",
+        error: "⚠️",
+      };
+      avatarCore.textContent = icons[mode] || "🎙️";
+
+      stateBadge.textContent = badge;
+      stateBadge.className = `state-badge ${mode}`;
+
+      waveBars.className = "wave-bars";
+      if (mode === "speaking") waveBars.classList.add("active");
+      else if (mode === "listening") waveBars.classList.add("active", "listening");
+
+      stateTitle.textContent = title;
+      stateSub.textContent = sub;
+      interruptBtn.classList.toggle("visible", mode === "speaking" && expectListenAfterSpeech);
+      finishEarlyBtn.classList.toggle("visible", mode === "listening" && hasSpoken);
+      updateHeight();
+    }
+
+    // ── Indian / Accent-Aware Voice Picker ────────────────────────────────────
+    function rankVoice(v, targetLang) {
+      const name = (v.name || "").toLowerCase();
+      const lang = (v.lang || "").toLowerCase().replace("_", "-");
+      const target = (targetLang || "en-in").toLowerCase();
+      let score = 0;
+
+      if (lang === target) score += 60;
+      else if (lang.startsWith("en-in")) score += 50;
+      else if (lang.startsWith("en-gb")) score += target === "en-in" ? 18 : 10;
+      else if (lang.startsWith("en")) score += 5;
+
+      if (target === "en-in") {
+        const indianNames = [
+          "neerja",
+          "prabhat",
+          "google english (india)",
+          "heera",
+          "ravi",
+          "veena",
+          "rishi",
+          "kanya",
+          "india",
+        ];
+        indianNames.forEach((kw, idx) => {
+          if (name.includes(kw)) score += 40 - idx * 2;
+        });
+      } else if (target === "en-gb") {
+        ["libby", "ryan", "sonia", "hazel", "daniel", "google uk"].forEach((kw, idx) => {
+          if (name.includes(kw)) score += 30 - idx * 2;
+        });
+      } else {
+        ["aria", "jenny", "guy", "google us", "samantha", "zira", "david"].forEach((kw, idx) => {
+          if (name.includes(kw)) score += 30 - idx * 2;
+        });
+      }
+
+      if (name.includes("natural") || name.includes("online")) score += 15;
+      if (name.includes("espeak")) score -= 40;
+      return score;
+    }
+
+    function refreshVoiceDropdown() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const enVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      const pool = enVoices.length ? enVoices : voices;
+      if (!pool.length) return;
+
+      const targetLang = cfg.speech_lang || "en-IN";
+      const sorted = [...pool].sort((a, b) => rankVoice(b, targetLang) - rankVoice(a, targetLang));
+
+      const prevSelected = userChosenVoiceName || voiceSelect.value;
+      voiceSelect.innerHTML = "";
+      sorted.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      if (prevSelected && sorted.some((v) => v.name === prevSelected)) {
+        voiceSelect.value = prevSelected;
+      } else {
+        voiceSelect.value = sorted[0].name;
+      }
+
+      const active = sorted.find((v) => v.name === voiceSelect.value) || sorted[0];
+      const hasIndianVoice = sorted.some(
+        (v) => (v.lang || "").toLowerCase().includes("in") || (v.name || "").toLowerCase().includes("india")
+      );
+      if (targetLang.toLowerCase() === "en-in" && !hasIndianVoice) {
+        voiceNote.textContent = "(Browser lacks en-IN voice; Edge provides Neerja/Prabhat)";
+      } else if (active) {
+        voiceNote.textContent = "";
+      }
+      updateHeight();
+    }
+
+    function pickBestVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      if (userChosenVoiceName) {
+        const match = voices.find((v) => v.name === userChosenVoiceName);
+        if (match) return match;
+      }
+      const selectedName = voiceSelect.value;
+      if (selectedName) {
+        const match = voices.find((v) => v.name === selectedName);
+        if (match) return match;
+      }
+      const targetLang = cfg.speech_lang || "en-IN";
+      const enVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      const pool = enVoices.length ? enVoices : voices;
+      return [...pool].sort((a, b) => rankVoice(b, targetLang) - rankVoice(a, targetLang))[0] || null;
+    }
+
+    voiceSelect.addEventListener("change", () => {
+      userChosenVoiceName = voiceSelect.value;
+    });
+
+    if ("speechSynthesis" in window) {
+      refreshVoiceDropdown();
+      window.speechSynthesis.onvoiceschanged = () => refreshVoiceDropdown();
+    }
+
+    function stopLiveCaptions() {
+      if (speechRec) {
+        try { speechRec.onend = null; speechRec.onerror = null; speechRec.stop(); } catch (_) {}
+        speechRec = null;
+      }
+    }
+
+    function startLiveCaptions() {
+      if (!SpeechRec || speechRecBlocked || localMode !== "LISTENING") return;
+      stopLiveCaptions();
+      try {
+        speechRec = new SpeechRec();
+        speechRec.lang = cfg.speech_lang || "en-IN";
+        speechRec.continuous = true;
+        speechRec.interimResults = true;
+        speechRec.onresult = (ev) => {
+          if (localMode !== "LISTENING") return;
+          let finals = "";
+          let interims = "";
+          for (let i = 0; i < ev.results.length; i++) {
+            const r = ev.results[i];
+            if (r.isFinal) finals += r[0].transcript + " ";
+            else interims += r[0].transcript;
+          }
+          const combined = (finals + interims).trim();
+          if (combined) {
+            transcriptText.textContent = combined;
+            updateHeight();
+          }
+        };
+        speechRec.onerror = (ev) => {
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed" || ev.error === "network") {
+            speechRecBlocked = true;
+          }
+        };
+        speechRec.onend = () => {
+          if (localMode === "LISTENING" && !speechRecBlocked) {
+            try { speechRec.start(); } catch (_) {}
+          }
+        };
+        speechRec.start();
+      } catch (_) {
+        speechRec = null;
+      }
+    }
+
+    function stopTtsAudio() {
+      ttsToken += 1;
+      if (speechKeepAliveTimer) {
+        clearInterval(speechKeepAliveTimer);
+        speechKeepAliveTimer = null;
+      }
+      if (speechWatchdogTimer) {
+        clearTimeout(speechWatchdogTimer);
+        speechWatchdogTimer = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      if (activeAudioEl) {
+        try {
+          activeAudioEl.onended = null;
+          activeAudioEl.onerror = null;
+          activeAudioEl.pause();
+          activeAudioEl.src = "";
+        } catch (_) {}
+        activeAudioEl = null;
+      }
+    }
+
+    function speakTextOrAudio(text, audioB64, mimeType, rate, onComplete) {
+      stopTtsAudio();
+      const myToken = ttsToken;
+      speakStartedAtMs = Date.now();
+      resumeAudioBtn.classList.remove("visible");
+
+      const finish = () => {
+        if (myToken !== ttsToken) return;
+        if (speechKeepAliveTimer) {
+          clearInterval(speechKeepAliveTimer);
+          speechKeepAliveTimer = null;
+        }
+        if (speechWatchdogTimer) {
+          clearTimeout(speechWatchdogTimer);
+          speechWatchdogTimer = null;
+        }
+        if (typeof onComplete === "function") onComplete();
+      };
+
+      if (audioB64 && mimeType) {
+        try {
+          const audio = new Audio(`data:${mimeType};base64,${audioB64}`);
+          activeAudioEl = audio;
+          audio.onended = finish;
+          audio.onerror = () => speakViaWebSpeech(text, rate, myToken, finish);
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => speakViaWebSpeech(text, rate, myToken, finish));
+          }
+          return;
+        } catch (_) {}
+      }
+
+      speakViaWebSpeech(text, rate, myToken, finish);
+    }
+
+    function speakViaWebSpeech(text, rate, myToken, finish) {
+      if (!("speechSynthesis" in window) || !text) {
+        setTimeout(finish, 150);
+        return;
+      }
+      let started = false;
+      const utt = new SpeechSynthesisUtterance(text);
+      const voice = pickBestVoice();
+      if (voice) {
+        utt.voice = voice;
+        utt.lang = voice.lang || cfg.speech_lang || "en-IN";
+      } else {
+        utt.lang = cfg.speech_lang || "en-IN";
+      }
+      utt.rate = Math.max(0.6, Math.min(1.6, Number(rate) || 1.0));
+      utt.pitch = 1.0;
+
+      utt.onstart = () => {
+        if (myToken !== ttsToken) return;
+        started = true;
+        speakStartedAtMs = Date.now();
+        resumeAudioBtn.classList.remove("visible");
+        if (speechWatchdogTimer) {
+          clearTimeout(speechWatchdogTimer);
+          speechWatchdogTimer = null;
+        }
+      };
+
+      utt.onend = () => finish();
+
+      utt.onerror = (ev) => {
+        if (myToken !== ttsToken) return;
+        if (ev && ev.error === "not-allowed") {
+          pendingUtteranceRetry = { text, rate, finish };
+          resumeAudioBtn.classList.add("visible");
+          setOrbUI("speaking", "ENABLE VOICE", "Browser paused autoplay", "Click 'Enable Voice' to let the interviewer speak");
+          return;
+        }
+        finish();
+      };
+
+      speechKeepAliveTimer = setInterval(() => {
+        if (myToken !== ttsToken) {
+          clearInterval(speechKeepAliveTimer);
+          speechKeepAliveTimer = null;
+          return;
+        }
+        if (window.speechSynthesis.speaking) {
+          try {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+          } catch (_) {}
+        }
+      }, 10000);
+
+      speechWatchdogTimer = setTimeout(() => {
+        if (myToken !== ttsToken || started) return;
+        if (!window.speechSynthesis.speaking) {
+          pendingUtteranceRetry = { text, rate, finish };
+          resumeAudioBtn.classList.add("visible");
+          setOrbUI("speaking", "AUDIO PAUSED", "Click 'Enable Voice' to play audio", "Browser requires a direct click inside the room");
+        }
+      }, 1800);
+
+      try {
+        window.speechSynthesis.speak(utt);
+      } catch (_) {
+        finish();
+      }
+    }
+
+    resumeAudioBtn.addEventListener("click", () => {
+      resumeAudioBtn.classList.remove("visible");
+      ensureMicReady();
+      if (pendingUtteranceRetry) {
+        const retry = pendingUtteranceRetry;
+        pendingUtteranceRetry = null;
+        speakTextOrAudio(retry.text, null, null, retry.rate, retry.finish);
+      }
+    });
+
+    // ── Mic Pipeline (AudioWorklet + ScriptProcessor fallback) ────────────────
+    async function ensureMicReady() {
+      if (!cfg.mic_enabled || micReady || micInitializing || micErrorReported) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        micErrorReported = true;
+        setOrbUI("error", "MIC UNAVAILABLE", "Microphone API unavailable", "Switching to Type Answer fallback");
+        sendEvent({
+          event: "mic_error",
+          event_id: `mic_${Date.now()}`,
+          error: "Browser microphone API (navigator.mediaDevices.getUserMedia) is unavailable over this origin.",
+        });
+        return;
+      }
+
+      micInitializing = true;
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") {
+          await audioCtx.resume();
+        }
+        inputSampleRate = audioCtx.sampleRate;
+        sourceNode = audioCtx.createMediaStreamSource(mediaStream);
+
+        const onPcmChunk = (float32Chunk) => {
+          pcmAccum.push(float32Chunk);
+          pcmAccumLen += float32Chunk.length;
+          if (pcmAccumLen >= PROCESS_FRAME_SIZE) {
+            const merged = new Float32Array(pcmAccumLen);
+            let off = 0;
+            for (const c of pcmAccum) {
+              merged.set(c, off);
+              off += c.length;
+            }
+            pcmAccum = [];
+            pcmAccumLen = 0;
+            handleMicFrame(merged);
+          }
+        };
+
+        if (audioCtx.audioWorklet && window.Blob && window.URL) {
+          try {
+            const workletSrc = `
+              class LiveRecorderProcessor extends AudioWorkletProcessor {
+                process(inputs) {
+                  const input = inputs[0];
+                  if (input && input[0] && input[0].length > 0) {
+                    this.port.postMessage(input[0].slice());
+                  }
+                  return true;
+                }
+              }
+              registerProcessor("live-recorder-processor", LiveRecorderProcessor);
+            `;
+            const blobUrl = URL.createObjectURL(new Blob([workletSrc], { type: "application/javascript" }));
+            await audioCtx.audioWorklet.addModule(blobUrl);
+            URL.revokeObjectURL(blobUrl);
+            const workletNode = new AudioWorkletNode(audioCtx, "live-recorder-processor");
+            workletNode.port.onmessage = (e) => onPcmChunk(e.data);
+            sourceNode.connect(workletNode);
+            const silentGain = audioCtx.createGain();
+            silentGain.gain.value = 0;
+            workletNode.connect(silentGain);
+            silentGain.connect(audioCtx.destination);
+            captureNode = workletNode;
+          } catch (_) {
+            setupScriptProcessor(onPcmChunk);
+          }
+        } else {
+          setupScriptProcessor(onPcmChunk);
+        }
+
+        micReady = true;
+      } catch (err) {
+        micErrorReported = true;
+        setOrbUI("error", "MIC DENIED", "Microphone permission denied or missing", "Switching to Type Answer fallback");
+        sendEvent({
+          event: "mic_error",
+          event_id: `mic_${Date.now()}`,
+          error: `${err.name || "MicError"}: ${err.message || err}`,
+        });
+      } finally {
+        micInitializing = false;
+      }
+    }
+
+    function setupScriptProcessor(onPcmChunk) {
+      const proc = audioCtx.createScriptProcessor(4096, 1, 1);
+      proc.onaudioprocess = (e) => onPcmChunk(new Float32Array(e.inputBuffer.getChannelData(0)));
+      sourceNode.connect(proc);
+      const silentGain = audioCtx.createGain();
+      silentGain.gain.value = 0;
+      proc.connect(silentGain);
+      silentGain.connect(audioCtx.destination);
+      captureNode = proc;
+    }
+
+    function teardownMic() {
+      stopLiveCaptions();
+      if (captureNode) {
+        try { captureNode.disconnect(); } catch (_) {}
+        captureNode = null;
+      }
+      if (sourceNode) {
+        try { sourceNode.disconnect(); } catch (_) {}
+        sourceNode = null;
+      }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((t) => t.stop());
+        mediaStream = null;
+      }
+      if (audioCtx) {
+        try { audioCtx.close(); } catch (_) {}
+        audioCtx = null;
+      }
+      micReady = false;
+    }
+
+    function pushPreBuffer(chunk) {
+      preBufferChunks.push(chunk);
+      preBufferSamples += chunk.length;
+      const maxPreSamples = Math.round(inputSampleRate * 0.5);
+      while (preBufferSamples > maxPreSamples && preBufferChunks.length > 1) {
+        const dropped = preBufferChunks.shift();
+        preBufferSamples -= dropped.length;
+      }
+    }
+
+    function beginListening(triggeredByBargeIn = false) {
+      if (localMode === "PAUSED" || localMode === "ENDED") return;
+      localMode = "LISTENING";
+      if (!triggeredByBargeIn) {
+        recordedChunks = [];
+        hasSpoken = false;
+        consecutiveSpeechFrames = 0;
+        initialSilenceSec = 0;
+        postSpeechSilenceSec = 0;
+        speechRecordSec = 0;
+        transcriptText.textContent = "Listening... go ahead when ready.";
+      } else {
+        recordedChunks = [...preBufferChunks];
+        preBufferChunks = [];
+        preBufferSamples = 0;
+        hasSpoken = true;
+        consecutiveSpeechFrames = 2;
+        initialSilenceSec = 0;
+        postSpeechSilenceSec = 0;
+        speechRecordSec = recordedChunks.reduce((a, c) => a + c.length, 0) / inputSampleRate;
+        transcriptText.textContent = "Listening (interrupted interviewer)...";
+      }
+
+      setOrbUI(
+        "listening",
+        "LISTENING",
+        hasSpoken ? "Listening to your answer..." : "Your turn — speak naturally",
+        `Auto-submits after ${cfg.post_speech_silence.toFixed(1)}s pause`
+      );
+      startLiveCaptions();
+    }
+
+    interruptBtn.addEventListener("click", () => {
+      if (localMode === "SPEAKING" && expectListenAfterSpeech) {
+        stopTtsAudio();
+        beginListening(true);
+      }
+    });
+
+    finishEarlyBtn.addEventListener("click", () => {
+      if (localMode === "LISTENING" && hasSpoken) {
+        finalizeUserAnswer("completed manually");
+      }
+    });
+
+    function handleMicFrame(chunk) {
+      let sumSq = 0;
+      for (let i = 0; i < chunk.length; i++) sumSq += chunk[i] * chunk[i];
+      const rms = Math.sqrt(sumSq / chunk.length);
+      const chunkSec = chunk.length / inputSampleRate;
+      const chunkMs = chunkSec * 1000;
+
+      if (localMode === "LISTENING" || localMode === "SPEAKING") {
+        const pct = Math.min(100, Math.round(rms * 550));
+        meterFill.style.width = `${pct}%`;
+      } else {
+        meterFill.style.width = "0%";
+      }
+
+      if (localMode === "SPEAKING") {
+        pushPreBuffer(chunk);
+        const sinceSpeakMs = Date.now() - speakStartedAtMs;
+        if (cfg.barge_in_enabled && expectListenAfterSpeech && sinceSpeakMs >= cfg.speech_grace_ms) {
+          if (rms >= cfg.barge_in_rms_threshold) {
+            bargeInHoldMs += chunkMs;
+            if (bargeInHoldMs >= cfg.barge_in_hold_ms) {
+              bargeInHoldMs = 0;
+              stopTtsAudio();
+              beginListening(true);
+            }
+          } else {
+            bargeInHoldMs = 0;
+          }
+        }
+        return;
+      }
+
+      if (localMode !== "LISTENING") return;
+
+      if (!hasSpoken) {
+        pushPreBuffer(chunk);
+        if (rms >= cfg.speech_rms_threshold) {
+          consecutiveSpeechFrames += 1;
+          if (consecutiveSpeechFrames >= 2) {
+            hasSpoken = true;
+            recordedChunks = [...preBufferChunks];
+            preBufferChunks = [];
+            preBufferSamples = 0;
+            speechRecordSec = recordedChunks.reduce((a, c) => a + c.length, 0) / inputSampleRate;
+            postSpeechSilenceSec = 0;
+            setOrbUI("listening", "LISTENING", "Listening to your answer...", `Stops after ${cfg.post_speech_silence.toFixed(1)}s silence when done`);
+          }
+        } else {
+          consecutiveSpeechFrames = 0;
+          initialSilenceSec += chunkSec;
+          const remainingInit = Math.max(0, cfg.initial_silence_timeout - initialSilenceSec);
+          if (initialSilenceSec >= cfg.initial_silence_timeout) {
+            localMode = "IDLE";
+            stopLiveCaptions();
+            meterFill.style.width = "0%";
+            setOrbUI("speaking", "CHECKING IN", "Waiting for response...", "Checking if you'd like a repeat, hint, or skip");
+            sendEvent({
+              event: "silence_timeout",
+              event_id: `timeout_${cfg.question_index}_${Date.now()}`,
+              question_index: cfg.question_index,
+            });
+            return;
+          }
+          if (initialSilenceSec >= 5.0) {
+            stateSub.textContent = `Listening... check-in in ${remainingInit.toFixed(0)}s if silent`;
+          }
+        }
+        return;
+      }
+
+      recordedChunks.push(chunk);
+      speechRecordSec += chunkSec;
+
+      if (rms >= cfg.speech_rms_threshold) {
+        postSpeechSilenceSec = 0;
+        stateSub.textContent = `Recording ${speechRecordSec.toFixed(1)}s...`;
+      } else {
+        postSpeechSilenceSec += chunkSec;
+        if (postSpeechSilenceSec >= 0.7) {
+          const left = Math.max(0, cfg.post_speech_silence - postSpeechSilenceSec).toFixed(1);
+          stateSub.textContent = `Pause detected — finishing in ${left}s...`;
+        }
+      }
+
+      if (postSpeechSilenceSec >= cfg.post_speech_silence || speechRecordSec >= cfg.max_answer_seconds) {
+        finalizeUserAnswer(speechRecordSec >= cfg.max_answer_seconds ? "max duration" : "silence detected");
+      }
+    }
+
+    function playInstantFiller() {
+      const pool = Array.isArray(cfg.filler_pool) && cfg.filler_pool.length
+        ? cfg.filler_pool
+        : ["Hmm, okay.", "Got it."];
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && idx === lastFillerIdx) {
+        idx = (idx + 1) % pool.length;
+      }
+      lastFillerIdx = idx;
+      const filler = pool[idx];
+      interviewerText.textContent = filler;
+      updateHeight();
+      if ("speechSynthesis" in window && !pendingUtteranceRetry) {
+        try {
+          window.speechSynthesis.cancel();
+          const utt = new SpeechSynthesisUtterance(filler);
+          const v = pickBestVoice();
+          if (v) {
+            utt.voice = v;
+            utt.lang = v.lang || cfg.speech_lang || "en-IN";
+          } else {
+            utt.lang = cfg.speech_lang || "en-IN";
+          }
+          utt.rate = Math.max(0.8, Math.min(1.5, Number(cfg.speech_rate) || 1.0));
+          window.speechSynthesis.speak(utt);
+        } catch (_) {}
+      }
+    }
+
+    function finalizeUserAnswer(reason) {
+      if (localMode !== "LISTENING") return;
+      localMode = "THINKING";
+      stopLiveCaptions();
+      meterFill.style.width = "0%";
+
+      const interimText = (transcriptText.textContent || "").trim();
+      setOrbUI("thinking", "THINKING", "Processing your response...", "Transcribing speech and evaluating with RAG + Ollama");
+      playInstantFiller();
+
+      const merged = mergeBuffers(recordedChunks);
+      recordedChunks = [];
+      const downsampled = downsampleTo16k(merged, inputSampleRate);
+      const durationSec = Number((downsampled.length / 16000).toFixed(1));
+      const wavBuffer = encodeWav16Bit(downsampled, 16000);
+      const wavB64 = arrayBufferToBase64(wavBuffer);
+
+      sendEvent({
+        event: "answer_audio",
+        event_id: `ans_${cfg.question_index}_${Date.now()}`,
+        question_index: cfg.question_index,
+        wav_base64: wavB64,
+        duration: durationSec,
+        reason,
+        interim_transcript: interimText,
+      });
+    }
+
+    function mergeBuffers(chunks) {
+      let totalLength = 0;
+      for (const c of chunks) totalLength += c.length;
+      const result = new Float32Array(totalLength);
+      let offset = 0;
+      for (const c of chunks) {
+        result.set(c, offset);
+        offset += c.length;
+      }
+      return result;
+    }
+
+    function downsampleTo16k(buffer, sampleRate) {
+      const targetRate = 16000;
+      if (sampleRate === targetRate) return buffer;
+      const ratio = sampleRate / targetRate;
+      const newLength = Math.round(buffer.length / ratio);
+      const result = new Float32Array(newLength);
+      let offsetResult = 0;
+      let offsetBuffer = 0;
+      while (offsetResult < result.length) {
+        const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+        let accum = 0;
+        let count = 0;
+        for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+          accum += buffer[i];
+          count++;
+        }
+        result[offsetResult] = count > 0 ? accum / count : 0;
+        offsetResult++;
+        offsetBuffer = nextOffsetBuffer;
+      }
+      return result;
+    }
+
+    function encodeWav16Bit(samples, sampleRate) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      }
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, samples.length * 2, true);
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        offset += 2;
+      }
+      return buffer;
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    window.addEventListener("message", (event) => {
+      if (!event.data || event.data.type !== "streamlit:render") return;
+      const args = event.data.args || {};
+      cfg = { ...cfg, ...args };
+      updateHeight(true);
+
+      if (cfg.speech_lang !== lastSpeechLang) {
+        lastSpeechLang = cfg.speech_lang;
+        userChosenVoiceName = "";
+        refreshVoiceDropdown();
+      }
+
+      if (cfg.session_id !== lastSessionId) {
+        lastSessionId = cfg.session_id;
+        lastHandledUtteranceId = "";
+        micErrorReported = false;
+        recordedChunks = [];
+        preBufferChunks = [];
+        preBufferSamples = 0;
+        hasSpoken = false;
+        transcriptText.textContent = "Waiting for your response...";
+      }
+
+      if (cfg.server_transcript && localMode !== "LISTENING") {
+        transcriptText.textContent = cfg.server_transcript;
+      }
+
+      if (cfg.phase === "ENDED") {
+        localMode = "ENDED";
+        stopTtsAudio();
+        teardownMic();
+        setOrbUI("idle", "ENDED", "Interview ended", "Viewing session summary");
+        return;
+      }
+
+      if (cfg.phase === "PAUSED") {
+        if (localMode !== "PAUSED") {
+          localMode = "PAUSED";
+          stopTtsAudio();
+          stopLiveCaptions();
+          meterFill.style.width = "0%";
+          setOrbUI("paused", "PAUSED", "Interview paused", "Click Resume Interview to continue");
+        }
+        return;
+      }
+
+      if (cfg.mic_enabled) {
+        ensureMicReady();
+      }
+
+      if (cfg.phase === "THINKING") {
+        localMode = "THINKING";
+        setOrbUI("thinking", "THINKING", "Evaluating your answer...", cfg.thinking_detail || "Running Whisper STT and RAG + qwen2.5:3b");
+        return;
+      }
+
+      if (cfg.utterance_id && cfg.utterance_id !== lastHandledUtteranceId) {
+        lastHandledUtteranceId = cfg.utterance_id;
+        currentUtteranceMeta = { id: cfg.utterance_id, phase: cfg.phase };
+        expectListenAfterSpeech = Boolean(cfg.expect_listen_after);
+        bargeInHoldMs = 0;
+        localMode = "SPEAKING";
+
+        if (cfg.utterance_text) {
+          interviewerText.textContent = cfg.utterance_text;
+        }
+        if (cfg.phase === "ASKING") {
+          transcriptText.textContent = "Interviewer is speaking...";
+        }
+
+        const badgeMap = {
+          GREETING: "GREETING",
+          ASKING: "SPEAKING",
+          FEEDBACK: "FEEDBACK",
+          CLOSING: "CLOSING",
+        };
+        const subMap = {
+          GREETING: "Welcome to your mock interview",
+          ASKING: expectListenAfterSpeech ? "Mic opens automatically when finished (speak anytime to interrupt)" : "Reading question",
+          FEEDBACK: "Sharing quick conversational feedback",
+          CLOSING: "Wrapping up your interview session",
+        };
+        setOrbUI(
+          "speaking",
+          badgeMap[cfg.phase] || "SPEAKING",
+          "Interviewer is speaking...",
+          subMap[cfg.phase] || ""
+        );
+
+        speakTextOrAudio(
+          cfg.utterance_text,
+          cfg.utterance_audio_b64,
+          cfg.utterance_audio_mime,
+          cfg.speech_rate,
+          () => {
+            if (localMode !== "SPEAKING" || currentUtteranceMeta.id !== cfg.utterance_id) return;
+            if (expectListenAfterSpeech) {
+              if (cfg.mic_enabled && !micErrorReported) {
+                beginListening(false);
+              } else {
+                localMode = "IDLE";
+                setOrbUI("idle", "TEXT FALLBACK", "Ready for your typed answer", "Type your response on the right panel and submit");
+              }
+            } else {
+              localMode = "IDLE";
+              setOrbUI("idle", "READY", "Ready", "Moving to next step...");
+              sendEvent({
+                event: "utterance_done",
+                event_id: `done_${cfg.utterance_id}`,
+                utterance_id: cfg.utterance_id,
+                phase: cfg.phase,
+              });
+            }
+          }
+        );
+      } else {
+        updateHeight();
+      }
+    });
+
+    const cleanupAll = () => {
+      stopTtsAudio();
+      teardownMic();
+    };
+    window.addEventListener("beforeunload", cleanupAll);
+    window.addEventListener("pagehide", cleanupAll);
+
+    // Multiple readiness announcements to eliminate any iframe handshake timeout
+    window.addEventListener("DOMContentLoaded", () => {
+      postToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+      updateHeight(true);
+    });
+    window.addEventListener("load", () => {
+      postToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+      updateHeight(true);
+    });
+
+    postToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+    updateHeight(true);
+    setTimeout(() => {
+      postToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+      updateHeight(true);
+    }, 50);
+    setTimeout(() => {
+      updateHeight(true);
+    }, 250);
+    setTimeout(() => {
+      updateHeight(true);
+    }, 600);
+  </script>
+</body>
+</html>

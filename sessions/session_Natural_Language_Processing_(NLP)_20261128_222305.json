@@ -1,0 +1,53 @@
+{
+  "topic": "Natural Language Processing (NLP)",
+  "difficulty": "Easy",
+  "total_questions": 2,
+  "answered": 2,
+  "skipped": 0,
+  "average_score": 4.5,
+  "session_start": "2026-11-28T22:23:05.770094",
+  "records": [
+    {
+      "question": "What is Named Entity Recognition (NER) and how is it evaluated?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "NER is an information extraction task that locates and classifies named entities in text into predefined categories (such as persons, organizations, locations, dates); it is evaluated using Precision, Recall, and F1-Score at the entity span level.",
+      "expected_concepts": [
+        "information extraction",
+        "entity span classification",
+        "PER, LOC, ORG tags",
+        "span-level F1 evaluation"
+      ],
+      "user_answer": "Named entity recognition, any R is a type of NLP module which is used to classify Named entities like location, geography or time stamps.",
+      "status": "answered",
+      "score": 4.0,
+      "feedback": "The candidate provided a basic understanding of Named Entity Recognition (NER) but did not cover key aspects such as entity categories, span-level evaluation, or specific tags like PER, LOC, ORG. The answer was relevant to NLP and information extraction but lacked depth.",
+      "missing_concepts": [
+        "entity categories",
+        "PER, LOC, ORG tags",
+        "span-level F1 evaluation"
+      ]
+    },
+    {
+      "question": "What are Word Embeddings and how do they differ from One-Hot Encoding?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "One-Hot Encoding represents words as sparse, orthogonal vectors with no semantic relationship and high dimensionality; Word Embeddings (like Word2Vec, GloVe) represent words as dense, low-dimensional continuous vectors where semantically similar words are close in vector space.",
+      "expected_concepts": [
+        "sparse orthogonal vectors in one-hot",
+        "dense continuous vectors in embeddings",
+        "semantic similarity and vector distance",
+        "dimensionality reduction"
+      ],
+      "user_answer": "Okay, so word I've already given my answer.",
+      "status": "answered",
+      "score": 5.0,
+      "feedback": "The candidate provided a basic understanding of Word Embeddings but did not cover One-Hot Encoding in detail or explain how Word Embeddings differ from it. The candidate also missed explaining the concept of Positional Encoding and Semantic Similarity.",
+      "missing_concepts": [
+        "sparse orthogonal vectors in one-hot",
+        "dense continuous vectors in embeddings",
+        "semantic similarity and vector distance"
+      ]
+    }
+  ]
+}

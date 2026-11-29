@@ -35,6 +35,11 @@ An offline-capable, **RAG-powered technical interview agent** built with Python,
    - 100% UI-compatible backend module (no `print()` / `input()` in core logic)
    - Retrieves top-k topic-filtered RAG chunks from ChromaDB
    - Grades answers via local **Ollama** (`qwen2.5:3b`, `temperature=0.1`) with strict **Pydantic** JSON schema enforcement returning `score`, `feedback`, and `missing_concepts`
+5. **Phase 5 — Live Hands-Free Voice Interview Room (`app.py` + `components/live_interviewer/`)**
+   - Full conversational state machine: `GREETING → ASKING → LISTENING → THINKING → FEEDBACK → (next ASKING) ... → CLOSING`
+   - Automatic browser mic opening (`AudioWorklet` with `ScriptProcessorNode` fallback → 16 kHz mono PCM `.wav`), 2.5s post-speech silence auto-submit, 15s initial-silence timeout check-in, and speaker-echo-resistant **barge-in**
+   - Non-blocking background threads for `faster-whisper` STT, voice-command matching (`scripts/voice_commands.py`), RAG/Ollama evaluation, and pre-warming Whisper + ChromaDB + Ollama
+   - Instant conversational fillers + natural template persona (`scripts/persona.py`) and selectable TTS backends (`scripts/tts.py`: Browser Web Speech API default, optional offline Piper TTS, `pyttsx3` fallback)
 
 ---
 
@@ -46,6 +51,10 @@ AI_Interview_Agent/
 ├── Explanation.md                    # Detailed technical walkthrough & core code snippets
 ├── working.md                        # Development log & phase tracker
 ├── requirements.txt                  # Python dependencies
+├── app.py                            # Phase 5: Live hands-free Streamlit UI
+├── components/
+│   ├── live_interviewer/index.html   # Bidirectional live voice room (TTS + AudioWorklet VAD + barge-in)
+│   └── auto_recorder/index.html      # Legacy standalone 5s auto-silence recorder component
 ├── Custom_Dataset/                   # 7 JSON question banks (350 questions)
 ├── Knowledge_Base/                   # 7 domain Markdown reference docs
 ├── scripts/
@@ -55,7 +64,10 @@ AI_Interview_Agent/
 │   ├── question_bank.py              # Phase 3: Load & filter questions
 │   ├── speech_to_text.py             # Phase 3: Mic recording + faster-whisper STT
 │   ├── interview_engine.py           # Phase 3: Interactive CLI interview loop
-│   └── evaluator.py                  # Phase 4: RAG + Ollama answer evaluator
+│   ├── evaluator.py                  # Phase 4: RAG + Ollama answer evaluator
+│   ├── persona.py                    # Phase 5: Deterministic interviewer phrasing & feedback templates
+│   ├── voice_commands.py             # Phase 5: Pre-scoring voice command detection
+│   └── tts.py                        # Phase 5: TTS backend abstraction (Browser / Piper / pyttsx3)
 ├── chroma_db/                        # Persisted ChromaDB vector database (generated)
 └── sessions/                         # Saved interview session JSONs (generated)
 ```
@@ -145,6 +157,70 @@ Grade an answer from a saved session JSON:
 python -c "import json; from scripts.evaluator import evaluate_answer; data = json.load(open('sessions/session_DBMS_20261027_212348.json', encoding='utf-8')); rec = data['records'][0]; print(json.dumps(evaluate_answer(rec, rec['user_answer']), indent=2))"
 ```
 
+### Phase 5: Run the Live Hands-Free Web UI (Recommended)
+From the `AI_Interview_Agent` root directory (with Ollama running and `qwen2.5:3b` pulled):
+
+```powershell
+streamlit run app.py
+```
+
+Open the local URL shown in the terminal (default `http://localhost:8501`), choose your **Topic**, **Difficulty**, and **Number of Questions** in the sidebar, and click **Start / Reset Interview**. Grant browser microphone permission once when prompted; the rest of the interview runs hands-free.
+
+#### Optional: Offline Piper Neural TTS Setup
+By default, the **Browser Web Speech API** runs with zero server overhead. To use **Piper TTS (Offline Neural)**:
+1. Install Piper: `pip install piper-tts`
+2. Download a Piper `.onnx` + `.onnx.json` English voice model (e.g., `en_US-lessac-medium.onnx`) into `models/piper/` (or set the `PIPER_MODEL_PATH` environment variable).
+3. Select **Piper TTS (Offline Neural)** under **Live Voice Settings** in the sidebar. If missing, it falls back gracefully to the Browser Web Speech API.
+
+---
+
+## Voice Commands (Hands-Free)
+
+Spoken phrases are checked deterministically in [`scripts/voice_commands.py`](scripts/voice_commands.py) **before** calling Ollama:
+
+| Command Examples | Action |
+|---|---|
+| `"repeat the question"`, `"say that again"`, `"repeat"`, `"what was the question"` | Re-speaks the current question and re-opens the microphone (no scoring) |
+| `"give me a hint"`, `"hint"`, `"need a hint"`, `"give a clue"` | Speaks the first 1–2 `expected_concepts` as a gentle nudge and re-opens the mic (no scoring penalty) |
+| `"skip"`, `"next question"`, `"move on"`, `"I don't know"`, `"pass"` | Marks the question `skipped` (`score=0`) in `session_history` and advances |
+
+---
+
+## Configurable Timing & VAD Constants
+
+Defined at the top of [`app.py`](app.py):
+
+| Constant | Default | Purpose |
+|---|---:|---|
+| `POST_SPEECH_SILENCE_SECONDS` | `2.5` | Seconds of continuous silence after you stop speaking before auto-submitting |
+| `INITIAL_SILENCE_TIMEOUT_SECONDS` | `15.0` | Seconds of initial silence before check-in prompt (2nd timeout auto-skips) |
+| `MAX_ANSWER_SECONDS` | `120.0` | Maximum duration cap for a single spoken answer |
+| `SPEECH_RMS_THRESHOLD` | `0.015` | Microphone RMS threshold for detecting active speech while listening |
+| `BARGE_IN_RMS_THRESHOLD` | `0.045` | Higher RMS threshold while interviewer speaks (resists speaker echo) |
+| `BARGE_IN_HOLD_MS` | `280` | Sustained speech duration (ms) required to trigger barge-in |
+| `SPEECH_GRACE_MS` | `450` | Initial grace window (ms) after TTS starts before checking barge-in |
+
+Sidebar runtime controls:
+- **Voice Backend (TTS):** `Browser Web Speech API` (default) / `Piper TTS (Offline Neural)` / `pyttsx3 (System SAPI5)`
+- **Speaking Rate:** `0.75` – `1.40` (default `1.0`)
+- **Auto-advance:** ON by default (toggle OFF to reveal manual **Next Question** button)
+- **Speak score:** OFF by default (toggle ON to hear numeric score aloud during feedback)
+- **Type Answer (Fallback):** Toggle for typing answers without a microphone (auto-enabled if mic permission is denied)
+
+---
+
+## Manual Verification Checklist
+
+- [ ] **Normal answer:** Start interview → listen to greeting and Q1 → wait for mic to turn green (`LISTENING`) → speak answer → pause ~2.5s → verify immediate filler plays (< 1.5s), full score/feedback/missing concepts render on screen, short 2–3 sentence feedback is spoken (without numeric score when `Speak score` is OFF), and Q2 starts automatically (`Auto-advance` ON).
+- [ ] **Barge-in:** While interviewer is reading a question aloud (`SPEAKING`), start speaking firmly → verify TTS stops immediately, orb switches to `LISTENING`, opening words are preserved, and your full answer is transcribed and scored.
+- [ ] **`"Repeat the question"`:** When mic is listening, say `"repeat the question"` → verify Ollama is bypassed, interviewer acknowledges and re-reads the same question, and mic re-opens.
+- [ ] **`"Give me a hint"`:** Say `"give me a hint"` → verify interviewer speaks the first 1–2 `expected_concepts`, displays the hint banner without scoring, and mic re-opens for your answer.
+- [ ] **`"Skip"`:** Say `"skip"` or `"I don't know"` → verify question is recorded as `"status": "skipped"` (`score: 0`) and interviewer moves directly to the next question.
+- [ ] **Silence timeout (15s):** Remain silent for 15 seconds → verify interviewer prompts *"Take your time..."* and listens again; remain silent another 15 seconds → verify question is marked skipped and moves on.
+- [ ] **Mic permission denied fallback:** Block microphone permission in browser site settings (or test with a blocked origin) → verify clear warning banner appears, **Type Answer (Fallback)** enables automatically, and typed submission + scoring works cleanly.
+- [ ] **Pause / Resume & End Interview:** Click **Pause Interview** mid-question → verify audio/mic stops; click **Resume Interview** → verify conversation resumes; test **End Interview**.
+- [ ] **Full 5-question end-to-end run + export:** Complete 5 questions → verify closing wrap-up speaks plain-language average score → verify Session Summary screen metrics and per-question expanders → click **Save Session to File** (`sessions/session_*.json`) and **Download Session JSON** and confirm schema matches existing exports.
+
 ---
 
 ## Roadmap
@@ -153,4 +229,4 @@ python -c "import json; from scripts.evaluator import evaluate_answer; data = js
 - [x] **Phase 2:** Document Chunking, Embeddings & ChromaDB Vector Store
 - [x] **Phase 3:** Interactive Interview Engine & Speech-to-Text (`faster-whisper`)
 - [x] **Phase 4:** RAG + Local LLM Answer Evaluator (`qwen2.5:3b` + Pydantic)
-- [ ] **Phase 5:** Web UI Layer (Streamlit / Gradio / FastAPI)
+- [x] **Phase 5:** Live Hands-Free Voice Interview Room (`app.py`, `components/live_interviewer/`, `persona.py`, `voice_commands.py`, `tts.py`)

@@ -1,0 +1,54 @@
+{
+  "topic": "Natural Language Processing (NLP)",
+  "difficulty": "Easy",
+  "total_questions": 2,
+  "answered": 2,
+  "skipped": 0,
+  "average_score": 4.0,
+  "session_start": "2026-11-28T22:02:18.174153",
+  "records": [
+    {
+      "question": "What is TF-IDF (Term Frequency-Inverse Document Frequency)?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "TF-IDF is a statistical measure used to evaluate the importance of a word in a document relative to a corpus; Term Frequency (TF) measures local word frequency, while Inverse Document Frequency (IDF) penalizes words that appear frequently across all documents.",
+      "expected_concepts": [
+        "term frequency local weight",
+        "inverse document frequency global penalty",
+        "numerical feature extraction",
+        "information retrieval"
+      ],
+      "user_answer": "TFIDF is a type of NLP technique in which it to process this document and give the answer based on the context present in the document. Can you give more hint on this? Can I get a hint about what might be the answer you will be expecting?",
+      "status": "answered",
+      "score": 3.0,
+      "feedback": "The candidate did not provide a clear explanation of TF-IDF, instead giving a vague description. They also asked for more hints, which is not relevant to evaluating their understanding of TF-IDF.",
+      "missing_concepts": [
+        "term frequency local weight",
+        "inverse document frequency global penalty",
+        "numerical feature extraction",
+        "information retrieval"
+      ]
+    },
+    {
+      "question": "What is Text Normalization in NLP preprocessing?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "Text normalization is the foundational preprocessing pipeline that transforms raw text into a canonical standard form, typically including lowercasing, punctuation removal, handling unicode/accents, and expanding contractions.",
+      "expected_concepts": [
+        "canonical standard text format",
+        "lowercasing and punctuation removal",
+        "contraction expansion",
+        "preprocessing pipeline"
+      ],
+      "user_answer": "normalization.",
+      "status": "answered",
+      "score": 5.0,
+      "feedback": "The candidate provided only a single word 'normalization' without elaboration. The reference answer covers multiple aspects such as lowercasing, punctuation removal, handling of unicode/accents, and contraction expansion. The candidate missed the technical details about these preprocessing steps.",
+      "missing_concepts": [
+        "lowercasing and punctuation removal",
+        "contraction expansion",
+        "preprocessing pipeline"
+      ]
+    }
+  ]
+}

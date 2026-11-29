@@ -1,0 +1,55 @@
+{
+  "topic": "Natural Language Processing (NLP)",
+  "difficulty": "Easy",
+  "total_questions": 2,
+  "answered": 2,
+  "skipped": 0,
+  "average_score": 1.0,
+  "session_start": "2026-11-28T15:55:38.415729",
+  "records": [
+    {
+      "question": "What are Word Embeddings and how do they differ from One-Hot Encoding?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "One-Hot Encoding represents words as sparse, orthogonal vectors with no semantic relationship and high dimensionality; Word Embeddings (like Word2Vec, GloVe) represent words as dense, low-dimensional continuous vectors where semantically similar words are close in vector space.",
+      "expected_concepts": [
+        "sparse orthogonal vectors in one-hot",
+        "dense continuous vectors in embeddings",
+        "semantic similarity and vector distance",
+        "dimensionality reduction"
+      ],
+      "user_answer": "You did your job and your mother has grown up. You have grown up.",
+      "status": "answered",
+      "score": 0.0,
+      "feedback": "The candidate's answer is completely irrelevant to the question about Word Embeddings and One-Hot Encoding. The provided text does not contain any information related to these concepts.",
+      "missing_concepts": [
+        "sparse orthogonal vectors in one-hot",
+        "dense continuous vectors in embeddings",
+        "semantic similarity and vector distance",
+        "dimensionality reduction"
+      ]
+    },
+    {
+      "question": "What is Text Normalization in NLP preprocessing?",
+      "topic": "Natural Language Processing (NLP)",
+      "difficulty": "Easy",
+      "reference_answer": "Text normalization is the foundational preprocessing pipeline that transforms raw text into a canonical standard form, typically including lowercasing, punctuation removal, handling unicode/accents, and expanding contractions.",
+      "expected_concepts": [
+        "canonical standard text format",
+        "lowercasing and punctuation removal",
+        "contraction expansion",
+        "preprocessing pipeline"
+      ],
+      "user_answer": "text normalize this, it's very good",
+      "status": "answered",
+      "score": 2.0,
+      "feedback": "The candidate's answer is very brief and does not cover any of the expected concepts. They mentioned 'text normalize' but did not provide details about text normalization, lowercasing, punctuation removal, handling unicode/accents, or contraction expansion.",
+      "missing_concepts": [
+        "canonical standard text format",
+        "lowercasing and punctuation removal",
+        "contraction expansion",
+        "preprocessing pipeline"
+      ]
+    }
+  ]
+}

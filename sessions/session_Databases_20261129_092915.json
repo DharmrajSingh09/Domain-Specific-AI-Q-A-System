@@ -1,0 +1,33 @@
+{
+  "topic": "Databases",
+  "difficulty": "Easy",
+  "total_questions": 1,
+  "answered": 1,
+  "skipped": 0,
+  "average_score": 2.0,
+  "session_start": "2026-11-29T09:29:15.499463",
+  "records": [
+    {
+      "question": "What is the difference between DELETE, TRUNCATE, and DROP in SQL?",
+      "topic": "Databases",
+      "difficulty": "Easy",
+      "reference_answer": "DELETE is a DML command that removes specific rows using a WHERE clause and logs each row deletion; TRUNCATE is a DDL command that rapidly removes all rows from a table without logging individual rows while preserving the schema; DROP removes the entire table data and schema permanently.",
+      "expected_concepts": [
+        "DML vs DDL",
+        "row-by-row logging in DELETE",
+        "TRUNCATE resets table keeping schema",
+        "DROP removes table structure and data"
+      ],
+      "user_answer": "Delete if used to delete a row. Trunk it is used to delete a column. Drop it used to drop a table.",
+      "status": "answered",
+      "score": 2.0,
+      "feedback": "The candidate provided incorrect information about DELETE, TRUNCATE, and DROP. They confused these SQL commands with other terms like 'Delete' and 'Trunk'. The candidate also did not mention any of the key points from the reference answer or RAG context.",
+      "missing_concepts": [
+        "DML vs DDL",
+        "row-by-row logging in DELETE",
+        "TRUNCATE resets table keeping schema",
+        "DROP removes table structure and data"
+      ]
+    }
+  ]
+}
