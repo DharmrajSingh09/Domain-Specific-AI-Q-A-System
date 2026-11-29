@@ -1,9 +1,12 @@
 # Domain-Specific AI Q&A & Interview Agent
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://domain-specific-ai-q-a-systemgit-p8c5dfmjqmbsstfcgsedc3.streamlit.app/)
+> 🌐 **Live Deployed App:** [https://domain-specific-ai-q-a-systemgit-p8c5dfmjqmbsstfcgsedc3.streamlit.app/](https://domain-specific-ai-q-a-systemgit-p8c5dfmjqmbsstfcgsedc3.streamlit.app/)
+
 A hybrid, **RAG-powered live conversational technical interview agent** built with Python, ChromaDB, Groq Cloud API, and local Ollama (`qwen2.5:3b`) / `faster-whisper`. It conducts mock interviews across 7 computer science domains, supports both **text and live microphone voice** input with real-time barge-in, and evaluates answers against domain documentation and expected concepts.
 
 ### 🌟 Dual Execution Modes
-- **Streamlit Community Cloud (Hosted)**: Uses high-speed **Groq Cloud APIs** (`qwen/qwen3.8-27b` for evaluation and `whisper-large-v3-turbo` for STT), delivering instant responses (~1–2 seconds) with zero local GPU requirements.
+- **Streamlit Community Cloud (Hosted)**: Live at [domain-specific-ai-q-a-systemgit-p8c5dfmjqmbsstfcgsedc3.streamlit.app](https://domain-specific-ai-q-a-systemgit-p8c5dfmjqmbsstfcgsedc3.streamlit.app/) — Uses high-speed **Groq Cloud APIs** (`qwen/qwen3.8-27b` for evaluation and `whisper-large-v3-turbo` for STT), delivering instant responses (~1–2 seconds) with zero local GPU requirements.
 - **Offline Local Mode**: Seamlessly falls back to local **Ollama** (`qwen2.5:3b`) and **faster-whisper** (`base`) when running locally without an API key.
 
 ---
@@ -216,6 +219,8 @@ This project is configured out-of-the-box for 1-click deployment on **Streamlit 
 5. Click **Deploy!**
    - Streamlit Cloud will automatically install the system C libraries from `packages.txt` (`portaudio19-dev`, `libportaudio2`, `libgomp1`, `ffmpeg`) and Python packages from `requirements.txt`.
    - Your interview agent will run live with Groq Cloud inference and client-side browser audio.
+
+> 🚀 **Live Production Link:** [https://domain-specific-ai-q-a-systemgit-p8c5dfmjqmbsstfcgsedc3.streamlit.app/](https://domain-specific-ai-q-a-systemgit-p8c5dfmjqmbsstfcgsedc3.streamlit.app/)
 
 ---
 
