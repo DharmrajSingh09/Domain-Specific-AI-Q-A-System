@@ -1,2 +1,4 @@
 libgomp1
 ffmpeg
+portaudio19-dev
+libportaudio2

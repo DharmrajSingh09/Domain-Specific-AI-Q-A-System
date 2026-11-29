@@ -1,6 +1,10 @@
 # Domain-Specific AI Q&A & Interview Agent
 
-An offline-capable, **RAG-powered technical interview agent** built with Python, ChromaDB, `faster-whisper`, and local Ollama (`qwen2.5:3b`). It conducts mock interviews across 7 computer science domains, supports both **text and speech** input, and evaluates answers against domain documentation and expected concepts.
+A hybrid, **RAG-powered live conversational technical interview agent** built with Python, ChromaDB, Groq Cloud API, and local Ollama (`qwen2.5:3b`) / `faster-whisper`. It conducts mock interviews across 7 computer science domains, supports both **text and live microphone voice** input with real-time barge-in, and evaluates answers against domain documentation and expected concepts.
+
+### 🌟 Dual Execution Modes
+- **Streamlit Community Cloud (Hosted)**: Uses high-speed **Groq Cloud APIs** (`qwen/qwen3.8-27b` for evaluation and `whisper-large-v3-turbo` for STT), delivering instant responses (~1–2 seconds) with zero local GPU requirements.
+- **Offline Local Mode**: Seamlessly falls back to local **Ollama** (`qwen2.5:3b`) and **faster-whisper** (`base`) when running locally without an API key.
 
 ---
 
@@ -27,19 +31,21 @@ An offline-capable, **RAG-powered technical interview agent** built with Python,
    - Two-stage chunking (`MarkdownHeaderTextSplitter` → `RecursiveCharacterTextSplitter`)
    - Local embeddings via `all-MiniLM-L6-v2`
    - Persisted in **ChromaDB** (`chroma_db/`) with `topic` metadata filtering (159 chunks)
-3. **Phase 3 — Interview Engine & Speech-to-Text (`scripts/interview_engine.py`)**
+3. **Phase 3 — Hybrid Speech-to-Text & CLI Engine (`scripts/speech_to_text.py` & `scripts/interview_engine.py`)**
    - Interactive topic, difficulty, question count, and input mode selection
-   - Dual-mode answering: typed multi-line text or microphone recording (`sounddevice`) transcribed locally with `faster-whisper` (5s silence auto-stop)
+   - Hybrid STT: Uses Groq Cloud `whisper-large-v3-turbo` when `GROQ_API_KEY` is present; falls back to local `faster-whisper` (`base`) when offline
+   - Dual-mode answering: typed multi-line text or microphone recording with auto-stop on silence
    - Saves Q&A sessions to `sessions/` as JSON
-4. **Phase 4 — Answer Evaluator (`scripts/evaluator.py`)**
+4. **Phase 4 — Hybrid Answer Evaluator (`scripts/evaluator.py`)**
    - 100% UI-compatible backend module (no `print()` / `input()` in core logic)
-   - Retrieves top-k topic-filtered RAG chunks from ChromaDB
-   - Grades answers via local **Ollama** (`qwen2.5:3b`, `temperature=0.1`) with strict **Pydantic** JSON schema enforcement returning `score`, `feedback`, and `missing_concepts`
-5. **Phase 5 — Live Hands-Free Voice Interview Room (`app.py` + `components/live_interviewer/`)**
+   - Dual Context Gathering: Retrieves top-k topic-filtered RAG chunks from ChromaDB
+   - Hybrid LLM Judge: Uses Groq Cloud `qwen/qwen3.8-27b` with strict Pydantic JSON schema when `GROQ_API_KEY` is available; automatically falls back to local **Ollama** (`qwen2.5:3b`, `temperature=0.1`) when offline
+   - Structured output schema: `{score, feedback, missing_concepts}`
+5. **Phase 5 & 6 — Live Conversational Streamlit UI & Cloud Deployment (`app.py` + `components/live_interviewer/`)**
    - Full conversational state machine: `GREETING → ASKING → LISTENING → THINKING → FEEDBACK → (next ASKING) ... → CLOSING`
    - Automatic browser mic opening (`AudioWorklet` with `ScriptProcessorNode` fallback → 16 kHz mono PCM `.wav`), 2.5s post-speech silence auto-submit, 15s initial-silence timeout check-in, and speaker-echo-resistant **barge-in**
-   - Non-blocking background threads for `faster-whisper` STT, voice-command matching (`scripts/voice_commands.py`), RAG/Ollama evaluation, and pre-warming Whisper + ChromaDB + Ollama
-   - Instant conversational fillers + natural template persona (`scripts/persona.py`) and selectable TTS backends (`scripts/tts.py`: Browser Web Speech API default, optional offline Piper TTS, `pyttsx3` fallback)
+   - Non-blocking background threads for Whisper STT, voice-command matching (`scripts/voice_commands.py`), RAG evaluation, and pre-warming
+   - Ready for **Streamlit Community Cloud** with `packages.txt` (PortAudio, libgomp1, ffmpeg) and safe secret configuration via `.streamlit/secrets.toml`
 
 ---
 
@@ -47,14 +53,16 @@ An offline-capable, **RAG-powered technical interview agent** built with Python,
 
 ```
 AI_Interview_Agent/
-├── README.md
+├── README.md                         # Project documentation and quickstart
 ├── Explanation.md                    # Detailed technical walkthrough & core code snippets
 ├── working.md                        # Development log & phase tracker
-├── requirements.txt                  # Python dependencies
+├── requirements.txt                  # Python dependencies (LangChain, ChromaDB, Groq, Streamlit)
+├── packages.txt                      # Debian system dependencies for Streamlit Cloud (PortAudio, ffmpeg)
+├── .gitignore                        # Git ignore rules (protects API keys, cache, sessions)
 ├── app.py                            # Phase 5: Live hands-free Streamlit UI
 ├── components/
 │   ├── live_interviewer/index.html   # Bidirectional live voice room (TTS + AudioWorklet VAD + barge-in)
-│   └── auto_recorder/index.html      # Legacy standalone 5s auto-silence recorder component
+│   └── auto_recorder/index.html      # Standalone 5s auto-silence recorder component
 ├── Custom_Dataset/                   # 7 JSON question banks (350 questions)
 ├── Knowledge_Base/                   # 7 domain Markdown reference docs
 ├── scripts/
@@ -62,12 +70,15 @@ AI_Interview_Agent/
 │   ├── index_knowledge_base.py       # Phase 2: Build ChromaDB vector store
 │   ├── inspect_vector_db.py          # Utility: Stats, browse & search ChromaDB
 │   ├── question_bank.py              # Phase 3: Load & filter questions
-│   ├── speech_to_text.py             # Phase 3: Mic recording + faster-whisper STT
+│   ├── speech_to_text.py             # Phase 3: Hybrid STT (Groq Whisper / faster-whisper)
 │   ├── interview_engine.py           # Phase 3: Interactive CLI interview loop
-│   ├── evaluator.py                  # Phase 4: RAG + Ollama answer evaluator
+│   ├── evaluator.py                  # Phase 4: Hybrid RAG evaluator (Groq Qwen / Ollama)
 │   ├── persona.py                    # Phase 5: Deterministic interviewer phrasing & feedback templates
 │   ├── voice_commands.py             # Phase 5: Pre-scoring voice command detection
 │   └── tts.py                        # Phase 5: TTS backend abstraction (Browser / Piper / pyttsx3)
+├── .streamlit/
+│   ├── config.toml                   # Streamlit UI theme and server configuration
+│   └── secrets.toml                  # Streamlit secrets (local GROQ_API_KEY, ignored by git)
 ├── chroma_db/                        # Persisted ChromaDB vector database (generated)
 └── sessions/                         # Saved interview session JSONs (generated)
 ```
@@ -83,18 +94,27 @@ Requires **Python 3.10+**. From the `AI_Interview_Agent` root directory:
 pip install -r requirements.txt
 ```
 
-### 2. Local Ollama Setup (Required for Phase 4 Evaluator)
-Install [Ollama](https://ollama.com/) and pull the `qwen2.5:3b` model:
+### 2. LLM & Speech Engine Setup
 
-```powershell
-ollama pull qwen2.5:3b
-```
+You can run this project using either **Groq Cloud API** (recommended for speed and cloud deployment) or **Local Ollama** (for 100% offline private execution).
 
-Verify Ollama is running:
+#### Option A: Groq Cloud API (Recommended)
+1. Get a free API key at [console.groq.com](https://console.groq.com/).
+2. Create `.streamlit/secrets.toml` in your project root:
+   ```toml
+   GROQ_API_KEY = "your-groq-api-key-here"
+   ```
+   *(Or set it as an environment variable: `set GROQ_API_KEY=your-key` on Windows / `export GROQ_API_KEY=your-key` on Linux).*
 
-```powershell
-Invoke-RestMethod -Uri "http://localhost:11434/api/tags"
-```
+#### Option B: Local Ollama & faster-whisper (Offline Mode)
+1. Install [Ollama](https://ollama.com/) and pull the `qwen2.5:3b` model:
+   ```powershell
+   ollama pull qwen2.5:3b
+   ```
+2. Verify Ollama is running:
+   ```powershell
+   Invoke-RestMethod -Uri "http://localhost:11434/api/tags"
+   ```
 
 ---
 
@@ -158,7 +178,7 @@ python -c "import json; from scripts.evaluator import evaluate_answer; data = js
 ```
 
 ### Phase 5: Run the Live Hands-Free Web UI (Recommended)
-From the `AI_Interview_Agent` root directory (with Ollama running and `qwen2.5:3b` pulled):
+From the `AI_Interview_Agent` root directory:
 
 ```powershell
 streamlit run app.py
@@ -171,6 +191,31 @@ By default, the **Browser Web Speech API** runs with zero server overhead. To us
 1. Install Piper: `pip install piper-tts`
 2. Download a Piper `.onnx` + `.onnx.json` English voice model (e.g., `en_US-lessac-medium.onnx`) into `models/piper/` (or set the `PIPER_MODEL_PATH` environment variable).
 3. Select **Piper TTS (Offline Neural)** under **Live Voice Settings** in the sidebar. If missing, it falls back gracefully to the Browser Web Speech API.
+
+---
+
+## 🚀 Deploying to Streamlit Community Cloud
+
+This project is configured out-of-the-box for 1-click deployment on **Streamlit Community Cloud**:
+
+1. **Push your code to GitHub**:
+   ```bash
+   git add app.py requirements.txt packages.txt .gitignore scripts/
+   git commit -m "Deploy AI Interview Agent"
+   git push origin main
+   ```
+2. **Go to [share.streamlit.io](https://share.streamlit.io)** and log in with GitHub.
+3. Click **Create app** and select your repository, branch (`main`), and main file (`app.py`).
+4. **Configure Secrets**:
+   - Before deploying, click **Advanced settings...**
+   - In the **Secrets** box, enter your Groq API key:
+     ```toml
+     GROQ_API_KEY = "gsk_..."
+     ```
+   - Click **Save**.
+5. Click **Deploy!**
+   - Streamlit Cloud will automatically install the system C libraries from `packages.txt` (`portaudio19-dev`, `libportaudio2`, `libgomp1`, `ffmpeg`) and Python packages from `requirements.txt`.
+   - Your interview agent will run live with Groq Cloud inference and client-side browser audio.
 
 ---
 

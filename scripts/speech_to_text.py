@@ -23,7 +23,7 @@ try:
     import sounddevice as sd
     from scipy.io.wavfile import write as wav_write
     AUDIO_AVAILABLE = True
-except ImportError:
+except (ImportError, OSError, Exception):
     AUDIO_AVAILABLE = False
 
 try:

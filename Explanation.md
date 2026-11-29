@@ -32,34 +32,36 @@ An **AI-powered technical interview agent** that uses a **Retrieval-Augmented Ge
 └─────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────┐
-│                    INTERVIEW ENGINE (Phase 3)                   │
-│                    (Interactive session)                         │
+│                 LIVE CONVERSATIONAL ENGINE (Phase 3 & 5)        │
+│                 (Hands-free Voice Room + VAD & Barge-in)        │
 │                                                                 │
-│  User selects ──→ Question Bank ──→ Ask Question ──→ User      │
-│  topic &           filters by        displays to     answers    │
-│  difficulty        topic+level       the user        (text/     │
-│                                                       speech)   │
-│                                                         │       │
-│                                          ┌──────────────┘       │
-│                                          ▼                      │
-│                                   Speech-to-Text                │
-│                                   (faster-whisper)              │
-│                                          │                      │
-│                                          ▼                      │
-│                                   Session saved                 │
-│                                   as JSON file                  │
-│                                   (for Phase 4)                 │
-└─────────────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────────────┐
-│                    ANSWER EVALUATOR (Phase 4)                   │
-│                    (UI-ready RAG + LLM Judge)                   │
+│  User selects ──→ Question Bank ──→ Speaks Question ──→ User   │
+│  topic &           filters by        (TTS: Browser /     speaks │
+│  difficulty        topic+level       Piper / SAPI5)      mic    │
+│                                                             │   │
+│                                              ┌──────────────┘   │
+│                                              ▼                  │
+│                                       Hybrid STT Engine         │
+│                                    ┌───────────────────────┐    │
+│                                    │ Groq Whisper Cloud    │    │
+│                                    │ (or faster-whisper)   │    │
+│                                    └───────────────────────┘    │
+│                                              │                  │
+│                                              ▼                  │
+│                                       Transcribed Answer        │
+└──────────────────────────────────────────────┼──────────────────┘
+                                               │
+┌──────────────────────────────────────────────▼──────────────────┐
+│                 HYBRID ANSWER EVALUATOR (Phase 4 & 6)           │
+│                 (UI-ready RAG + Groq/Ollama LLM Judge)          │
 │                                                                 │
-│  Question + User Answer ──→ ChromaDB (topic filter) ──→ Top 3   │
-│                                                        Chunks   │
+│  Question + Answer ──→ ChromaDB (topic filter) ──→ Top 3 Chunks │
 │                                                           │     │
-│  {score, feedback, missing_concepts} ◄── Ollama (qwen2.5:3b) ◄──┘
-│        (Strict Pydantic JSON)            (temp=0.1, fallback)   │
+│  {score, feedback, missing_concepts} ◄── Hybrid LLM Judge ┘     │
+│        (Strict Pydantic JSON)           ┌──────────────────┐    │
+│                                         │ Groq qwen3.8-27b │    │
+│                                         │ (or Ollama 2.5)  │    │
+│                                         └──────────────────┘    │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -69,22 +71,16 @@ An **AI-powered technical interview agent** that uses a **Retrieval-Augmented Ge
 
 ```
 AI_Interview_Agent/
-├── working.md                      ← Development log & plan tracker
-├── Explanation.md                  ← This file (project explanation)
-├── requirements.txt                ← Python dependencies
-├── app.py                          ← Phase 5: Streamlit web UI (entry point)
+├── README.md                       ← Quickstart guide & deployment manual
+├── working.md                      ← Development log & phase tracker
+├── Explanation.md                  ← This file (comprehensive project walkthrough)
+├── requirements.txt                ← Python dependencies (LangChain, ChromaDB, Groq, Streamlit)
+├── packages.txt                    ← Debian system packages for Streamlit Cloud (PortAudio, ffmpeg)
+├── .gitignore                      ← Git ignore configuration (secrets, cache, sessions)
+├── app.py                          ← Phase 5 & 6: Live hands-free Streamlit UI
 ├── components/                     ← Custom Streamlit components
-│   └── auto_recorder/
-│       └── index.html              ← Browser Web Audio recorder (5s auto-silence stop)
-│
-├── Knowledge_Base/                 ← Domain documentation (7 markdown files)
-│   ├── databases_docs.md
-│   ├── data_structures_docs.md
-│   ├── dbms_docs.md
-│   ├── ml_ai_docs.md
-│   ├── nlp_docs.md
-│   ├── os_docs.md
-│   └── se_design_principles_docs.md
+│   ├── live_interviewer/index.html ← Live voice room (TTS + AudioWorklet VAD + barge-in)
+│   └── auto_recorder/index.html    ← Standalone 5s auto-silence recorder component
 │
 ├── Custom_Dataset/                 ← Question banks (7 JSON files, 350 questions)
 │   ├── databases_questions.jsonl
@@ -95,16 +91,32 @@ AI_Interview_Agent/
 │   ├── os_questions.jsonl
 │   └── se_design_principles_questions.jsonl
 │
+├── Knowledge_Base/                 ← Domain documentation (7 markdown files)
+│   ├── databases_docs.md
+│   ├── data_structures_docs.md
+│   ├── dbms_docs.md
+│   ├── ml_ai_docs.md
+│   ├── nlp_docs.md
+│   ├── os_docs.md
+│   └── se_design_principles_docs.md
+│
 ├── scripts/                        ← All pipeline code
+│   ├── __init__.py
 │   ├── index_knowledge_base.py     ← Phase 2: Document → Chunks → Embeddings → ChromaDB
 │   ├── inspect_vector_db.py        ← Utility: Browse & query the vector DB
 │   ├── question_bank.py            ← Phase 3: Load & filter questions
-│   ├── speech_to_text.py           ← Phase 3: Mic recording + Whisper transcription
-│   ├── interview_engine.py         ← Phase 3: Interactive interview loop
-│   └── evaluator.py                ← Phase 4: RAG + Ollama (qwen2.5:3b) answer evaluator
+│   ├── speech_to_text.py           ← Phase 3 & 6: Hybrid STT (Groq Whisper / faster-whisper)
+│   ├── interview_engine.py         ← Phase 3: Interactive CLI interview loop
+│   ├── evaluator.py                ← Phase 4 & 6: Hybrid RAG evaluator (Groq Qwen / Ollama)
+│   ├── persona.py                  ← Phase 5: Phrasing templates & natural spoken feedback
+│   ├── voice_commands.py           ← Phase 5: Voice command detector (hint / repeat / skip)
+│   └── tts.py                      ← Phase 5: Multi-backend TTS (Browser / Piper / pyttsx3)
 │
-├── chroma_db/                      ← Persisted vector database (auto-generated)
-└── sessions/                       ← Interview session recordings (auto-generated)
+├── .streamlit/
+│   ├── config.toml                 ← Streamlit theme and server configuration
+│   └── secrets.toml                ← Streamlit secrets (GROQ_API_KEY, ignored by git)
+├── chroma_db/                      ← Persisted ChromaDB vector database (generated)
+└── sessions/                       ← Interview session recordings (generated)
 ```
 
 ---
@@ -495,19 +507,21 @@ If the microphone or Whisper model is unavailable, the system **gracefully falls
 
 ---
 
-## 6. Phase 4: Answer Evaluator (RAG + Local LLM Judge)
+## 6. Phase 4: Hybrid Answer Evaluator (RAG + Groq / Local LLM Judge)
 
 ### 6.1 What It Does
 
 `scripts/evaluator.py` is a **100% UI-compatible backend module** (zero `print()` or `input()` calls inside core functions). For any question and user answer, it:
 1. Queries **ChromaDB** (filtered by `topic`) to retrieve the top 3 relevant RAG knowledge chunks.
-2. Combines the **question**, **user's answer**, **reference answer**, **expected concepts**, and **RAG chunks** into a grading prompt.
-3. Sends the prompt to a local **Ollama** LLM (`qwen2.5:3b`) with **strict Pydantic JSON schema enforcement**.
+2. Combines the **question**, **user's answer**, **reference answer**, **expected concepts**, and **RAG chunks** into an objective grading prompt.
+3. Automatically detects the runtime environment:
+   - **Cloud Mode (Groq API Key detected)**: Dispatches the prompt to Groq Cloud (`qwen/qwen3.8-27b`) with `response_format={"type": "json_object"}`. Sub-2-second evaluation without GPU requirements!
+   - **Offline Local Mode (No API key)**: Sends the prompt to a local **Ollama** instance (`qwen2.5:3b`) with **strict Pydantic JSON schema enforcement**.
 4. Returns a clean dictionary with exact keys: `score`, `feedback`, and `missing_concepts`.
 
 ### 6.2 Core Code: Strict Pydantic Output Schema
 
-Using Pydantic's `.model_json_schema()` with Ollama's `format` parameter forces the 3B model to output valid JSON with no markdown wrappers:
+Using Pydantic's `.model_json_schema()` forces strict structured JSON across both Groq and Ollama:
 
 ```python
 class EvaluationResult(BaseModel):
@@ -531,9 +545,7 @@ def retrieve_rag_context(question_text: str, topic: str, n_results: int = 3) -> 
     return results.get("documents", [[]])[0]
 ```
 
-### 6.4 Core Code: Local LLM Judge & Fallback Handling
-
-Calls Ollama (`qwen2.5:3b`) at `temperature: 0.1` and safely handles empty answers, connection errors, or malformed JSON so a UI never crashes:
+### 6.4 Core Code: Hybrid LLM Judge (Groq + Ollama Fallback)
 
 ```python
 def evaluate_answer(question_data: dict, user_answer: str) -> dict:
@@ -544,6 +556,32 @@ def evaluate_answer(question_data: dict, user_answer: str) -> dict:
     rag_chunks = retrieve_rag_context(question_data["question"], question_data["topic"])
     prompt = build_evaluation_prompt(question_data, cleaned, rag_chunks)
 
+    # 1. Groq Cloud Evaluation (High-speed cloud mode)
+    groq_key = get_groq_api_key()
+    if groq_key and GROQ_AVAILABLE:
+        try:
+            client = Groq(api_key=groq_key)
+            response = client.chat.completions.create(
+                model="qwen/qwen3.8-27b",
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.1,
+                response_format={"type": "json_object"},
+            )
+            raw = response.choices[0].message.content or ""
+            parsed = json.loads(raw)
+            validated = EvaluationResult.model_validate(parsed)
+            return {
+                "score": round(max(0.0, min(10.0, float(validated.score))), 2),
+                "feedback": validated.feedback.strip(),
+                "missing_concepts": [str(c).strip() for c in validated.missing_concepts],
+            }
+        except Exception as groq_err:
+            pass  # Fall through to local Ollama
+
+    # 2. Local Ollama Evaluation (Offline mode)
     try:
         client = ollama.Client(host="http://localhost:11434")
         response = client.chat(
@@ -700,72 +738,82 @@ if st.button("Submit Answer", type="primary"):
 
 | Component | Technology | Why |
 |-----------|-----------|-----|
-| Language | Python 3.10 | ML/NLP ecosystem |
-| Web UI | Streamlit | Rapid interactive frontend, `st.audio_input` for browser mic |
-| Text-to-Speech | `pyttsx3` | Offline question reader via Windows SAPI5 (no internet/API needed) |
-| Document Splitting | LangChain Text Splitters | Markdown-aware chunking |
-| Embeddings | `all-MiniLM-L6-v2` (sentence-transformers) | Fast, local, 384-dim, no API key |
-| Vector Database | ChromaDB | Persistent, supports metadata filtering |
-| Speech-to-Text | faster-whisper (Whisper `base`) | Local, offline, no API cost |
-| Audio Recording | `st.audio_input` (browser) + sounddevice (CLI) | Browser mic for Streamlit, OS mic for CLI |
-| Question Format | JSON (350 questions) | Structured, filterable by topic & difficulty |
-| Answer Evaluation | Ollama (`qwen2.5:3b`) + Pydantic | Local LLM judge with strict JSON schema output |
+| Language | Python 3.10+ | Robust ML, NLP, and web framework support |
+| Web UI | Streamlit (`app.py`) | Interactive live frontend with bidirectional components |
+| Live Voice Room | Custom HTML/JS Component (`components/live_interviewer/`) | Web Audio API, `AudioWorklet` VAD, 2.5s auto-submit & echo-resistant barge-in |
+| Text-to-Speech | Browser Web Speech API / Piper TTS / `pyttsx3` | Zero server overhead browser speech default, neural Piper, and SAPI5 fallback |
+| Document Chunking | LangChain Text Splitters | Two-stage header-aware markdown splitting |
+| Embeddings | `all-MiniLM-L6-v2` (sentence-transformers) | Fast, local, 384-dimensional vector representations |
+| Vector Database | ChromaDB | Persistent vector store with metadata filtering |
+| Speech-to-Text | **Hybrid**: Groq `whisper-large-v3-turbo` / `faster-whisper` (`base`) | Sub-second cloud transcription when online; offline CPU fallback |
+| LLM Judge | **Hybrid**: Groq `qwen/qwen3.8-27b` / Ollama `qwen2.5:3b` | Strict Pydantic JSON schema evaluation; fast cloud inference or offline privacy |
+| Cloud Packaging | `packages.txt` | Installs Debian PortAudio (`portaudio19-dev`, `libportaudio2`), `libgomp1`, and `ffmpeg` |
+| Secrets Management | Streamlit Secrets (`.streamlit/secrets.toml`) | Safe API key management for cloud and local environments |
 
 ---
 
-## 9. How to Run
+## 9. How to Run & Deploy
 
 ### Prerequisites
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 1: Build the Knowledge Base (one-time)
+### Step 1: Configure LLM & STT Engine
+Choose between **Groq Cloud API** (recommended for speed and cloud deployment) or **Local Ollama**:
+
+- **Groq Cloud API (Recommended)**:
+  Create `.streamlit/secrets.toml`:
+  ```toml
+  GROQ_API_KEY = "gsk_..."
+  ```
+- **Local Ollama (Offline)**:
+  Pull the model and run the server:
+  ```bash
+  ollama pull qwen2.5:3b
+  ```
+
+### Step 2: Build the Knowledge Base (one-time)
 ```bash
 python scripts/index_knowledge_base.py --reset
 ```
-This creates `chroma_db/` with 159 embedded chunks.
+This embeds all 7 domain docs into `chroma_db/` (159 chunks).
 
-### Step 2: Launch the Streamlit Web UI
+### Step 3: Launch the Streamlit Web UI Locally
 ```bash
-# Make sure Ollama is running with qwen2.5:3b loaded
 streamlit run app.py
 ```
-Opens a browser at `http://localhost:8501`. Select a topic, difficulty, and question count in the sidebar, then click **Start / Reset Interview**.
+Open `http://localhost:8501`, pick your topic/difficulty, click **Start / Reset Interview**, and speak hands-free!
 
-### Step 3: CLI Interview (alternative)
+### Step 4: Deploying to Streamlit Community Cloud
+1. Push your repository to GitHub (`main` branch).
+2. Go to [share.streamlit.io](https://share.streamlit.io) and create an app targeting `app.py`.
+3. In **Advanced Settings > Secrets**, paste:
+   ```toml
+   GROQ_API_KEY = "gsk_..."
+   ```
+4. Click **Deploy!** The cloud container will auto-install Debian libraries from `packages.txt` and launch with Groq Cloud inference.
+
+### Step 5: CLI Interview (alternative)
 ```bash
 cd scripts
-
-# Interactive mode (menus)
 python interview_engine.py
-
-# Or pre-configured
-python interview_engine.py --topic "DBMS" --difficulty "Medium" --num-questions 5
-
-# Text-only mode
-python interview_engine.py --text-only
-```
-
-### Step 4: Test Answer Evaluation (requires Ollama running with `qwen2.5:3b`)
-```bash
-python scripts/evaluator.py
-```
-
-### Step 5: Inspect the Vector DB (optional)
-```bash
-python scripts/inspect_vector_db.py                                          # stats
-python scripts/inspect_vector_db.py --topic "DBMS"                           # browse
-python scripts/inspect_vector_db.py --query "What is a B+ tree?" --topic "DBMS"  # search
 ```
 
 ---
 
-## 10. What's Next
+## 10. Summary & What's Next
 
-All 5 core phases are complete. Potential future enhancements:
-- **Deployment** — Containerize with Docker and deploy to a cloud platform.
-- **Authentication** — Add user login to track progress across sessions.
-- **Analytics Dashboard** — Visualize performance trends over time.
-- **Additional Topics** — Expand the question bank beyond the current 7 domains.
+All 6 phases are complete:
+- [x] **Phase 1:** 7 Domain knowledge docs & 350-question dataset
+- [x] **Phase 2:** Two-stage chunking & persistent ChromaDB vector store
+- [x] **Phase 3:** Interactive CLI interview engine & speech-to-text
+- [x] **Phase 4:** RAG-grounded strict Pydantic LLM evaluation
+- [x] **Phase 5:** Live hands-free voice room with Web Audio VAD & barge-in
+- [x] **Phase 6:** Streamlit Community Cloud deployment & Groq hybrid cloud inference
+
+**Future Enhancements:**
+- User authentication and persistent profiles across sessions.
+- Interactive live coding editor round for data structures and algorithms.
+- Longitudinal analytics dashboard tracking progress and weakness areas over time.
 
