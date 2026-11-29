@@ -13,6 +13,7 @@ Core flow:
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Optional
@@ -21,6 +22,12 @@ import chromadb
 from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
 import ollama
 from pydantic import BaseModel, Field, ValidationError
+
+try:
+    from groq import Groq
+    GROQ_AVAILABLE = True
+except ImportError:
+    GROQ_AVAILABLE = False
 
 
 # ── Configuration ────────────────────────────────────────────────────────────
@@ -32,7 +39,35 @@ EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 OLLAMA_HOST = "http://localhost:11434"
 OLLAMA_MODEL = "qwen2.5:3b"
+GROQ_EVAL_MODEL = "qwen/qwen3.8-27b"
 DEFAULT_TOP_K = 3
+
+
+def get_groq_api_key() -> Optional[str]:
+    """Retrieve Groq API key from environment or Streamlit secrets if available."""
+    key = os.getenv("GROQ_API_KEY")
+    if key and key.strip():
+        return key.strip()
+    try:
+        import streamlit as st
+        if hasattr(st, "secrets") and "GROQ_API_KEY" in st.secrets:
+            k = st.secrets["GROQ_API_KEY"]
+            if k and str(k).strip():
+                return str(k).strip()
+    except Exception:
+        pass
+    try:
+        secrets_file = PROJECT_ROOT / ".streamlit" / "secrets.toml"
+        if secrets_file.exists():
+            for line in secrets_file.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if line.startswith("GROQ_API_KEY") and "=" in line:
+                    val = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    if val:
+                        return val
+    except Exception:
+        pass
+    return None
 
 
 # ── Pydantic Schema for Strict JSON Output ───────────────────────────────────
@@ -234,7 +269,45 @@ def evaluate_answer(
         rag_chunks=rag_chunks,
     )
 
-    # Step 3: Call local Ollama with strict Pydantic JSON schema enforcement
+    # Step 3: Check for Groq API key (Cloud / High-performance mode)
+    groq_key = get_groq_api_key()
+    if groq_key and GROQ_AVAILABLE:
+        try:
+            client = Groq(api_key=groq_key)
+            response = client.chat.completions.create(
+                model=GROQ_EVAL_MODEL,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            f"{SYSTEM_PROMPT} "
+                            "Output must be strictly valid JSON matching keys: "
+                            "'score' (float 0.0 to 10.0), 'feedback' (string), and 'missing_concepts' (list of strings)."
+                        ),
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.1,
+                response_format={"type": "json_object"},
+            )
+            raw_content = (response.choices[0].message.content or "").strip()
+            if "```json" in raw_content:
+                raw_content = raw_content.split("```json")[1].split("```")[0].strip()
+            elif "```" in raw_content:
+                raw_content = raw_content.split("```")[1].split("```")[0].strip()
+
+            parsed_dict = json.loads(raw_content)
+            validated = EvaluationResult.model_validate(parsed_dict)
+
+            return {
+                "score": round(max(0.0, min(10.0, float(validated.score))), 2),
+                "feedback": validated.feedback.strip(),
+                "missing_concepts": [str(c).strip() for c in validated.missing_concepts],
+            }
+        except Exception as groq_err:
+            print(f"[evaluator] Groq evaluation error ({groq_err}), attempting Ollama fallback...")
+
+    # Step 4: Call local Ollama with strict Pydantic JSON schema enforcement (Offline / Local mode)
     try:
         client = ollama.Client(host=ollama_host)
         response = client.chat(
@@ -266,7 +339,7 @@ def evaluate_answer(
     except Exception as conn_err:
         return _build_fallback_result(
             question_data=question_data,
-            reason=f"Evaluation fallback: Could not complete Ollama evaluation ({type(conn_err).__name__}: {conn_err}).",
+            reason=f"Evaluation fallback: Could not complete LLM evaluation ({type(conn_err).__name__}: {conn_err}).",
             score=0.0,
         )
 

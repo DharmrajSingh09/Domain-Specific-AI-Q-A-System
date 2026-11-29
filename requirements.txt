@@ -11,14 +11,12 @@ sounddevice>=0.5.0
 scipy>=1.10.0
 numpy>=1.23.0
 
-# Phase 4: Answer Evaluator (Ollama + Pydantic)
+# Phase 4: Answer Evaluator (Groq Cloud + Ollama Local Fallback)
+groq>=0.9.0
 ollama>=0.6.0
 pydantic>=2.9.0
 
 # Phase 5: Live Conversational Streamlit Web UI
 # Default TTS uses Browser Web Speech API (built-in); live audio VAD uses st.components.v1
 streamlit>=1.39.0
-pyttsx3>=2.90             # Last-resort offline TTS fallback
-# Optional offline neural TTS (install and add a .onnx voice model in models/piper/):
-# piper-tts>=1.2.0
-
+pyttsx3>=2.90

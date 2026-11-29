@@ -42,6 +42,7 @@ from scripts.evaluator import (
     OLLAMA_MODEL,
     _get_chroma_collection,
     evaluate_answer,
+    get_groq_api_key,
 )
 from scripts.persona import (
     build_closing_speech,
@@ -333,14 +334,18 @@ def _get_job_registry() -> dict[str, dict[str, Any]]:
 
 
 def _prewarm_models_async(job_id: str) -> None:
-    """Pre-warm faster-whisper, ChromaDB embeddings, and Ollama in background."""
+    """Pre-warm Whisper, ChromaDB embeddings, and LLM judge in background."""
     registry = _get_job_registry()
     job = registry.get(job_id)
     if job is None:
         return
 
+    groq_key = get_groq_api_key()
+
     try:
-        if WHISPER_AVAILABLE:
+        if groq_key:
+            job["whisper_status"] = "ready (Groq Cloud)"
+        elif WHISPER_AVAILABLE:
             job["whisper_status"] = "loading"
             _get_whisper_model()
             job["whisper_status"] = "ready"
@@ -357,10 +362,13 @@ def _prewarm_models_async(job_id: str) -> None:
         job["chroma_status"] = f"error: {exc}"
 
     try:
-        job["ollama_status"] = "loading"
-        client = ollama.Client(host=OLLAMA_HOST)
-        client.generate(model=OLLAMA_MODEL, prompt="", keep_alive="10m")
-        job["ollama_status"] = "ready"
+        if groq_key:
+            job["ollama_status"] = "ready (Groq Cloud)"
+        else:
+            job["ollama_status"] = "loading"
+            client = ollama.Client(host=OLLAMA_HOST)
+            client.generate(model=OLLAMA_MODEL, prompt="", keep_alive="10m")
+            job["ollama_status"] = "ready"
     except Exception as exc:
         job["ollama_status"] = f"offline ({type(exc).__name__})"
 
@@ -410,7 +418,8 @@ def _run_turn_worker(
     local_indices = dict(last_indices_snapshot)
     try:
         if wav_bytes is not None:
-            job["stage"] = "Transcribing your speech with faster-whisper..."
+            groq_active = bool(get_groq_api_key())
+            job["stage"] = "Transcribing speech via Groq Whisper..." if groq_active else "Transcribing your speech with faster-whisper..."
             tmp_file = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
             tmp_path = tmp_file.name
             tmp_file.write(wav_bytes)
@@ -480,8 +489,9 @@ def _run_turn_worker(
             job["done"] = True
             return
 
-        # Normal answer -> evaluate via untouched evaluator.py (ChromaDB RAG + Ollama qwen2.5:3b)
-        job["stage"] = "Evaluating answer with ChromaDB RAG + qwen2.5:3b..."
+        # Normal answer -> evaluate via evaluator.py (ChromaDB RAG + Groq/Ollama)
+        groq_active = bool(get_groq_api_key())
+        job["stage"] = "Evaluating answer with ChromaDB RAG + Groq AI Judge..." if groq_active else "Evaluating answer with ChromaDB RAG + qwen2.5:3b..."
         eval_result = evaluate_answer(current_q, transcript)
         spoken_fb = build_spoken_feedback(
             eval_result,
@@ -1016,11 +1026,13 @@ with st.sidebar:
     st.session_state.use_text_fallback = fallback_toggle
 
     st.divider()
-    st.markdown("**Tech Stack:** ChromaDB · Ollama (`qwen2.5:3b`) · faster-whisper")
-    if WHISPER_AVAILABLE:
+    groq_active = bool(get_groq_api_key())
+    tech_stack = "ChromaDB · Groq Cloud (`qwen3.8-27b` + Whisper Turbo)" if groq_active else "ChromaDB · Ollama (`qwen2.5:3b`) · faster-whisper"
+    st.markdown(f"**Tech Stack:** {tech_stack}")
+    if groq_active or WHISPER_AVAILABLE:
         st.success("Speech-to-text: Available ✓")
     else:
-        st.warning("Speech-to-text: Unavailable (faster-whisper not installed)")
+        st.warning("Speech-to-text: Unavailable")
 
 
 # ── Top Studio Header Banner ─────────────────────────────────────────────────
@@ -1160,8 +1172,8 @@ if st.session_state.interview_active and not st.session_state.interview_complete
         wjob = _get_job_registry().get(warmup_id)
         if wjob and not wjob.get("done"):
             st.caption(
-                f"Pre-warming local models — Whisper: `{wjob.get('whisper_status')}` · "
-                f"ChromaDB: `{wjob.get('chroma_status')}` · Ollama: `{wjob.get('ollama_status')}`"
+                f"Initializing models — Whisper: `{wjob.get('whisper_status')}` · "
+                f"ChromaDB: `{wjob.get('chroma_status')}` · LLM Judge: `{wjob.get('ollama_status')}`"
             )
 
     if st.session_state.tts_notice:

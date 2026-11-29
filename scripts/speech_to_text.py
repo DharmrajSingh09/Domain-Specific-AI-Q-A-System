@@ -32,14 +32,49 @@ try:
 except ImportError:
     WHISPER_AVAILABLE = False
 
+try:
+    from groq import Groq
+    GROQ_AVAILABLE = True
+except ImportError:
+    GROQ_AVAILABLE = False
+
 
 # ── Configuration ────────────────────────────────────────────────────────────
 
+GROQ_WHISPER_MODEL = "whisper-large-v3-turbo"
 WHISPER_MODEL_SIZE = "base"       # Options: tiny, base, small, medium, large-v3
 WHISPER_DEVICE = "cpu"            # "cpu" or "cuda"
 WHISPER_COMPUTE_TYPE = "int8"     # "int8" for CPU, "float16" for GPU
 SAMPLE_RATE = 16000               # 16kHz — standard for speech recognition
 CHANNELS = 1                      # mono
+
+
+def get_groq_api_key():
+    """Retrieve Groq API key from environment or Streamlit secrets if available."""
+    key = os.getenv("GROQ_API_KEY")
+    if key and key.strip():
+        return key.strip()
+    try:
+        import streamlit as st
+        if hasattr(st, "secrets") and "GROQ_API_KEY" in st.secrets:
+            k = st.secrets["GROQ_API_KEY"]
+            if k and str(k).strip():
+                return str(k).strip()
+    except Exception:
+        pass
+    try:
+        project_root = Path(__file__).resolve().parent.parent
+        secrets_file = project_root / ".streamlit" / "secrets.toml"
+        if secrets_file.exists():
+            for line in secrets_file.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if line.startswith("GROQ_API_KEY") and "=" in line:
+                    val = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    if val:
+                        return val
+    except Exception:
+        pass
+    return None
 
 
 # ── Whisper Model (lazy-loaded singleton) ────────────────────────────────────
@@ -187,7 +222,7 @@ def save_audio_to_temp(audio: np.ndarray) -> str:
 
 def transcribe_audio(audio: np.ndarray) -> str:
     """
-    Transcribe recorded audio using faster-whisper.
+    Transcribe recorded audio using Groq Whisper or faster-whisper.
 
     Args:
         audio: numpy array of audio samples (float32, 16kHz, mono).
@@ -195,37 +230,19 @@ def transcribe_audio(audio: np.ndarray) -> str:
     Returns:
         Transcribed text string.
     """
-    model = _get_whisper_model()
-
-    # Save to temp file (faster-whisper can also take numpy arrays directly)
     temp_path = save_audio_to_temp(audio)
-
-    print(" Transcribing...", end=" ", flush=True)
-    segments, info = model.transcribe(
-        temp_path,
-        language="en",
-        beam_size=5,
-        vad_filter=True,      # filter out non-speech segments
-    )
-
-    # Collect all segment texts
-    full_text = " ".join(segment.text.strip() for segment in segments)
-    full_text = full_text.strip()
-
-    print("done.")
-
-    # Clean up temp file
     try:
-        os.remove(temp_path)
-    except OSError:
-        pass
-
-    return full_text
+        return transcribe_file(temp_path)
+    finally:
+        try:
+            os.remove(temp_path)
+        except OSError:
+            pass
 
 
 def transcribe_file(filepath: str) -> str:
     """
-    Transcribe an audio file using faster-whisper.
+    Transcribe an audio file using Groq Whisper (cloud) or faster-whisper (local).
 
     Args:
         filepath: Path to a WAV/MP3/etc audio file.
@@ -233,9 +250,28 @@ def transcribe_file(filepath: str) -> str:
     Returns:
         Transcribed text string.
     """
+    groq_key = get_groq_api_key()
+    if groq_key and GROQ_AVAILABLE:
+        try:
+            print(f" Transcribing with Groq ({GROQ_WHISPER_MODEL})...", end=" ", flush=True)
+            client = Groq(api_key=groq_key)
+            with open(filepath, "rb") as f:
+                filename = Path(filepath).name or "audio.wav"
+                transcription = client.audio.transcriptions.create(
+                    file=(filename, f),
+                    model=GROQ_WHISPER_MODEL,
+                    language="en",
+                    temperature=0.0,
+                )
+            full_text = (transcription.text or "").strip()
+            print("done.")
+            return full_text
+        except Exception as groq_err:
+            print(f"Groq transcription error ({groq_err}), falling back to local faster-whisper...")
+
     model = _get_whisper_model()
 
-    print(" Transcribing...", end=" ", flush=True)
+    print(" Transcribing with faster-whisper...", end=" ", flush=True)
     segments, info = model.transcribe(
         filepath,
         language="en",
@@ -273,8 +309,9 @@ def get_spoken_answer(max_duration: int = 120, silence_duration: float = 5.0) ->
 
 
 def is_speech_available() -> bool:
-    """Check if speech-to-text is fully available (mic + whisper)."""
-    return AUDIO_AVAILABLE and WHISPER_AVAILABLE and check_microphone()
+    """Check if speech-to-text is fully available (mic + whisper/groq)."""
+    has_transcriber = bool(get_groq_api_key()) or WHISPER_AVAILABLE
+    return AUDIO_AVAILABLE and has_transcriber and check_microphone()
 
 
 # ── Quick self-test ──────────────────────────────────────────────────────────
